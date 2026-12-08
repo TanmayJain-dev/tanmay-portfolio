@@ -1,4 +1,6 @@
 import * as THREE from 'three';
+import type { ThemeMode } from '../../data/portfolioData';
+import type { AssetRegistry, LoadedPbrSet } from '../assets/AssetRegistry';
 
 function createRng(seed: number): () => number {
   let a = seed >>> 0;
@@ -557,10 +559,12 @@ export class CampusMaterialLibrary {
 
     this.bronze = this.track(
       new THREE.MeshStandardMaterial({
-        color: new THREE.Color('#252C3A'),
-        roughness: 0.32,
-        metalness: 0.78,
-        envMapIntensity: 1.2,
+        color: new THREE.Color('#2A2622'),
+        roughness: 0.34,
+        metalness: 0.82,
+        polygonOffset: true,
+        polygonOffsetFactor: -1,
+        polygonOffsetUnits: -1,
       })
     );
 
@@ -765,16 +769,170 @@ export class CampusMaterialLibrary {
     this.track(set.roughnessMap);
   }
 
+  private currentQuality: 'high' | 'balanced' = 'high';
+  private currentTheme: ThemeMode = 'dark';
+
+  private bindPbrSet(
+    mat: THREE.MeshStandardMaterial,
+    set: LoadedPbrSet | undefined,
+    opts: {
+      repeat?: [number, number];
+      normalScale?: number;
+      roughness?: number;
+      metalness?: number;
+      tint?: string;
+    }
+  ): void {
+    if (!set) return;
+    const rx = opts.repeat?.[0] ?? 1;
+    const ry = opts.repeat?.[1] ?? 1;
+    const applyRepeat = (t?: THREE.Texture) => {
+      if (!t) return;
+      t.wrapS = THREE.RepeatWrapping;
+      t.wrapT = THREE.RepeatWrapping;
+      t.repeat.set(rx, ry);
+      t.needsUpdate = true;
+    };
+
+    applyRepeat(set.color);
+    applyRepeat(set.normal);
+    applyRepeat(set.roughness);
+    applyRepeat(set.metalness);
+
+    mat.map = set.color;
+    mat.bumpMap = null;
+    mat.normalMap = set.normal ?? null;
+    if (set.normal) {
+      const ns = opts.normalScale ?? 0.42;
+      mat.normalScale.set(ns, ns);
+    }
+    mat.roughnessMap = set.roughness ?? null;
+    if (opts.roughness !== undefined) mat.roughness = opts.roughness;
+    if (set.metalness) {
+      mat.metalnessMap = set.metalness;
+      mat.metalness = opts.metalness ?? 0.85;
+    } else if (opts.metalness !== undefined) {
+      mat.metalness = opts.metalness;
+    }
+    if (opts.tint) {
+      mat.color.set(opts.tint);
+    }
+    mat.needsUpdate = true;
+  }
+
+  /**
+   * Upgrades procedural fallback surfaces in-place with verified 1K WebP ambientCG CC0 PBR maps.
+   * Safe to invoke after Stage 1 (critical) and again after Stage 2 (deferred).
+   */
+  public applyLoadedPbrSets(registry: AssetRegistry): void {
+    this.bindPbrSet(this.limestone, registry.getPbrSet('pbr_travertine'), {
+      repeat: [1, 1],
+      normalScale: 0.44,
+      roughness: 0.78,
+      metalness: 0.02,
+      tint: '#F2EAE0',
+    });
+    this.bindPbrSet(this.limestoneDark, registry.getPbrSet('pbr_travertine'), {
+      repeat: [1, 1],
+      normalScale: 0.5,
+      roughness: 0.84,
+      metalness: 0.02,
+      tint: '#C9BEB0',
+    });
+
+    this.bindPbrSet(this.porcelain, registry.getPbrSet('pbr_concrete'), {
+      repeat: [1, 1],
+      normalScale: 0.34,
+      roughness: 0.86,
+      metalness: 0.03,
+      tint: '#EAE6DF',
+    });
+
+    this.bindPbrSet(this.timber, registry.getPbrSet('pbr_wood_oak'), {
+      repeat: [1, 1],
+      normalScale: 0.4,
+      roughness: 0.62,
+      metalness: 0.04,
+      tint: '#D4A882',
+    });
+    this.bindPbrSet(this.interiorFloor, registry.getPbrSet('pbr_wood_oak'), {
+      repeat: [1, 1],
+      normalScale: 0.32,
+      roughness: 0.52,
+      metalness: 0.04,
+      tint: '#DFC4A6',
+    });
+
+    this.bindPbrSet(this.bronze, registry.getPbrSet('pbr_metal_bronze'), {
+      repeat: [2, 2],
+      normalScale: 0.28,
+      roughness: 0.34,
+      metalness: 0.84,
+      tint: '#36302B',
+    });
+
+    this.bindPbrSet(this.paving, registry.getPbrSet('pbr_paving'), {
+      repeat: [10, 10],
+      normalScale: 0.48,
+      roughness: 0.88,
+      metalness: 0.02,
+      tint: '#DDD6CB',
+    });
+    this.bindPbrSet(this.groundApron, registry.getPbrSet('pbr_paving'), {
+      repeat: [24, 24],
+      normalScale: 0.35,
+      roughness: 0.92,
+      metalness: 0.02,
+      tint: '#B5AEA5',
+    });
+    this.bindPbrSet(this.skylineTower, registry.getPbrSet('pbr_facade_context'), {
+      repeat: [2, 6],
+      normalScale: 0.36,
+      roughness: 0.48,
+      metalness: 0.55,
+      tint: '#8D98A8',
+    });
+  }
+
+  public setTheme(theme: ThemeMode): void {
+    this.currentTheme = theme;
+    const isDay = theme === 'light';
+    const isHigh = this.currentQuality === 'high';
+
+    if (this.glass instanceof THREE.MeshPhysicalMaterial) {
+      this.glass.transmission = 0;
+      this.glass.opacity = isDay ? 0.42 : 0.26;
+      this.glass.roughness = isDay ? 0.05 : 0.07;
+      this.glass.metalness = isDay ? 0.16 : 0.1;
+      this.glass.color.set(isDay ? '#D4E4F2' : '#9EB4CE');
+      this.glass.envMapIntensity = isHigh ? (isDay ? 2.1 : 1.45) : (isDay ? 1.35 : 0.95);
+      this.glass.needsUpdate = true;
+    }
+
+    if (this.balustradeGlass instanceof THREE.MeshPhysicalMaterial) {
+      this.balustradeGlass.transmission = 0;
+      this.balustradeGlass.opacity = isDay ? 0.32 : 0.24;
+      this.balustradeGlass.envMapIntensity = isHigh ? 1.65 : 1.05;
+      this.balustradeGlass.needsUpdate = true;
+    }
+
+    this.warmLightFixture.emissiveIntensity = isDay ? 0.45 : 1.95;
+    this.monitorScreen.emissiveIntensity = isDay ? 0.4 : 1.15;
+    this.skylineTower.color.set(isDay ? '#9DA7B6' : '#586478');
+  }
+
   public setQualityTier(tier: 'high' | 'balanced'): void {
+    this.currentQuality = tier;
     const useClearcoat = tier === 'high';
     if (this.glass instanceof THREE.MeshPhysicalMaterial) {
-      this.glass.clearcoat = useClearcoat ? 1.0 : 0.0;
-      this.glass.envMapIntensity = useClearcoat ? 1.85 : 1.1;
+      this.glass.transmission = 0;
+      this.glass.clearcoat = useClearcoat ? 0.9 : 0.0;
     }
     if (this.balustradeGlass instanceof THREE.MeshPhysicalMaterial) {
-      this.balustradeGlass.clearcoat = useClearcoat ? 1.0 : 0.0;
-      this.balustradeGlass.envMapIntensity = useClearcoat ? 1.6 : 1.0;
+      this.balustradeGlass.transmission = 0;
+      this.balustradeGlass.clearcoat = useClearcoat ? 0.85 : 0.0;
     }
+    this.setTheme(this.currentTheme);
   }
 
   public dispose(): void {

@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { getSuiteById, type ProjectSuite, type ThemeMode } from '../data/portfolioData';
+import { AssetRegistry } from './assets/AssetRegistry';
 import { CameraDirector, type CameraTargetPose } from './camera/CameraDirector';
 import { CampusExterior } from './campus/CampusExterior';
 import { LightingRig } from './campus/LightingRig';
@@ -65,6 +66,7 @@ export class CampusSceneEngine {
   private readonly camera: THREE.PerspectiveCamera;
   private readonly textureLoader: THREE.TextureLoader;
 
+  private readonly assetRegistry: AssetRegistry;
   private readonly materials: CampusMaterialLibrary;
   private readonly lighting: LightingRig;
   private readonly campus: CampusExterior;
@@ -156,7 +158,18 @@ export class CampusSceneEngine {
     this.textureLoader = new THREE.TextureLoader();
 
     const maxAnisotropy = this.renderer.capabilities.getMaxAnisotropy();
+    this.assetRegistry = new AssetRegistry({
+      renderer: this.renderer,
+      qualityTier: initialQuality,
+      onError: (err) => {
+        // Pending manual Sketchfab downloads are expected and silently ignored
+        if (!err.reason.includes('pending_manual_download')) {
+          this.callbacks.onAssetWarning?.(err.id);
+        }
+      },
+    });
     this.materials = new CampusMaterialLibrary(maxAnisotropy);
+    this.materials.setTheme(initialTheme);
     this.lighting = new LightingRig(this.scene, this.renderer, initialTheme);
     this.campus = new CampusExterior(this.materials);
     this.studio = new PresentationStudio(
@@ -192,6 +205,8 @@ export class CampusSceneEngine {
     dom.addEventListener('webglcontextlost', this.handleContextLost);
     dom.addEventListener('webglcontextrestored', this.handleContextRestored);
 
+    void this.bootstrapProgressiveAssets();
+
     this.lastTime = performance.now();
     this.loop(this.lastTime);
   }
@@ -206,7 +221,29 @@ export class CampusSceneEngine {
     this.renderer.setPixelRatio(Math.min(rawDpr, cap));
   }
 
+  private async bootstrapProgressiveAssets(): Promise<void> {
+    if (this.disposed) return;
+    await this.assetRegistry.loadCriticalStage();
+    if (this.disposed) return;
+
+    this.materials.applyLoadedPbrSets(this.assetRegistry);
+    this.lighting.applyHdriAssets(this.assetRegistry);
+    this.campus.attachLoadedModels(this.assetRegistry);
+    this.renderer.shadowMap.needsUpdate = true;
+    this.requestFrames(6);
+
+    await this.assetRegistry.loadDeferredStage();
+    if (this.disposed) return;
+
+    this.materials.applyLoadedPbrSets(this.assetRegistry);
+    this.lighting.applyHdriAssets(this.assetRegistry);
+    this.campus.attachLoadedModels(this.assetRegistry);
+    this.renderer.shadowMap.needsUpdate = true;
+    this.requestFrames(4);
+  }
+
   private applySceneQuality(tier: QualityTier): void {
+    this.assetRegistry.setQualityTier(tier);
     this.materials.setQualityTier(tier);
     this.lighting.setQualityTier(tier);
     this.studio.setQualityTier(tier);
@@ -226,9 +263,10 @@ export class CampusSceneEngine {
   public setTheme(theme: ThemeMode): void {
     if (this.theme === theme) return;
     this.theme = theme;
+    this.materials.setTheme(theme);
     this.lighting.setTheme(theme);
     this.lighting.setJourneyProgress(this.director.getSmoothedProgress());
-    this.requestFrames(3);
+    this.requestFrames(4);
   }
 
   public setProgress(p: number): void {
@@ -523,6 +561,7 @@ export class CampusSceneEngine {
     this.studio.dispose();
     this.lighting.dispose();
     this.materials.dispose();
+    this.assetRegistry.dispose();
     this.renderer.dispose();
 
     if (dom.parentNode === this.container) {

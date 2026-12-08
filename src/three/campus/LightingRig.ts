@@ -1,7 +1,8 @@
 import * as THREE from 'three';
 import { type ThemeMode } from '../../data/portfolioData';
+import type { AssetRegistry } from '../assets/AssetRegistry';
 
-const GOLDEN_SKY_VERT = /* glsl */ `
+const SKY_DOME_VERT = /* glsl */ `
   varying vec3 vWorldDir;
   void main() {
     vec4 wp = modelMatrix * vec4(position, 1.0);
@@ -10,13 +11,14 @@ const GOLDEN_SKY_VERT = /* glsl */ `
   }
 `;
 
-const GOLDEN_SKY_FRAG = /* glsl */ `
+const SKY_DOME_FRAG = /* glsl */ `
   uniform vec3 uZenith;
   uniform vec3 uMid;
   uniform vec3 uHorizon;
   uniform vec3 uGround;
   uniform vec3 uSunDir;
   uniform vec3 uSunColor;
+  uniform float uSunGlow;
   varying vec3 vWorldDir;
 
   void main() {
@@ -25,17 +27,17 @@ const GOLDEN_SKY_FRAG = /* glsl */ `
 
     vec3 col;
     if (y >= 0.0) {
-      float lowMix = smoothstep(0.0, 0.24, y);
-      float highMix = smoothstep(0.18, 0.80, y);
+      float lowMix = smoothstep(0.0, 0.22, y);
+      float highMix = smoothstep(0.16, 0.78, y);
       col = mix(uHorizon, uMid, lowMix);
       col = mix(col, uZenith, highMix);
     } else {
-      col = mix(uHorizon, uGround, smoothstep(0.0, -0.16, y));
+      col = mix(uHorizon, uGround, smoothstep(0.0, -0.18, y));
     }
 
     float sunDot = max(dot(dir, normalize(uSunDir)), 0.0);
-    float halo = pow(sunDot, 10.0) * 0.24 + pow(sunDot, 64.0) * 0.34;
-    float disk = smoothstep(0.9985, 0.9996, sunDot) * 0.55;
+    float halo = pow(sunDot, 9.0) * 0.22 * uSunGlow + pow(sunDot, 64.0) * 0.34 * uSunGlow;
+    float disk = smoothstep(0.9985, 0.9996, sunDot) * 0.55 * uSunGlow;
     col += uSunColor * (halo + disk) * smoothstep(-0.04, 0.08, y);
 
     gl_FragColor = vec4(col, 1.0);
@@ -49,43 +51,65 @@ interface AtmospherePreset {
   ground: string;
   fog: string;
   fogDensity: number;
+  sunDir: [number, number, number];
+  sunColor: string;
   sunIntensity: number;
+  sunGlow: number;
+  hemiSky: string;
+  hemiGround: string;
   hemiIntensity: number;
+  fillColor: string;
   fillIntensity: number;
   interiorIntensity: number;
   exposure: number;
+  envIntensity: number;
 }
 
 /**
- * Warm golden-hour sky (avoiding flat purple-grey casts) with balanced cool-sky fill
- * so architectural relief and shadow midtones remain crisp across all elevations.
+ * True Dual Architectural Lighting:
+ * - Light Mode: Crisp architectural afternoon daylight (Kloofendal 48d + Canary Wharf reflections).
+ * - Dark Mode: Warm architectural dusk / blue hour (Kloppenheim 06 + warm glowing interiors).
  */
 const ATMOSPHERE: Record<ThemeMode, AtmospherePreset> = {
-  dark: {
-    zenith: '#3D5D8C',
-    mid: '#9C9490',
-    horizon: '#DFB68A',
-    ground: '#8E847A',
-    fog: '#B5A394',
-    fogDensity: 0.004,
-    sunIntensity: 2.55,
-    hemiIntensity: 1.12,
-    fillIntensity: 0.68,
-    interiorIntensity: 1.4,
-    exposure: 1.04,
-  },
   light: {
-    zenith: '#527CB0',
-    mid: '#AEBAC9',
-    horizon: '#ECD0AC',
-    ground: '#A89E92',
-    fog: '#D0C5B8',
-    fogDensity: 0.0034,
-    sunIntensity: 2.7,
-    hemiIntensity: 1.28,
-    fillIntensity: 0.74,
-    interiorIntensity: 1.1,
-    exposure: 1.07,
+    zenith: '#3F74B8',
+    mid: '#8CB6E0',
+    horizon: '#E4EEF6',
+    ground: '#B6AEA4',
+    fog: '#D8E3EE',
+    fogDensity: 0.0026,
+    sunDir: [30, 36, 22],
+    sunColor: '#FFF9F0',
+    sunIntensity: 2.85,
+    sunGlow: 0.75,
+    hemiSky: '#CFE4FA',
+    hemiGround: '#B6A998',
+    hemiIntensity: 1.25,
+    fillColor: '#C5DCFA',
+    fillIntensity: 0.62,
+    interiorIntensity: 0.45,
+    exposure: 1.06,
+    envIntensity: 1.05,
+  },
+  dark: {
+    zenith: '#14223B',
+    mid: '#31476A',
+    horizon: '#C68358',
+    ground: '#2B2B34',
+    fog: '#1F2C42',
+    fogDensity: 0.0038,
+    sunDir: [-26, 9.5, 24],
+    sunColor: '#FFAC6B',
+    sunIntensity: 1.38,
+    sunGlow: 1.15,
+    hemiSky: '#35507D',
+    hemiGround: '#4A3D34',
+    hemiIntensity: 0.78,
+    fillColor: '#5B7DB3',
+    fillIntensity: 0.48,
+    interiorIntensity: 2.35,
+    exposure: 0.96,
+    envIntensity: 0.78,
   },
 };
 
@@ -95,7 +119,6 @@ export class LightingRig {
   private readonly group = new THREE.Group();
   private readonly disposables: Array<{ dispose: () => void }> = [];
 
-  private readonly sunDir = new THREE.Vector3(28, 17, 22).normalize();
   private readonly skyMat: THREE.ShaderMaterial;
   private readonly sunLight: THREE.DirectionalLight;
   private readonly fillLight: THREE.DirectionalLight;
@@ -103,7 +126,10 @@ export class LightingRig {
   private readonly interiorLights: THREE.PointLight[] = [];
 
   private currentTheme: ThemeMode;
-  private envTarget: THREE.WebGLRenderTarget | null = null;
+  private proceduralEnvTarget: THREE.WebGLRenderTarget | null = null;
+  private hdriDaylight: THREE.Texture | null = null;
+  private hdriDusk: THREE.Texture | null = null;
+  private hdriReflections: THREE.Texture | null = null;
 
   constructor(scene: THREE.Scene, renderer: THREE.WebGLRenderer, initialTheme: ThemeMode) {
     this.scene = scene;
@@ -111,6 +137,7 @@ export class LightingRig {
     this.currentTheme = initialTheme;
 
     const preset = ATMOSPHERE[initialTheme];
+    const initialSunDir = new THREE.Vector3(...preset.sunDir).normalize();
 
     const skyGeo = this.track(new THREE.SphereGeometry(260, 32, 20));
     this.skyMat = this.track(
@@ -120,53 +147,63 @@ export class LightingRig {
           uMid: { value: new THREE.Color(preset.mid) },
           uHorizon: { value: new THREE.Color(preset.horizon) },
           uGround: { value: new THREE.Color(preset.ground) },
-          uSunDir: { value: this.sunDir.clone() },
-          uSunColor: { value: new THREE.Color('#FFE4BE') },
+          uSunDir: { value: initialSunDir.clone() },
+          uSunColor: { value: new THREE.Color(preset.sunColor) },
+          uSunGlow: { value: preset.sunGlow },
         },
-        vertexShader: GOLDEN_SKY_VERT,
-        fragmentShader: GOLDEN_SKY_FRAG,
+        vertexShader: SKY_DOME_VERT,
+        fragmentShader: SKY_DOME_FRAG,
         side: THREE.BackSide,
         depthWrite: false,
       })
     );
     const skyMesh = new THREE.Mesh(skyGeo, this.skyMat);
-    skyMesh.name = 'GoldenHourSkyDome';
+    skyMesh.name = 'DualAtmosphereSkyDome';
     this.group.add(skyMesh);
 
-    this.hemiLight = new THREE.HemisphereLight('#A8C5E8', '#A6907A', preset.hemiIntensity);
+    this.hemiLight = new THREE.HemisphereLight(
+      preset.hemiSky,
+      preset.hemiGround,
+      preset.hemiIntensity
+    );
     this.group.add(this.hemiLight);
 
-    this.sunLight = new THREE.DirectionalLight('#FFE0BA', preset.sunIntensity);
-    this.sunLight.position.copy(this.sunDir).multiplyScalar(58);
+    this.sunLight = new THREE.DirectionalLight(preset.sunColor, preset.sunIntensity);
+    this.sunLight.position.copy(initialSunDir).multiplyScalar(58);
     this.sunLight.castShadow = true;
     this.sunLight.shadow.mapSize.set(1536, 1536);
     this.sunLight.shadow.camera.near = 10;
-    this.sunLight.shadow.camera.far = 135;
-    this.sunLight.shadow.camera.left = -34;
-    this.sunLight.shadow.camera.right = 34;
-    this.sunLight.shadow.camera.top = 28;
+    this.sunLight.shadow.camera.far = 140;
+    this.sunLight.shadow.camera.left = -36;
+    this.sunLight.shadow.camera.right = 36;
+    this.sunLight.shadow.camera.top = 30;
     this.sunLight.shadow.camera.bottom = -22;
     this.sunLight.shadow.bias = -0.0004;
     this.sunLight.shadow.normalBias = 0.025;
-    this.sunLight.shadow.radius = 2.6;
+    this.sunLight.shadow.radius = 2.4;
     this.group.add(this.sunLight);
 
-    this.fillLight = new THREE.DirectionalLight('#BDD1E8', preset.fillIntensity);
+    this.fillLight = new THREE.DirectionalLight(preset.fillColor, preset.fillIntensity);
     this.fillLight.position.set(-28, 19, -26);
     this.group.add(this.fillLight);
 
-    // Selective warm interior practical lighting inside the atrium, wings, and rooftop pavilion
+    // Selective warm interior practical lights (capped to 2 in Balanced mode for older iGPUs)
     const interiorSpots: Array<{ pos: [number, number, number]; distance: number; weight: number }> = [
-      { pos: [6.4, 4.6, 5.2], distance: 17, weight: 1.25 },
-      { pos: [-5.5, 7.2, 6.2], distance: 14, weight: 1.0 },
-      { pos: [8.8, 7.2, -1.2], distance: 14, weight: 1.0 },
-      { pos: [0.5, 7.2, -6.5], distance: 14, weight: 0.95 },
-      { pos: [-8.2, 7.2, -1.0], distance: 13, weight: 0.9 },
-      { pos: [-2.4, 15.1, 1.6], distance: 14, weight: 0.9 },
+      { pos: [6.4, 4.8, 5.2], distance: 18, weight: 1.35 },   // Double-height Grand Lobby atrium
+      { pos: [-5.5, 7.2, 6.2], distance: 15, weight: 1.05 },  // North flagship wing
+      { pos: [8.8, 7.2, -1.2], distance: 14, weight: 1.0 },   // East wing
+      { pos: [0.5, 7.2, -6.5], distance: 14, weight: 0.95 },  // South wing
+      { pos: [-8.2, 7.2, -1.0], distance: 14, weight: 0.95 }, // West wing
+      { pos: [1.2, 14.8, 1.8], distance: 15, weight: 1.0 },   // 4th floor crown & rooftop
     ];
 
     for (const spot of interiorSpots) {
-      const pt = new THREE.PointLight('#F5C888', preset.interiorIntensity * spot.weight, spot.distance, 1.5);
+      const pt = new THREE.PointLight(
+        '#FFCA88',
+        preset.interiorIntensity * spot.weight,
+        spot.distance,
+        1.5
+      );
       pt.position.set(spot.pos[0], spot.pos[1], spot.pos[2]);
       pt.userData = { weight: spot.weight };
       this.interiorLights.push(pt);
@@ -177,7 +214,7 @@ export class LightingRig {
     this.renderer.shadowMap.autoUpdate = false;
     this.renderer.shadowMap.needsUpdate = true;
     this.applyAtmosphere(initialTheme);
-    this.rebuildEnvironment(initialTheme);
+    this.rebuildProceduralEnvironment(initialTheme);
   }
 
   private track<T extends { dispose: () => void }>(res: T): T {
@@ -185,8 +222,50 @@ export class LightingRig {
     return res;
   }
 
-  private rebuildEnvironment(theme: ThemeMode): void {
+  /**
+   * Binds loaded Poly Haven 1K HDRI PMREM textures smoothly without flashing.
+   * Uses Kloofendal 48d / Canary Wharf for Daylight and Kloppenheim 06 for Dusk.
+   */
+  public applyHdriAssets(registry: AssetRegistry): void {
+    const day = registry.getHdri('hdri_daylight');
+    const dusk = registry.getHdri('hdri_dusk');
+    const refl = registry.getHdri('hdri_reflections');
+
+    if (day) this.hdriDaylight = day.envMap;
+    if (dusk) this.hdriDusk = dusk.envMap;
+    if (refl) this.hdriReflections = refl.envMap;
+
+    this.syncEnvironmentTexture();
+  }
+
+  private syncEnvironmentTexture(): void {
+    const preset = ATMOSPHERE[this.currentTheme];
+    if (this.currentTheme === 'light') {
+      // Prefer Canary Wharf urban glass reflection map when loaded, else Kloofendal daylight HDRI
+      const preferred = this.hdriReflections ?? this.hdriDaylight;
+      if (preferred) {
+        this.scene.environment = preferred;
+        this.scene.environmentIntensity = preset.envIntensity;
+        return;
+      }
+    } else {
+      if (this.hdriDusk) {
+        this.scene.environment = this.hdriDusk;
+        this.scene.environmentIntensity = preset.envIntensity;
+        return;
+      }
+    }
+
+    // Instant fallback before HDRIs finish decoding
+    if (this.proceduralEnvTarget) {
+      this.scene.environment = this.proceduralEnvTarget.texture;
+      this.scene.environmentIntensity = preset.envIntensity;
+    }
+  }
+
+  private rebuildProceduralEnvironment(theme: ThemeMode): void {
     const preset = ATMOSPHERE[theme];
+    const sunDir = new THREE.Vector3(...preset.sunDir).normalize();
     const pmrem = new THREE.PMREMGenerator(this.renderer);
     pmrem.compileEquirectangularShader();
 
@@ -198,27 +277,31 @@ export class LightingRig {
         uMid: { value: new THREE.Color(preset.mid) },
         uHorizon: { value: new THREE.Color(preset.horizon) },
         uGround: { value: new THREE.Color(preset.ground) },
-        uSunDir: { value: this.sunDir.clone() },
-        uSunColor: { value: new THREE.Color('#FFF0D4') },
+        uSunDir: { value: sunDir },
+        uSunColor: { value: new THREE.Color(preset.sunColor) },
+        uSunGlow: { value: preset.sunGlow },
       },
-      vertexShader: GOLDEN_SKY_VERT,
-      fragmentShader: GOLDEN_SKY_FRAG,
+      vertexShader: SKY_DOME_VERT,
+      fragmentShader: SKY_DOME_FRAG,
       side: THREE.BackSide,
     });
     envScene.add(new THREE.Mesh(envGeo, envMat));
 
     const nextTarget = pmrem.fromScene(envScene, 0.028);
-    this.envTarget?.dispose();
-    this.envTarget = nextTarget;
-    this.scene.environment = nextTarget.texture;
+    this.proceduralEnvTarget?.dispose();
+    this.proceduralEnvTarget = nextTarget;
 
     envGeo.dispose();
     envMat.dispose();
     pmrem.dispose();
+
+    this.syncEnvironmentTexture();
   }
 
   public applyAtmosphere(theme: ThemeMode): void {
     const preset = ATMOSPHERE[theme];
+    const sunDir = new THREE.Vector3(...preset.sunDir).normalize();
+
     this.scene.background = new THREE.Color(preset.fog);
     this.scene.fog = new THREE.FogExp2(preset.fog, preset.fogDensity);
 
@@ -226,33 +309,57 @@ export class LightingRig {
     this.skyMat.uniforms.uMid.value.set(preset.mid);
     this.skyMat.uniforms.uHorizon.value.set(preset.horizon);
     this.skyMat.uniforms.uGround.value.set(preset.ground);
+    this.skyMat.uniforms.uSunDir.value.copy(sunDir);
+    this.skyMat.uniforms.uSunColor.value.set(preset.sunColor);
+    this.skyMat.uniforms.uSunGlow.value = preset.sunGlow;
 
+    this.sunLight.position.copy(sunDir).multiplyScalar(58);
+    this.sunLight.color.set(preset.sunColor);
     this.sunLight.intensity = preset.sunIntensity;
+
+    this.hemiLight.color.set(preset.hemiSky);
+    this.hemiLight.groundColor.set(preset.hemiGround);
     this.hemiLight.intensity = preset.hemiIntensity;
+
+    this.fillLight.color.set(preset.fillColor);
     this.fillLight.intensity = preset.fillIntensity;
+
     this.renderer.toneMappingExposure = preset.exposure;
+    this.scene.environmentIntensity = preset.envIntensity;
 
     for (const pt of this.interiorLights) {
       const weight = (pt.userData.weight as number) ?? 1;
       pt.intensity = preset.interiorIntensity * weight;
     }
+
+    // Re-bake static shadow map once for the new sun angle
+    this.renderer.shadowMap.needsUpdate = true;
   }
 
   public setTheme(theme: ThemeMode): void {
     this.currentTheme = theme;
     this.applyAtmosphere(theme);
-    this.rebuildEnvironment(theme);
+    // Only rebuild procedural fallback if real HDRI for this theme isn't loaded yet
+    const hasRealHdri =
+      theme === 'light'
+        ? Boolean(this.hdriReflections ?? this.hdriDaylight)
+        : Boolean(this.hdriDusk);
+    if (hasRealHdri) {
+      this.syncEnvironmentTexture();
+    } else {
+      this.rebuildProceduralEnvironment(theme);
+    }
   }
 
   public setJourneyProgress(progress: number): void {
     const p = Math.min(1, Math.max(0, progress));
     const preset = ATMOSPHERE[this.currentTheme];
-    // Subtle late-afternoon -> golden dusk progression as visitor ascends to the rooftop
-    this.sunLight.intensity = preset.sunIntensity * (1 - p * 0.14);
-    this.hemiLight.intensity = preset.hemiIntensity * (1 - p * 0.08);
+    // Gentle elevation shift as visitor ascends toward the rooftop crown
+    this.sunLight.intensity = preset.sunIntensity * (1 - p * 0.08);
+    this.hemiLight.intensity = preset.hemiIntensity * (1 - p * 0.05);
     for (const pt of this.interiorLights) {
       const weight = (pt.userData.weight as number) ?? 1;
-      pt.intensity = preset.interiorIntensity * weight * (1 + p * 0.22);
+      pt.intensity = preset.interiorIntensity * weight * (1 + p * 0.14);
     }
   }
 
@@ -264,26 +371,29 @@ export class LightingRig {
       this.sunLight.shadow.map = null;
       this.sunLight.shadow.mapSize.set(nextSize, nextSize);
     }
-    this.sunLight.shadow.radius = isHigh ? 2.6 : 1.5;
+    this.sunLight.shadow.radius = isHigh ? 2.4 : 1.4;
     this.interiorLights.forEach((pt, idx) => {
-      // In Balanced mode keep only the primary atrium & flagship core glow to save per-pixel light passes
+      // Keep only Lobby + North Flagship practicals in Balanced mode to save fragment shader passes
       pt.visible = isHigh || idx < 2;
     });
     this.renderer.shadowMap.needsUpdate = true;
   }
 
   public handleContextRestored(): void {
-    this.rebuildEnvironment(this.currentTheme);
+    this.rebuildProceduralEnvironment(this.currentTheme);
     this.renderer.shadowMap.needsUpdate = true;
   }
 
   public dispose(): void {
     this.scene.remove(this.group);
-    if (this.envTarget) {
-      this.scene.environment = null;
-      this.envTarget.dispose();
-      this.envTarget = null;
+    this.scene.environment = null;
+    if (this.proceduralEnvTarget) {
+      this.proceduralEnvTarget.dispose();
+      this.proceduralEnvTarget = null;
     }
+    this.hdriDaylight = null;
+    this.hdriDusk = null;
+    this.hdriReflections = null;
     this.sunLight.shadow.map?.dispose();
     for (const d of this.disposables) {
       d.dispose();

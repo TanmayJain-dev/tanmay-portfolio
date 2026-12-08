@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { PROJECT_SUITES, type CubeFace, type ProjectSuite } from '../../data/portfolioData';
 import { CampusMaterialLibrary } from './materials';
+import type { AssetRegistry } from '../assets/AssetRegistry';
 
 export interface SuiteAnchor {
   suite: ProjectSuite;
@@ -52,6 +53,9 @@ export class CampusExterior {
   private readonly extraMaterials: THREE.Material[] = [];
   private readonly pendingBoxes: PendingBox[] = [];
   private readonly unitBoxGeo: THREE.BoxGeometry;
+  private readonly loadedModelsGroup = new THREE.Group();
+  private readonly mountedModelIds = new Set<string>();
+  private readonly proceduralLobbyLounge = new THREE.Group();
 
   constructor(mats: CampusMaterialLibrary) {
     this.mats = mats;
@@ -67,6 +71,8 @@ export class CampusExterior {
     this.buildRooftopPavilionAndPergola();
     this.buildLandscapingAndSiteFurniture();
     this.buildDistantSkyline();
+    this.loadedModelsGroup.name = 'LoadedCC0Models';
+    this.root.add(this.loadedModelsGroup);
     this.flushInstancedBoxes();
   }
 
@@ -93,6 +99,102 @@ export class CampusExterior {
     receiveShadow = true
   ): void {
     this.pendingBoxes.push({ parent, w, h, d, x, y, z, mat, castShadow, receiveShadow });
+  }
+
+  /**
+   * Builds a world-space UV-scaled architectural mesh (1 texture tile = tileSize meters)
+   * so travertine, concrete, and oak PBR maps never stretch on tall piers or wide cantilevered slabs.
+   */
+  private addArchitecturalBlock(
+    parent: THREE.Object3D,
+    w: number,
+    h: number,
+    d: number,
+    x: number,
+    y: number,
+    z: number,
+    mat: THREE.Material,
+    tileSize = 2.6,
+    castShadow = true,
+    receiveShadow = true
+  ): THREE.Mesh {
+    const geo = this.trackGeo(new THREE.BoxGeometry(w, h, d));
+    const uv = geo.attributes.uv;
+    // BoxGeometry face order: +X, -X, +Y, -Y, +Z, -Z (4 verts per face)
+    const faceScales: Array<[number, number]> = [
+      [d / tileSize, h / tileSize], // +X
+      [d / tileSize, h / tileSize], // -X
+      [w / tileSize, d / tileSize], // +Y
+      [w / tileSize, d / tileSize], // -Y
+      [w / tileSize, h / tileSize], // +Z
+      [w / tileSize, h / tileSize], // -Z
+    ];
+    for (let f = 0; f < 6; f++) {
+      const [su, sv] = faceScales[f];
+      for (let v = 0; v < 4; v++) {
+        const idx = f * 4 + v;
+        uv.setXY(idx, uv.getX(idx) * su, uv.getY(idx) * sv);
+      }
+    }
+    uv.needsUpdate = true;
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.position.set(x, y, z);
+    mesh.castShadow = castShadow;
+    mesh.receiveShadow = receiveShadow;
+    parent.add(mesh);
+    return mesh;
+  }
+
+  /**
+   * Mounts verified Phase 1 Draco-compressed CC0 models into the visible double-height lobby
+   * and stepped rooftop terrace via shared geometry/material clones. Gracefully skips missing assets.
+   */
+  public attachLoadedModels(registry: AssetRegistry): void {
+    const mount = (
+      id: string,
+      placements: Array<{ pos: [number, number, number]; rotY?: number; scale?: number }>
+    ) => {
+      if (this.mountedModelIds.has(id)) return;
+      const sample = registry.cloneModelScene(id);
+      if (!sample) return;
+      this.mountedModelIds.add(id);
+
+      placements.forEach((p, idx) => {
+        const inst = idx === 0 ? sample : registry.cloneModelScene(id);
+        if (!inst) return;
+        inst.position.set(p.pos[0], p.pos[1], p.pos[2]);
+        if (p.rotY) inst.rotation.y = p.rotY;
+        if (p.scale) inst.scale.setScalar(p.scale);
+        this.loadedModelsGroup.add(inst);
+      });
+    };
+
+    // Stage 1: Double-height Grand Lobby lounge grouping (replaces placeholder boxes when loaded)
+    mount('model_lounge_chair', [
+      { pos: [8.45, 1.03, 5.85], rotY: Math.PI * 0.48, scale: 1.05 },
+      { pos: [10.45, 1.03, 5.85], rotY: -Math.PI * 0.48, scale: 1.05 },
+    ]);
+    mount('model_coffee_table_01', [{ pos: [9.45, 1.03, 5.85], rotY: 0, scale: 1.05 }]);
+    mount('model_potted_plant_04', [
+      { pos: [4.2, 1.03, 6.9], rotY: 0.3, scale: 1.35 },
+      { pos: [10.8, 1.03, 7.2], rotY: 1.2, scale: 1.35 },
+    ]);
+
+    if (this.mountedModelIds.has('model_lounge_chair')) {
+      this.proceduralLobbyLounge.visible = false;
+    }
+
+    // Stage 2: Deferred interior plants, upper lounge table, and rooftop terrace seating
+    mount('model_potted_plant_02', [
+      { pos: [2.7, 1.03, 7.3], rotY: 0.4, scale: 1.25 },
+      { pos: [11.2, 1.03, 3.2], rotY: 1.8, scale: 1.25 },
+      { pos: [-5.6, 13.38, 4.4], rotY: 0.9, scale: 1.25 },
+    ]);
+    mount('model_coffee_table_02', [{ pos: [4.6, 13.38, 2.2], rotY: 0.15, scale: 1.05 }]);
+    mount('model_terrace_set', [
+      { pos: [7.6, 13.38, 5.4], rotY: -0.35, scale: 1.08 },
+      { pos: [0.4, 9.54, -7.2], rotY: 0.2, scale: 1.05 },
+    ]);
   }
 
   private flushInstancedBoxes(): void {
@@ -244,11 +346,33 @@ export class CampusExterior {
     this.addPerimeterTrim(structure, 26.8, 20.8, 0.4, 9.51, 0.55, 0.08, 0.14);
     this.addBox(structure, 25.8, 0.07, 1.4, 0.4, 8.99, 10.1, this.mats.timber, false, true);
 
-    // Roof slab
-    this.addBox(structure, 21.8, 0.46, 16.2, 2.2, 13.05, 2.15, this.mats.limestone);
-    this.addPerimeterTrim(structure, 22.0, 16.4, 2.2, 13.31, 2.15, 0.08, 0.14);
-    this.addBox(structure, 21.2, 0.07, 15.6, 2.2, 12.79, 2.15, this.mats.timber, false, true);
+    // Cantilevered Level 2 & Level 3 architectural concrete bevel slabs + bronze shadow-gap drip trims
+    this.addArchitecturalBlock(structure, 25.8, 0.34, 19.8, 0.2, 5.05, 0.4, this.mats.porcelain, 3.2);
+    this.addPerimeterTrim(structure, 25.96, 19.96, 0.2, 4.86, 0.4, 0.06, 0.12);
+    this.addArchitecturalBlock(structure, 26.2, 0.38, 20.2, 0.2, 9.24, 0.4, this.mats.porcelain, 3.2);
+    this.addPerimeterTrim(structure, 26.36, 20.36, 0.2, 9.03, 0.4, 0.06, 0.12);
 
+    // Sculptural cantilevered bronze-and-timber arrival portal canopy over double-height entrance
+    this.addArchitecturalBlock(structure, 10.6, 0.24, 3.2, 6.8, 4.92, 10.6, this.mats.porcelain, 2.8);
+    this.addBox(structure, 10.72, 0.07, 3.32, 6.8, 5.06, 10.6, this.mats.bronze, true, true);
+    this.addArchitecturalBlock(structure, 10.1, 0.06, 2.8, 6.8, 4.77, 10.55, this.mats.timber, 2.0, false, true);
+
+    // Roof slab (Level 4 base) with architectural concrete edge + recessed bronze shadow reveal
+    this.addArchitecturalBlock(structure, 22.0, 0.44, 16.4, 2.2, 13.06, 2.15, this.mats.porcelain, 3.2);
+    this.addPerimeterTrim(structure, 22.16, 16.56, 2.2, 13.31, 2.15, 0.08, 0.14);
+    this.addPerimeterTrim(structure, 21.88, 16.28, 2.2, 12.82, 2.15, 0.05, 0.1);
+    this.addArchitecturalBlock(structure, 21.2, 0.07, 15.6, 2.2, 12.79, 2.15, this.mats.timber, 2.4, false, true);
+
+    // Glazed 4-storey atrium skylight lantern crowning the double-height atrium void
+    this.addArchitecturalBlock(structure, 7.6, 0.28, 5.4, 6.8, 13.48, 5.2, this.mats.bronze, 2.0, false, true);
+    const skylightGlass = new THREE.Mesh(
+      this.trackGeo(new THREE.BoxGeometry(7.1, 0.12, 4.9)),
+      this.mats.glass
+    );
+    skylightGlass.position.set(6.8, 13.56, 5.2);
+    structure.add(skylightGlass);
+
+    // World-UV-scaled structural travertine piers with bronze plinth shoes & bevelled capitals
     const columnPositions: Array<[number, number, number, number, number]> = [
       [-12.2, 9.6, 1.35, 1.35, 9.25],
       [-5.4, 9.6, 1.5, 0.95, 13.05],
@@ -268,11 +392,21 @@ export class CampusExterior {
     for (const [cx, cz, cw, cd, topY] of columnPositions) {
       const startY = cx === -8.2 || (cx === 12.4 && cz === -5.4) ? 9.25 : 0.85;
       const h = topY - startY;
-      this.addBox(structure, cw, h, cd, cx, startY + h / 2, cz, this.mats.limestone);
+      this.addArchitecturalBlock(structure, cw, h, cd, cx, startY + h / 2, cz, this.mats.limestone, 2.6);
       this.addBox(structure, cw + 0.08, 0.14, cd + 0.08, cx, startY + 0.07, cz, this.mats.bronze, false, true);
+      this.addBox(structure, cw + 0.06, 0.06, cd + 0.06, cx, topY - 0.03, cz, this.mats.bronze, false, true);
     }
 
-    this.addBox(structure, 9.0, 11.8, 7.2, -2.4, 6.8, -0.6, this.mats.porcelain, true, true);
+    // Bloomberg-inspired projecting anodized bronze architectural fins along Level 3 upper crown
+    for (let fx = -1.6; fx <= 11.4; fx += 1.62) {
+      this.addBox(structure, 0.07, 3.32, 0.42, fx, 11.15, 9.86, this.mats.bronze, true, true);
+    }
+    for (let fz = -4.6; fz <= 8.6; fz += 1.65) {
+      this.addBox(structure, 0.42, 3.32, 0.07, 12.66, 11.15, fz, this.mats.bronze, true, true);
+    }
+
+    // Architectural concrete core volume
+    this.addArchitecturalBlock(structure, 9.0, 11.8, 7.2, -2.4, 6.8, -0.6, this.mats.porcelain, 3.0, true, true);
 
     this.root.add(structure);
   }
@@ -290,13 +424,14 @@ export class CampusExterior {
     this.addBox(atrium, 3.92, 0.08, 1.02, 6.4, 2.06, 4.4, this.mats.timber);
     this.addBox(atrium, 3.5, 0.05, 0.08, 6.4, 1.05, 4.9, this.mats.warmLightFixture, false, false);
 
-    // Atrium visitor lounge grouping (rug + 2 modern armchairs + low stone table)
-    this.addBox(atrium, 3.4, 0.03, 2.4, 9.4, 1.02, 6.0, this.mats.interiorRug, false, true);
-    this.addBox(atrium, 0.95, 0.42, 0.85, 8.4, 1.24, 5.9, this.mats.interiorFabricWarm);
-    this.addBox(atrium, 0.22, 0.44, 0.85, 8.0, 1.58, 5.9, this.mats.interiorFabricWarm);
-    this.addBox(atrium, 0.95, 0.42, 0.85, 10.4, 1.24, 5.9, this.mats.interiorFabricWarm);
-    this.addBox(atrium, 0.22, 0.44, 0.85, 10.8, 1.58, 5.9, this.mats.interiorFabricWarm);
-    this.addBox(atrium, 0.95, 0.34, 0.65, 9.4, 1.2, 5.9, this.mats.limestone);
+    // Atrium visitor lounge grouping (procedural fallback hidden once Phase 1 CC0 GLBs load)
+    this.addBox(atrium, 3.6, 0.03, 2.6, 9.4, 1.02, 5.9, this.mats.interiorRug, false, true);
+    this.addBox(this.proceduralLobbyLounge, 0.95, 0.42, 0.85, 8.4, 1.24, 5.9, this.mats.interiorFabricWarm);
+    this.addBox(this.proceduralLobbyLounge, 0.22, 0.44, 0.85, 8.0, 1.58, 5.9, this.mats.interiorFabricWarm);
+    this.addBox(this.proceduralLobbyLounge, 0.95, 0.42, 0.85, 10.4, 1.24, 5.9, this.mats.interiorFabricWarm);
+    this.addBox(this.proceduralLobbyLounge, 0.22, 0.44, 0.85, 10.8, 1.58, 5.9, this.mats.interiorFabricWarm);
+    this.addBox(this.proceduralLobbyLounge, 0.95, 0.34, 0.65, 9.4, 1.2, 5.9, this.mats.limestone);
+    atrium.add(this.proceduralLobbyLounge);
 
     // Floating-tread timber open staircase + slender bronze stringer + glass rail
     for (let s = 0; s < 14; s++) {
@@ -361,13 +496,16 @@ export class CampusExterior {
     const { width, height, depth } = spec;
     const variant = spec.roomVariant ?? 0;
 
-    // 1. Deep architectural bronze reveal frame
-    const frameThick = 0.14;
+    // 1. Deep architectural bronze reveal frame (inset 0.035m from stone piers/slabs to eliminate z-fighting)
+    const inset = 0.035;
+    const fw = width - inset * 2;
+    const fh = height - inset * 2;
+    const frameThick = 0.12;
     const revealD = 0.58;
-    this.addBox(bay, width, frameThick, revealD, 0, height / 2 - frameThick / 2, -revealD / 2, this.mats.bronze);
-    this.addBox(bay, width, frameThick, revealD, 0, -height / 2 + frameThick / 2, -revealD / 2, this.mats.bronze);
-    this.addBox(bay, frameThick, height, revealD, -width / 2 + frameThick / 2, 0, -revealD / 2, this.mats.bronze);
-    this.addBox(bay, frameThick, height, revealD, width / 2 - frameThick / 2, 0, -revealD / 2, this.mats.bronze);
+    this.addBox(bay, fw, frameThick, revealD, 0, fh / 2 - frameThick / 2, -revealD / 2 - 0.02, this.mats.bronze);
+    this.addBox(bay, fw, frameThick, revealD, 0, -fh / 2 + frameThick / 2, -revealD / 2 - 0.02, this.mats.bronze);
+    this.addBox(bay, frameThick, fh - frameThick * 2, revealD, -fw / 2 + frameThick / 2, 0, -revealD / 2 - 0.02, this.mats.bronze);
+    this.addBox(bay, frameThick, fh - frameThick * 2, revealD, fw / 2 - frameThick / 2, 0, -revealD / 2 - 0.02, this.mats.bronze);
 
     // 2. Slim mullions & transom
     for (let i = 1; i < spec.mullionCount; i++) {
