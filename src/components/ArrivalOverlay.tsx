@@ -21,7 +21,7 @@ export const ArrivalOverlay: React.FC<ArrivalOverlayProps> = ({
     >
       <div className="pointer-events-auto glass-panel p-6 shadow-xl">
         <p className="font-mono text-xs tracking-[0.12em] text-telemetry uppercase">
-          Arrival Plaza · Architectural Exhibition
+          Arrival Plaza · Innovation Campus
         </p>
 
         <h1 className="mt-2 font-display text-3xl sm:text-4xl font-semibold tracking-[-0.03em] text-ink-primary">
@@ -44,9 +44,9 @@ export const ArrivalOverlay: React.FC<ArrivalOverlayProps> = ({
           <button
             type="button"
             onClick={onLaunchFlight}
-            className="bg-signal px-3.5 py-2 font-mono text-xs font-medium text-signalInk transition-opacity hover:opacity-90"
+            className="bg-signal px-3.5 py-2 font-mono text-xs font-medium text-signalInk hover:opacity-90"
           >
-            Launch Building Flight ↓
+            Explore Campus ↓
           </button>
 
           <button

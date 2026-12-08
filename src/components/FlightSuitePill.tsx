@@ -13,6 +13,7 @@ interface FlightSuitePillProps {
   activeSuiteId: string | null;
   onEnterSuite: (suiteId: string) => void;
   onOpenArchive: (tab: ArchiveTab) => void;
+  onReturnArrival?: () => void;
 }
 
 export const FlightSuitePill: React.FC<FlightSuitePillProps> = ({
@@ -21,6 +22,7 @@ export const FlightSuitePill: React.FC<FlightSuitePillProps> = ({
   activeSuiteId,
   onEnterSuite,
   onOpenArchive,
+  onReturnArrival,
 }) => {
   if (activeSuiteId || activeWing === 'arrival') return null;
 
@@ -35,8 +37,8 @@ export const FlightSuitePill: React.FC<FlightSuitePillProps> = ({
             Rooftop Crown · Credentials &amp; Engineering Archive
           </p>
           <p className="mt-1.5 text-sm text-ink-secondary">
-            Click any of the 6 verified certificates along the rooftop arc to inspect full
-            resolution, or browse internships, all 9 lab systems, and contact links below.
+            Browse internships, all 6 verified certificates, all 9 lab systems, and contact links
+            below.
           </p>
           <div className="mt-3.5 flex flex-wrap gap-2">
             <button
@@ -67,13 +69,21 @@ export const FlightSuitePill: React.FC<FlightSuitePillProps> = ({
             >
               Contact
             </button>
+            {onReturnArrival && (
+              <button
+                type="button"
+                onClick={onReturnArrival}
+                className="border border-hairline px-3 py-1.5 font-mono text-xs text-ink-secondary hover:border-signal hover:text-ink-primary"
+              >
+                Return to Arrival
+              </button>
+            )}
           </div>
         </div>
       </section>
     );
   }
 
-  // Chapter 2 perimeter flight: quiet minimal suite pill
   const wingStop = WING_STOPS.find((w) => w.id === activeWing);
   const suite = hoveredSuite ?? getSuiteById(wingStop?.featuredSuiteId ?? null);
   if (!suite) return null;
@@ -97,6 +107,15 @@ export const FlightSuitePill: React.FC<FlightSuitePillProps> = ({
         >
           Enter Suite ↵
         </button>
+        {onReturnArrival && (
+          <button
+            type="button"
+            onClick={onReturnArrival}
+            className="border border-hairline px-2 py-1 font-mono text-[11px] text-ink-secondary hover:border-signal hover:text-ink-primary"
+          >
+            Arrival
+          </button>
+        )}
       </div>
     </div>
   );

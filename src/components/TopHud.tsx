@@ -1,12 +1,15 @@
 import React from 'react';
 import { PROFILE, type ThemeMode, type ViewMode } from '../data/portfolioData';
+import { type QualityTier } from '../three/CampusSceneEngine';
 
 interface TopHudProps {
   viewMode: ViewMode;
   theme: ThemeMode;
+  qualityTier: QualityTier;
   synthActive: boolean;
   isMobile: boolean;
   onChangeViewMode: (mode: ViewMode) => void;
+  onChangeQualityTier: (tier: QualityTier) => void;
   onToggleTheme: () => void;
   onToggleSynth: () => void;
   onOpenPalette: () => void;
@@ -16,16 +19,18 @@ interface TopHudProps {
 export const TopHud: React.FC<TopHudProps> = ({
   viewMode,
   theme,
+  qualityTier,
   synthActive,
   isMobile,
   onChangeViewMode,
+  onChangeQualityTier,
   onToggleTheme,
   onToggleSynth,
   onOpenPalette,
   onBrandClick,
 }) => {
-  const signalColor = theme === 'dark' ? '#FFB703' : '#E11D48';
-  const mutedColor = theme === 'dark' ? '#93C5FD' : '#475569';
+  const signalColor = theme === 'dark' ? '#E9785B' : '#D95538';
+  const mutedColor = theme === 'dark' ? '#79D4D0' : '#4B586B';
 
   return (
     <header className="glass-panel fixed inset-x-0 top-0 z-40 border-b border-hairline">
@@ -43,35 +48,68 @@ export const TopHud: React.FC<TopHudProps> = ({
           </span>
         </button>
 
-        {/* Center: 3D World | Fast Read 2D segmented switch (desktop/tablet) */}
+        {/* Center: 3D World | Fast Read 2D + Quality Tier switch */}
         {!isMobile && (
-          <div
-            role="group"
-            aria-label="Portfolio view mode"
-            className="flex items-center border border-hairline bg-void/50 p-0.5 font-mono text-[11px]"
-          >
-            <button
-              type="button"
-              onClick={() => onChangeViewMode('3d')}
-              className={`px-2.5 py-1 ${
-                viewMode === '3d'
-                  ? 'bg-signal text-signalInk font-medium'
-                  : 'text-ink-secondary hover:text-ink-primary'
-              }`}
+          <div className="flex items-center gap-2">
+            <div
+              role="group"
+              aria-label="Portfolio view mode"
+              className="flex items-center border border-hairline bg-void/50 p-0.5 font-mono text-[11px]"
             >
-              3D World
-            </button>
-            <button
-              type="button"
-              onClick={() => onChangeViewMode('2d')}
-              className={`px-2.5 py-1 ${
-                viewMode === '2d'
-                  ? 'bg-signal text-signalInk font-medium'
-                  : 'text-ink-secondary hover:text-ink-primary'
-              }`}
-            >
-              Fast Read 2D
-            </button>
+              <button
+                type="button"
+                onClick={() => onChangeViewMode('3d')}
+                className={`px-2.5 py-1 ${
+                  viewMode === '3d'
+                    ? 'bg-signal text-signalInk font-medium'
+                    : 'text-ink-secondary hover:text-ink-primary'
+                }`}
+              >
+                3D Campus
+              </button>
+              <button
+                type="button"
+                onClick={() => onChangeViewMode('2d')}
+                className={`px-2.5 py-1 ${
+                  viewMode === '2d'
+                    ? 'bg-signal text-signalInk font-medium'
+                    : 'text-ink-secondary hover:text-ink-primary'
+                }`}
+              >
+                Fast Read 2D
+              </button>
+            </div>
+
+            {viewMode === '3d' && (
+              <div
+                role="group"
+                aria-label="3D graphics quality tier"
+                className="hidden lg:flex items-center border border-hairline bg-void/40 p-0.5 font-mono text-[10px]"
+              >
+                <button
+                  type="button"
+                  onClick={() => onChangeQualityTier('high')}
+                  className={`px-2 py-0.5 ${
+                    qualityTier === 'high'
+                      ? 'bg-concrete text-ink-primary font-medium'
+                      : 'text-ink-secondary hover:text-ink-primary'
+                  }`}
+                >
+                  High
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onChangeQualityTier('balanced')}
+                  className={`px-2 py-0.5 ${
+                    qualityTier === 'balanced'
+                      ? 'bg-concrete text-ink-primary font-medium'
+                      : 'text-ink-secondary hover:text-ink-primary'
+                  }`}
+                >
+                  Balanced
+                </button>
+              </div>
+            )}
           </div>
         )}
 
@@ -115,7 +153,6 @@ export const TopHud: React.FC<TopHudProps> = ({
             aria-label={synthActive ? 'Mute Synth Audio' : 'Enable Synth Audio'}
             aria-pressed={synthActive}
           >
-            {/* Custom 5-bar animated SVG waveform equalizer (NEVER a speaker icon) */}
             <svg
               width="18"
               height="12"

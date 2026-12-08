@@ -3,14 +3,18 @@ import { WING_STOPS, type WingId } from '../data/portfolioData';
 
 interface WingNavRailProps {
   activeWing: WingId;
+  activeSuiteTitle?: string | null;
   progress: number;
   onJumpWing: (wingId: WingId) => void;
+  onExitSuite?: () => void;
 }
 
 export const WingNavRail: React.FC<WingNavRailProps> = ({
   activeWing,
+  activeSuiteTitle,
   progress,
   onJumpWing,
+  onExitSuite,
 }) => {
   return (
     <nav
@@ -48,6 +52,16 @@ export const WingNavRail: React.FC<WingNavRailProps> = ({
             </button>
           );
         })}
+
+        {activeSuiteTitle && onExitSuite && (
+          <button
+            type="button"
+            onClick={onExitSuite}
+            className="ml-2 shrink-0 border border-signal px-2.5 py-1 font-mono text-[11px] text-ink-primary hover:bg-signal hover:text-signalInk"
+          >
+            Back to Building [ESC]
+          </button>
+        )}
       </div>
     </nav>
   );

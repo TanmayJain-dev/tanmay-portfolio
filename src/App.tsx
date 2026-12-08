@@ -11,12 +11,12 @@ import { FlightSuitePill } from './components/FlightSuitePill';
 import { Lightbox, type LightboxMedia } from './components/Lightbox';
 import { SuiteCaseStudyBar } from './components/SuiteCaseStudyBar';
 import { TopHud } from './components/TopHud';
+import { WebGLStatusBanner } from './components/WebGLStatusBanner';
 import { WingNavRail } from './components/WingNavRail';
 import {
   CERTIFICATES,
   getSuiteById,
   PROFILE,
-  PROJECT_SUITES,
   WING_STOPS,
   type ProjectSuite,
   type ThemeMode,
@@ -24,17 +24,31 @@ import {
   type WingId,
 } from './data/portfolioData';
 import { useViewportMode } from './hooks/useViewportMode';
-import { SocietyCubeSceneEngine } from './three/SocietyCubeScene';
+import {
+  CampusSceneEngine,
+  detectInitialQualityHint,
+  type QualityTier,
+} from './three/CampusSceneEngine';
+import { wingFromProgress } from './three/camera/waypoints';
 
 gsap.registerPlugin(ScrollTrigger);
 
-function wingFromProgress(p: number): WingId {
-  if (p < 0.22) return 'arrival';
-  if (p < 0.36) return 'north';
-  if (p < 0.51) return 'east';
-  if (p < 0.66) return 'south';
-  if (p < 0.78) return 'west';
-  return 'rooftop';
+interface NavHistoryState {
+  wing: WingId;
+  suiteId: string | null;
+}
+
+function isAuditQueryActive(): boolean {
+  if (typeof window === 'undefined') return false;
+  return new URLSearchParams(window.location.search).has('auditAngle');
+}
+
+function resolveInitialQuality(): QualityTier {
+  if (typeof window !== 'undefined') {
+    const q = new URLSearchParams(window.location.search).get('quality');
+    if (q === 'balanced' || q === 'high') return q;
+  }
+  return detectInitialQualityHint();
 }
 
 export const App: React.FC = () => {
@@ -42,12 +56,19 @@ export const App: React.FC = () => {
 
   const [theme, setTheme] = useState<ThemeMode>('dark');
   const [viewMode, setViewMode] = useState<ViewMode>('3d');
+  const [qualityTier, setQualityTier] = useState<QualityTier>(() => resolveInitialQuality());
   const [synthActive, setSynthActive] = useState(false);
 
   const [progress, setProgress] = useState(0);
   const [activeWing, setActiveWing] = useState<WingId>('arrival');
   const [hoveredSuite, setHoveredSuite] = useState<ProjectSuite | null>(null);
   const [activeSuiteId, setActiveSuiteId] = useState<string | null>(null);
+  const [activeScreenIndex, setActiveScreenIndex] = useState(0);
+
+  const [webglError, setWebglError] = useState<string | null>(null);
+  const [contextLost, setContextLost] = useState(false);
+  const [perfNotice, setPerfNotice] = useState<string | null>(null);
+  const [retrySeed, setRetrySeed] = useState(0);
 
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [archiveOpen, setArchiveOpen] = useState(false);
@@ -59,72 +80,32 @@ export const App: React.FC = () => {
 
   const canvasMountRef = useRef<HTMLDivElement | null>(null);
   const runwayRef = useRef<HTMLDivElement | null>(null);
-  const sceneRef = useRef<SocietyCubeSceneEngine | null>(null);
+  const sceneRef = useRef<CampusSceneEngine | null>(null);
   const lenisRef = useRef<Lenis | null>(null);
   const lastWingRef = useRef<WingId>('arrival');
+  const activeSuiteRef = useRef<string | null>(null);
+  const isPoppingRef = useRef(false);
 
   const is2DActive = isMobile || viewMode === '2d';
-
   const activeSuite = useMemo(() => getSuiteById(activeSuiteId) ?? null, [activeSuiteId]);
 
-  // Sync Dual Theme to DOM + Three.js engine
   useEffect(() => {
-    document.documentElement.dataset.theme = theme;
-    const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) {
-      meta.setAttribute('content', theme === 'dark' ? '#060C24' : '#DCE5EE');
-    }
-    sceneRef.current?.setTheme(theme);
-  }, [theme]);
-
-  // Sync active suite into Three.js engine
-  useEffect(() => {
-    sceneRef.current?.setActiveSuite(activeSuiteId);
+    activeSuiteRef.current = activeSuiteId;
   }, [activeSuiteId]);
 
-  const openLightbox = useCallback((items: LightboxMedia[], index: number) => {
-    archSynth.playSubtleClick();
-    setLightboxState({ items, index });
-  }, []);
-
-  const exitSuite = useCallback(() => {
-    setActiveSuiteId((prev) => {
-      if (prev) archSynth.playSuiteTransition(false);
-      return null;
-    });
-  }, []);
-
-  const enterSuite = useCallback(
-    (suiteId: string) => {
-      const suite = getSuiteById(suiteId);
-      if (!suite) return;
-
-      if (is2DActive) {
-        const el = document.getElementById(`bento-${suite.wing}`);
-        el?.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
-        return;
-      }
-
-      setActiveSuiteId(suiteId);
-      archSynth.playSuiteTransition(true);
-    },
-    [is2DActive, prefersReducedMotion]
-  );
-
-  const handleJumpWing = useCallback(
-    (wingId: WingId) => {
+  const scrollToWingTarget = useCallback(
+    (wingId: WingId, immediate = false) => {
       const stop = WING_STOPS.find((w) => w.id === wingId);
       if (!stop) return;
 
-      exitSuite();
-      const wingIdx = WING_STOPS.findIndex((w) => w.id === wingId);
-      archSynth.playWingTick(Math.max(0, wingIdx));
+      lastWingRef.current = wingId;
+      setActiveWing(wingId);
+      setProgress(stop.scrollTarget);
+      sceneRef.current?.setProgress(stop.scrollTarget);
 
       if (is2DActive) {
-        setActiveWing(wingId);
-        setProgress(stop.scrollTarget);
         const el = document.getElementById(`bento-${wingId}`);
-        el?.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+        el?.scrollIntoView({ behavior: prefersReducedMotion || immediate ? 'auto' : 'smooth' });
         return;
       }
 
@@ -133,18 +114,164 @@ export const App: React.FC = () => {
 
       if (lenisRef.current) {
         lenisRef.current.scrollTo(targetY, {
-          duration: prefersReducedMotion ? 0.01 : 1.15,
+          immediate: immediate || prefersReducedMotion,
+          duration: immediate || prefersReducedMotion ? 0.01 : 1.05,
           easing: (x: number) => 1 - Math.pow(1 - x, 3),
         });
       } else {
         window.scrollTo({
           top: targetY,
-          behavior: prefersReducedMotion ? 'auto' : 'smooth',
+          behavior: immediate || prefersReducedMotion ? 'auto' : 'smooth',
         });
       }
     },
-    [exitSuite, is2DActive, prefersReducedMotion]
+    [is2DActive, prefersReducedMotion]
   );
+
+  const pushNavHistory = useCallback((state: NavHistoryState) => {
+    if (isPoppingRef.current || isAuditQueryActive() || typeof window === 'undefined') return;
+    const current = window.history.state as NavHistoryState | null;
+    if (current && current.wing === state.wing && current.suiteId === state.suiteId) {
+      return;
+    }
+    const hash = state.suiteId ? `#suite=${state.suiteId}` : `#wing=${state.wing}`;
+    window.history.pushState(state, '', hash);
+  }, []);
+
+  // Sync Dual Theme to DOM + Three.js engine
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) {
+      meta.setAttribute('content', theme === 'dark' ? '#141F32' : '#F4F0E7');
+    }
+    sceneRef.current?.setTheme(theme);
+  }, [theme]);
+
+  // Sync Quality Tier into Three.js engine
+  useEffect(() => {
+    sceneRef.current?.setQualityTier(qualityTier);
+  }, [qualityTier]);
+
+  // Sync active suite into Three.js engine + pause scroll rail while inside Presentation Studio
+  useEffect(() => {
+    sceneRef.current?.setActiveSuite(activeSuiteId, 0);
+    setActiveScreenIndex(0);
+    if (lenisRef.current) {
+      if (activeSuiteId) {
+        lenisRef.current.stop();
+      } else {
+        lenisRef.current.start();
+      }
+    }
+  }, [activeSuiteId]);
+
+  const handleSelectScreenIndex = useCallback((index: number) => {
+    archSynth.playSubtleClick();
+    setActiveScreenIndex(index);
+    sceneRef.current?.setSuiteScreenIndex(index);
+  }, []);
+
+  const openLightbox = useCallback((items: LightboxMedia[], index: number) => {
+    archSynth.playSubtleClick();
+    setLightboxState({ items, index });
+  }, []);
+
+  const exitSuite = useCallback(
+    (pushHistory = true) => {
+      setActiveSuiteId((prev) => {
+        if (!prev) return null;
+        archSynth.playSuiteTransition(false);
+        if (pushHistory) {
+          pushNavHistory({ wing: lastWingRef.current, suiteId: null });
+        }
+        return null;
+      });
+    },
+    [pushNavHistory]
+  );
+
+  const enterSuite = useCallback(
+    (suiteId: string, pushHistory = true) => {
+      const suite = getSuiteById(suiteId);
+      if (!suite) return;
+
+      if (is2DActive) {
+        scrollToWingTarget(suite.wing, false);
+        return;
+      }
+
+      if (lastWingRef.current !== suite.wing) {
+        if (lenisRef.current) lenisRef.current.start();
+        scrollToWingTarget(suite.wing, true);
+      }
+
+      if (activeSuiteRef.current !== suiteId) {
+        setActiveSuiteId(suiteId);
+        setActiveScreenIndex(0);
+        archSynth.playSuiteTransition(true);
+        if (pushHistory) {
+          pushNavHistory({ wing: suite.wing, suiteId });
+        }
+      }
+    },
+    [is2DActive, pushNavHistory, scrollToWingTarget]
+  );
+
+  const handleJumpWing = useCallback(
+    (wingId: WingId, pushHistory = true) => {
+      const stop = WING_STOPS.find((w) => w.id === wingId);
+      if (!stop) return;
+
+      const wasInSuite = Boolean(activeSuiteRef.current);
+      if (wasInSuite) {
+        setActiveSuiteId(null);
+        archSynth.playSuiteTransition(false);
+        if (lenisRef.current) lenisRef.current.start();
+      }
+
+      const wingIdx = WING_STOPS.findIndex((w) => w.id === wingId);
+      archSynth.playWingTick(Math.max(0, wingIdx));
+      scrollToWingTarget(wingId, false);
+
+      if (pushHistory) {
+        pushNavHistory({ wing: wingId, suiteId: null });
+      }
+    },
+    [pushNavHistory, scrollToWingTarget]
+  );
+
+  // Browser Back / Forward navigation support
+  useEffect(() => {
+    if (isAuditQueryActive()) return;
+
+    if (!window.history.state) {
+      window.history.replaceState(
+        { wing: 'arrival', suiteId: null } as NavHistoryState,
+        '',
+        window.location.hash || '#wing=arrival'
+      );
+    }
+
+    const onPopState = (e: PopStateEvent) => {
+      const st = (e.state as NavHistoryState | null) ?? { wing: 'arrival', suiteId: null };
+      isPoppingRef.current = true;
+      try {
+        if (st.suiteId) {
+          enterSuite(st.suiteId, false);
+        } else {
+          exitSuite(false);
+          if (lenisRef.current) lenisRef.current.start();
+          scrollToWingTarget(st.wing ?? 'arrival', false);
+        }
+      } finally {
+        isPoppingRef.current = false;
+      }
+    };
+
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, [enterSuite, exitSuite, scrollToWingTarget]);
 
   const handleToggleTheme = useCallback(() => {
     archSynth.playSubtleClick();
@@ -168,13 +295,22 @@ export const App: React.FC = () => {
       archSynth.playSubtleClick();
       setActiveSuiteId(null);
       setHoveredSuite(null);
+      setPerfNotice(null);
       setViewMode(mode);
       window.scrollTo({ top: 0, behavior: 'auto' });
     },
     [viewMode]
   );
 
-  // Mount WebGL2 3-Chapter Society Cube Engine + Lenis + GSAP ScrollTrigger in 3D World mode
+  const handleRetry3D = useCallback(() => {
+    setWebglError(null);
+    setContextLost(false);
+    setPerfNotice(null);
+    setViewMode('3d');
+    setRetrySeed((s) => s + 1);
+  }, []);
+
+  // Mount WebGL2 Campus Engine + Lenis + GSAP ScrollTrigger in 3D mode with staged capability guards
   useEffect(() => {
     if (is2DActive || !canvasMountRef.current || !runwayRef.current) {
       return;
@@ -197,38 +333,73 @@ export const App: React.FC = () => {
       verifyUrl: c.verifyUrl,
     }));
 
-    const engine = new SocietyCubeSceneEngine(
-      canvasMountRef.current,
-      {
-        onSuiteHover: (suite) => setHoveredSuite(suite),
-        onSuiteEnter: (suiteId) => enterSuite(suiteId),
-        onSuiteScreenClick: (suiteId, screenIndex) => {
-          const suite = getSuiteById(suiteId);
-          if (!suite || suite.screens.length === 0) return;
-          openLightbox(
-            suite.screens.map((s) => ({
-              src: s.src,
-              title: `${suite.title} — ${s.label}`,
-              caption: suite.category,
-            })),
-            screenIndex
-          );
+    let engine: CampusSceneEngine;
+    try {
+      setWebglError(null);
+      engine = new CampusSceneEngine(
+        canvasMountRef.current,
+        {
+          onSuiteHover: (suite) => setHoveredSuite(suite),
+          onSuiteEnter: (suiteId) => enterSuite(suiteId),
+          onSuiteScreenClick: (suiteId, screenIndex) => {
+            const suite = getSuiteById(suiteId);
+            if (!suite || suite.screens.length === 0) return;
+            openLightbox(
+              suite.screens.map((s) => ({
+                src: s.src,
+                title: `${suite.title} — ${s.label}`,
+                caption: suite.category,
+              })),
+              screenIndex
+            );
+          },
+          onCertificateClick: (certIndex) => {
+            openLightbox(certGallery, certIndex);
+          },
+          onStagePhotoClick: (src) => {
+            const idx = Math.max(
+              0,
+              stageProofGallery.findIndex((item) => item.src === src)
+            );
+            openLightbox(stageProofGallery, idx);
+          },
+          onQualityAutoChanged: (tier) => {
+            setQualityTier(tier);
+            setPerfNotice(
+              'Switched 3D rendering to Balanced mode automatically to preserve responsiveness.'
+            );
+          },
+          onPerformanceDegraded: () => {
+            setPerfNotice(
+              'Hardware rendering appears strained. Fast Read 2D displays every project and screenshot cleanly.'
+            );
+          },
+          onContextLost: () => {
+            setContextLost(true);
+          },
+          onContextRestored: () => {
+            setContextLost(false);
+          },
+          onAssetWarning: () => {
+            setPerfNotice((prev) =>
+              prev ??
+              'An optional project slide image could not load in 3D; project notes and links remain available.'
+            );
+          },
         },
-        onCertificateClick: (certIndex) => {
-          openLightbox(certGallery, certIndex);
-        },
-        onStagePhotoClick: (src) => {
-          const idx = Math.max(
-            0,
-            stageProofGallery.findIndex((item) => item.src === src)
-          );
-          openLightbox(stageProofGallery, idx);
-        },
-      },
-      theme,
-      prefersReducedMotion
-    );
-    sceneRef.current = engine;
+        theme,
+        prefersReducedMotion,
+        qualityTier
+      );
+      sceneRef.current = engine;
+    } catch (err) {
+      const msg =
+        err instanceof Error
+          ? err.message
+          : 'WebGL graphics initialization failed on this device or browser.';
+      setWebglError(msg);
+      return;
+    }
 
     const lenis = new Lenis({
       lerp: prefersReducedMotion ? 1 : 0.085,
@@ -249,6 +420,7 @@ export const App: React.FC = () => {
       end: 'bottom bottom',
       scrub: true,
       onUpdate: (self) => {
+        if (activeSuiteRef.current) return;
         const p = self.progress;
         engine.setProgress(p);
         setProgress(p);
@@ -271,11 +443,10 @@ export const App: React.FC = () => {
       engine.dispose();
       sceneRef.current = null;
     };
-    // Note: theme changes are pushed live via engine.setTheme(theme) without recreating WebGL context
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [enterSuite, is2DActive, openLightbox, prefersReducedMotion]);
+  }, [enterSuite, is2DActive, openLightbox, prefersReducedMotion, retrySeed]);
 
-  // Global keyboard shortcuts: ⌘K, ESC, ENTER
+  // Global keyboard shortcuts: ⌘K, ESC, ENTER, ArrowLeft/ArrowRight inside Studio
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
@@ -300,6 +471,21 @@ export const App: React.FC = () => {
 
       if (paletteOpen || archiveOpen || lightboxState || is2DActive) return;
 
+      if (activeSuiteId && activeSuite && activeSuite.screens.length > 1) {
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          handleSelectScreenIndex((activeScreenIndex + 1) % activeSuite.screens.length);
+          return;
+        }
+        if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          handleSelectScreenIndex(
+            (activeScreenIndex - 1 + activeSuite.screens.length) % activeSuite.screens.length
+          );
+          return;
+        }
+      }
+
       if (e.key === 'Enter' && !activeSuiteId) {
         const target =
           hoveredSuite ??
@@ -314,11 +500,14 @@ export const App: React.FC = () => {
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [
+    activeScreenIndex,
+    activeSuite,
     activeSuiteId,
     activeWing,
     archiveOpen,
     enterSuite,
     exitSuite,
+    handleSelectScreenIndex,
     hoveredSuite,
     is2DActive,
     lightboxState,
@@ -331,15 +520,24 @@ export const App: React.FC = () => {
     };
   }, []);
 
+  const hideArrivalForAudit =
+    typeof window !== 'undefined' &&
+    ['2', '3', '4'].includes(new URLSearchParams(window.location.search).get('auditAngle') ?? '');
+
   return (
     <div className="relative min-h-screen bg-void text-ink-primary">
-      {/* Sticky Frosted Top HUD — Opens immediately onto Chapter 1 (Zero Entry Gate) */}
       <TopHud
         viewMode={is2DActive ? '2d' : '3d'}
         theme={theme}
+        qualityTier={qualityTier}
         synthActive={synthActive}
         isMobile={isMobile}
         onChangeViewMode={handleChangeViewMode}
+        onChangeQualityTier={(tier) => {
+          archSynth.playSubtleClick();
+          setQualityTier(tier);
+          setPerfNotice(null);
+        }}
         onToggleTheme={handleToggleTheme}
         onToggleSynth={handleToggleSynth}
         onOpenPalette={() => {
@@ -353,6 +551,7 @@ export const App: React.FC = () => {
         <FastReadBento
           theme={theme}
           onActiveWingChange={(wing, p) => {
+            lastWingRef.current = wing;
             setActiveWing(wing);
             setProgress(p);
           }}
@@ -360,79 +559,88 @@ export const App: React.FC = () => {
         />
       ) : (
         <>
-          {/* Fullscreen WebGL2 3-Chapter Architectural Exhibition */}
           <div
             ref={canvasMountRef}
             className="fixed inset-0 z-0 h-screen w-screen"
-            aria-label="Tanmay Jain 3D Architectural Exhibition"
+            aria-label="Tanmay Jain 3D Architectural Campus"
           />
 
-          {/* 720vh Scroll Runway */}
           <div ref={runwayRef} className="pointer-events-none relative z-10 h-[720vh] w-full" />
 
-          {/* Chapter 1: Left Editorial Column (Zero overlap with right-shifted pedestals) */}
           <ArrivalOverlay
-            visible={activeWing === 'arrival' && !activeSuiteId}
+            visible={activeWing === 'arrival' && !activeSuiteId && !hideArrivalForAudit}
             onLaunchFlight={() => handleJumpWing('north')}
             onSwitchTo2D={() => handleChangeViewMode('2d')}
           />
 
-          {/* Chapter 2 Minimal Floating Suite Pill / Chapter 3 Rooftop Controls */}
           <FlightSuitePill
             activeWing={activeWing}
             hoveredSuite={hoveredSuite}
             activeSuiteId={activeSuiteId}
-            onEnterSuite={enterSuite}
+            onEnterSuite={(id) => enterSuite(id)}
             onOpenArchive={handleOpenArchive}
+            onReturnArrival={() => handleJumpWing('arrival')}
           />
 
-          {/* Docked Case Study Bar underneath Fanned Suite Screens */}
           <SuiteCaseStudyBar
             suite={activeSuite}
-            onExitSuite={exitSuite}
-            onSelectScreen={(suiteId, screenIndex) => {
-              const suite = PROJECT_SUITES.find((s) => s.id === suiteId);
-              if (!suite || suite.screens.length === 0) return;
+            activeScreenIndex={activeScreenIndex}
+            prefersReducedMotion={prefersReducedMotion}
+            onExitSuite={() => exitSuite()}
+            onSelectScreenIndex={handleSelectScreenIndex}
+            onOpenScreenLightbox={(idx) => {
+              if (!activeSuite || activeSuite.screens.length === 0) return;
               openLightbox(
-                suite.screens.map((s) => ({
+                activeSuite.screens.map((s) => ({
                   src: s.src,
-                  title: `${suite.title} — ${s.label}`,
-                  caption: suite.category,
+                  title: `${activeSuite.title} — ${s.label}`,
+                  caption: activeSuite.category,
                 })),
-                screenIndex
+                idx
               );
             }}
+          />
+
+          <WebGLStatusBanner
+            webglError={webglError}
+            contextLost={contextLost}
+            perfNotice={perfNotice}
+            onRetry3D={handleRetry3D}
+            onSwitchTo2D={() => handleChangeViewMode('2d')}
+            onDismissNotice={() => setPerfNotice(null)}
           />
         </>
       )}
 
-      {/* Persistent Bottom Wing Navigation Rail */}
-      <WingNavRail activeWing={activeWing} progress={progress} onJumpWing={handleJumpWing} />
+      <WingNavRail
+        activeWing={activeWing}
+        activeSuiteTitle={activeSuite?.title ?? null}
+        progress={progress}
+        onJumpWing={(w) => handleJumpWing(w)}
+        onExitSuite={() => exitSuite()}
+      />
 
-      {/* Chapter 3 Rooftop Archive Drawer */}
       <ArchiveDrawer
         isOpen={archiveOpen}
         activeTab={archiveTab}
         onChangeTab={setArchiveTab}
         onClose={() => setArchiveOpen(false)}
         onOpenLightbox={openLightbox}
-        onEnterSuite={enterSuite}
+        onEnterSuite={(id) => enterSuite(id)}
       />
 
-      {/* ⌘K / Index Command Palette */}
       <CommandPalette
         isOpen={paletteOpen}
         viewMode={is2DActive ? '2d' : '3d'}
         theme={theme}
         onClose={() => setPaletteOpen(false)}
-        onJumpWing={handleJumpWing}
-        onEnterSuite={enterSuite}
+        onJumpWing={(w) => handleJumpWing(w)}
+        onEnterSuite={(id) => enterSuite(id)}
         onOpenArchive={handleOpenArchive}
         onToggleViewMode={() => handleChangeViewMode(viewMode === '3d' ? '2d' : '3d')}
         onToggleTheme={handleToggleTheme}
       />
 
-      {/* Full-Resolution Media Lightbox */}
       {lightboxState && (
         <Lightbox
           items={lightboxState.items}
