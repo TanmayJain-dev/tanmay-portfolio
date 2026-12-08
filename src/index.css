@@ -1,0 +1,169 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+[data-theme='dark'] {
+  --sky-zenith: #050e3c;
+  --sky-horizon: #1232a8;
+  --rgb-void: 6 12 36;
+  --rgb-concrete: 11 18 41;
+  --rgb-mullion: 24 37 77;
+  --rgb-panel: 8 16 48;
+  --rgb-ink-primary: 255 255 255;
+  --rgb-ink-secondary: 203 213 225;
+  --rgb-signal: 255 183 3;
+  --rgb-signal-ink: 6 12 36;
+  --rgb-telemetry: 147 197 253;
+  --bg-void: #060c24;
+  --bg-concrete: #0b1229;
+  --bg-mullion: #18254d;
+  --bg-panel: rgba(8, 16, 48, 0.86);
+  --bg-panel-solid: #081030;
+  --ink-primary: #ffffff;
+  --ink-secondary: #cbd5e1;
+  --signal: #ffb703;
+  --signal-bounce: #ff8c3b;
+  --signal-ink: #060c24;
+  --secondary-telemetry: #93c5fd;
+  --hairline: rgba(147, 197, 253, 0.25);
+  color-scheme: dark;
+}
+
+[data-theme='light'] {
+  --sky-zenith: #b8d0e4;
+  --sky-horizon: #edf4fa;
+  --rgb-void: 220 229 238;
+  --rgb-concrete: 244 246 249;
+  --rgb-mullion: 203 213 225;
+  --rgb-panel: 255 255 255;
+  --rgb-ink-primary: 15 23 42;
+  --rgb-ink-secondary: 71 85 105;
+  --rgb-signal: 225 29 72;
+  --rgb-signal-ink: 255 255 255;
+  --rgb-telemetry: 2 132 199;
+  --bg-void: #dce5ee;
+  --bg-concrete: #f4f6f9;
+  --bg-mullion: #cbd5e1;
+  --bg-panel: rgba(255, 255, 255, 0.92);
+  --bg-panel-solid: #ffffff;
+  --ink-primary: #0f172a;
+  --ink-secondary: #475569;
+  --signal: #e11d48;
+  --signal-bounce: #fb7185;
+  --signal-ink: #ffffff;
+  --secondary-telemetry: #0284c7;
+  --hairline: rgba(15, 23, 42, 0.18);
+  color-scheme: light;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-void);
+    color: var(--ink-primary);
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-void);
+    color: var(--ink-primary);
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    letter-spacing: -0.025em;
+    font-weight: 600;
+    color: var(--ink-primary);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.glass-panel {
+  background-color: var(--bg-panel);
+  border: 1px solid var(--hairline);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-void);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--hairline);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--signal);
+}
+
+/* Custom 5-bar animated SVG waveform equalizer */
+@keyframes eq-bar-1 {
+  0%, 100% { transform: scaleY(0.3); }
+  50% { transform: scaleY(0.95); }
+}
+
+@keyframes eq-bar-2 {
+  0%, 100% { transform: scaleY(0.85); }
+  45% { transform: scaleY(0.28); }
+}
+
+@keyframes eq-bar-3 {
+  0%, 100% { transform: scaleY(0.45); }
+  55% { transform: scaleY(1); }
+}
+
+@keyframes eq-bar-4 {
+  0%, 100% { transform: scaleY(0.92); }
+  40% { transform: scaleY(0.35); }
+}
+
+@keyframes eq-bar-5 {
+  0%, 100% { transform: scaleY(0.38); }
+  60% { transform: scaleY(0.84); }
+}
+
+.eq-active-1 {
+  transform-origin: center bottom;
+  animation: eq-bar-1 1.05s ease-in-out infinite;
+}
+.eq-active-2 {
+  transform-origin: center bottom;
+  animation: eq-bar-2 0.82s ease-in-out infinite;
+}
+.eq-active-3 {
+  transform-origin: center bottom;
+  animation: eq-bar-3 1.2s ease-in-out infinite;
+}
+.eq-active-4 {
+  transform-origin: center bottom;
+  animation: eq-bar-4 0.92s ease-in-out infinite;
+}
+.eq-active-5 {
+  transform-origin: center bottom;
+  animation: eq-bar-5 1.12s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eq-active-1,
+  .eq-active-2,
+  .eq-active-3,
+  .eq-active-4,
+  .eq-active-5 {
+    animation: none;
+  }
+}
