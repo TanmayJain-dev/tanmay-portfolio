@@ -1,0 +1,126 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-void: #060709;
+  --bg-surface: #0d0f14;
+  --bg-hairline: rgba(237, 234, 228, 0.12);
+  --ink-primary: #edeae4;
+  --ink-secondary: #a6a29a;
+  --accent-signal: #ff4d00;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-void);
+    color: var(--ink-primary);
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    color-scheme: dark;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-void);
+    color: var(--ink-primary);
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    letter-spacing: -0.03em;
+    font-weight: 500;
+    color: var(--ink-primary);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom hairline architectural panel */
+.obsidian-panel {
+  background: rgba(13, 15, 20, 0.88);
+  border: 1px solid var(--bg-hairline);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Custom thin dark scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: #060709;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(237, 234, 228, 0.18);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 77, 0, 0.7);
+}
+
+/* 5-bar waveform equalizer animation (custom SVG bars) */
+@keyframes eq-bar-1 {
+  0%, 100% { transform: scaleY(0.32); }
+  50% { transform: scaleY(0.95); }
+}
+
+@keyframes eq-bar-2 {
+  0%, 100% { transform: scaleY(0.85); }
+  45% { transform: scaleY(0.28); }
+}
+
+@keyframes eq-bar-3 {
+  0%, 100% { transform: scaleY(0.45); }
+  55% { transform: scaleY(1); }
+}
+
+@keyframes eq-bar-4 {
+  0%, 100% { transform: scaleY(0.92); }
+  40% { transform: scaleY(0.36); }
+}
+
+@keyframes eq-bar-5 {
+  0%, 100% { transform: scaleY(0.38); }
+  60% { transform: scaleY(0.82); }
+}
+
+.eq-active-1 {
+  transform-origin: center bottom;
+  animation: eq-bar-1 1.05s ease-in-out infinite;
+}
+.eq-active-2 {
+  transform-origin: center bottom;
+  animation: eq-bar-2 0.82s ease-in-out infinite;
+}
+.eq-active-3 {
+  transform-origin: center bottom;
+  animation: eq-bar-3 1.2s ease-in-out infinite;
+}
+.eq-active-4 {
+  transform-origin: center bottom;
+  animation: eq-bar-4 0.92s ease-in-out infinite;
+}
+.eq-active-5 {
+  transform-origin: center bottom;
+  animation: eq-bar-5 1.12s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eq-active-1,
+  .eq-active-2,
+  .eq-active-3,
+  .eq-active-4,
+  .eq-active-5 {
+    animation: none;
+  }
+}
