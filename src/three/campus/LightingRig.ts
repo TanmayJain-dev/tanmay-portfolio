@@ -174,10 +174,10 @@ export class LightingRig {
     this.sunLight.shadow.mapSize.set(1536, 1536);
     this.sunLight.shadow.camera.near = 10;
     this.sunLight.shadow.camera.far = 140;
-    this.sunLight.shadow.camera.left = -36;
-    this.sunLight.shadow.camera.right = 36;
-    this.sunLight.shadow.camera.top = 30;
-    this.sunLight.shadow.camera.bottom = -22;
+    this.sunLight.shadow.camera.left = -46;
+    this.sunLight.shadow.camera.right = 46;
+    this.sunLight.shadow.camera.top = 36;
+    this.sunLight.shadow.camera.bottom = -28;
     this.sunLight.shadow.bias = -0.0004;
     this.sunLight.shadow.normalBias = 0.025;
     this.sunLight.shadow.radius = 2.4;
@@ -189,12 +189,12 @@ export class LightingRig {
 
     // Selective warm interior practical lights (capped to 2 in Balanced mode for older iGPUs)
     const interiorSpots: Array<{ pos: [number, number, number]; distance: number; weight: number }> = [
-      { pos: [6.4, 4.8, 5.2], distance: 18, weight: 1.35 },   // Double-height Grand Lobby atrium
-      { pos: [-5.5, 7.2, 6.2], distance: 15, weight: 1.05 },  // North flagship wing
-      { pos: [8.8, 7.2, -1.2], distance: 14, weight: 1.0 },   // East wing
-      { pos: [0.5, 7.2, -6.5], distance: 14, weight: 0.95 },  // South wing
-      { pos: [-8.2, 7.2, -1.0], distance: 14, weight: 0.95 }, // West wing
-      { pos: [1.2, 14.8, 1.8], distance: 15, weight: 1.0 },   // 4th floor crown & rooftop
+      { pos: [0.5, 6.2, 1.5], distance: 22, weight: 1.45 },    // Triple-height Central Atrium & Sky-Bridge
+      { pos: [-12.2, 11.4, 9.8], distance: 18, weight: 1.15 }, // West Wing Cantilevered Upper Volume
+      { pos: [12.0, 7.4, 4.5], distance: 16, weight: 1.0 },    // East Wing Bronze Fin Elevation
+      { pos: [12.0, 7.4, -5.5], distance: 16, weight: 0.95 },  // South-East Wing
+      { pos: [-14.5, 7.4, -2.5], distance: 16, weight: 0.95 }, // West Wing Base
+      { pos: [-12.2, 19.0, 1.5], distance: 16, weight: 1.0 },  // West Rooftop Observatory Crown
     ];
 
     for (const spot of interiorSpots) {

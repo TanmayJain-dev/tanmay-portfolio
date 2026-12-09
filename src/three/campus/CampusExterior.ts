@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { PROJECT_SUITES, type CubeFace, type ProjectSuite } from '../../data/portfolioData';
-import { CampusMaterialLibrary } from './materials';
 import type { AssetRegistry } from '../assets/AssetRegistry';
+import { CampusMaterialLibrary } from './materials';
 
 export interface SuiteAnchor {
   suite: ProjectSuite;
@@ -43,6 +43,21 @@ const FACE_NORMALS: Record<CubeFace, THREE.Vector3> = {
   west: new THREE.Vector3(-1, 0, 0),
 };
 
+/**
+ * Unified 4-Floor Architectural Elevation Datums (Exact, Zero Discrepancies):
+ *   Ground Plaza Datum  =  0.00 m
+ *   Level 1 FFL (Plinth)=  0.80 m  (Floor-to-floor: 4.80 m)
+ *   Level 2 FFL         =  5.60 m  (Floor-to-floor: 4.00 m)
+ *   Level 3 FFL         =  9.60 m  (Floor-to-floor: 4.00 m — Sky-Bridge & Cantilever Base)
+ *   Level 4 FFL         = 13.60 m  (Floor-to-floor: 4.00 m — East Wing Stepped Terrace)
+ *   Main Roof Slab Top  = 17.60 m  (West Crown Observatory + Floating Pergola up to 20.60 m)
+ */
+const L1_FFL = 0.8;
+const L2_FFL = 5.6;
+const L3_FFL = 9.6;
+const L4_FFL = 13.6;
+const ROOF_TOP = 17.6;
+
 export class CampusExterior {
   public readonly root = new THREE.Group();
   public readonly interactables: THREE.Object3D[] = [];
@@ -59,18 +74,18 @@ export class CampusExterior {
 
   constructor(mats: CampusMaterialLibrary) {
     this.mats = mats;
-    this.root.name = 'InnovationCampusExterior';
+    this.root.name = 'HeadquartersTwinWingExterior';
     this.unitBoxGeo = this.trackGeo(new THREE.BoxGeometry(1, 1, 1));
 
-    this.buildSiteAndPlaza();
-    this.buildPodiumAndSteps();
-    this.buildPrimaryStructureAndSlabs();
-    this.buildCentralAtriumAndEntrance();
-    this.buildWingFacadesAndInteriors();
-    this.buildMidLevelTerrace();
-    this.buildRooftopPavilionAndPergola();
-    this.buildLandscapingAndSiteFurniture();
+    this.buildSitePlazaAndReflectingPool();
+    this.buildAsymmetricTwinWingStructure();
+    this.buildTripleHeightAtriumInterior();
+    this.buildWingFacadesAndSuiteBays();
+    this.buildEastSteppedTerrace();
+    this.buildWestCrownPavilionAndPergola();
+    this.buildLandscapingAndPerimeter();
     this.buildDistantSkyline();
+
     this.loadedModelsGroup.name = 'LoadedCC0Models';
     this.root.add(this.loadedModelsGroup);
     this.flushInstancedBoxes();
@@ -102,8 +117,8 @@ export class CampusExterior {
   }
 
   /**
-   * Builds a world-space UV-scaled architectural mesh (1 texture tile = tileSize meters)
-   * so travertine, concrete, and oak PBR maps never stretch on tall piers or wide cantilevered slabs.
+   * World-space UV-scaled architectural block (1 texture tile = tileSize meters) so
+   * Travertine009, Concrete034, and WoodFloor051 never stretch on tall piers or wide cantilevers.
    */
   private addArchitecturalBlock(
     parent: THREE.Object3D,
@@ -120,14 +135,13 @@ export class CampusExterior {
   ): THREE.Mesh {
     const geo = this.trackGeo(new THREE.BoxGeometry(w, h, d));
     const uv = geo.attributes.uv;
-    // BoxGeometry face order: +X, -X, +Y, -Y, +Z, -Z (4 verts per face)
     const faceScales: Array<[number, number]> = [
-      [d / tileSize, h / tileSize], // +X
-      [d / tileSize, h / tileSize], // -X
-      [w / tileSize, d / tileSize], // +Y
-      [w / tileSize, d / tileSize], // -Y
-      [w / tileSize, h / tileSize], // +Z
-      [w / tileSize, h / tileSize], // -Z
+      [d / tileSize, h / tileSize],
+      [d / tileSize, h / tileSize],
+      [w / tileSize, d / tileSize],
+      [w / tileSize, d / tileSize],
+      [w / tileSize, h / tileSize],
+      [w / tileSize, h / tileSize],
     ];
     for (let f = 0; f < 6; f++) {
       const [su, sv] = faceScales[f];
@@ -146,8 +160,8 @@ export class CampusExterior {
   }
 
   /**
-   * Mounts verified Phase 1 Draco-compressed CC0 models into the visible double-height lobby
-   * and stepped rooftop terrace via shared geometry/material clones. Gracefully skips missing assets.
+   * Mounts verified Phase 1 Draco-compressed CC0 models into the visible triple-height lobby
+   * and stepped East/West terraces via shared geometry/material clones. Gracefully skips missing assets.
    */
   public attachLoadedModels(registry: AssetRegistry): void {
     const mount = (
@@ -169,87 +183,78 @@ export class CampusExterior {
       });
     };
 
-    // Stage 1: Double-height Grand Lobby lounge grouping (replaces placeholder boxes when loaded)
+    // Stage 1: Grand Lobby Lounge inside the Triple-Height Atrium
     mount('model_lounge_chair', [
-      { pos: [8.45, 1.03, 5.85], rotY: Math.PI * 0.48, scale: 1.05 },
-      { pos: [10.45, 1.03, 5.85], rotY: -Math.PI * 0.48, scale: 1.05 },
+      { pos: [-2.4, L1_FFL + 0.04, 3.2], rotY: Math.PI * 0.42, scale: 1.05 },
+      { pos: [-0.2, L1_FFL + 0.04, 3.2], rotY: -Math.PI * 0.42, scale: 1.05 },
     ]);
-    mount('model_coffee_table_01', [{ pos: [9.45, 1.03, 5.85], rotY: 0, scale: 1.05 }]);
+    mount('model_coffee_table_01', [{ pos: [-1.3, L1_FFL + 0.04, 3.2], rotY: 0, scale: 1.05 }]);
     mount('model_potted_plant_04', [
-      { pos: [4.2, 1.03, 6.9], rotY: 0.3, scale: 1.35 },
-      { pos: [10.8, 1.03, 7.2], rotY: 1.2, scale: 1.35 },
+      { pos: [-3.7, L1_FFL + 0.04, 4.9], rotY: 0.3, scale: 1.35 },
+      { pos: [4.5, L1_FFL + 0.04, 4.9], rotY: 1.2, scale: 1.35 },
     ]);
 
     if (this.mountedModelIds.has('model_lounge_chair')) {
       this.proceduralLobbyLounge.visible = false;
     }
 
-    // Stage 2: Deferred interior plants, upper lounge table, and rooftop terrace seating
+    // Stage 2: Stepped East Landscaped Terrace (y=13.60) & West Crown Terrace (y=17.60)
     mount('model_potted_plant_02', [
-      { pos: [2.7, 1.03, 7.3], rotY: 0.4, scale: 1.25 },
-      { pos: [11.2, 1.03, 3.2], rotY: 1.8, scale: 1.25 },
-      { pos: [-5.6, 13.38, 4.4], rotY: 0.9, scale: 1.25 },
+      { pos: [3.8, L1_FFL + 0.04, 1.5], rotY: 0.6, scale: 1.25 },
+      { pos: [7.4, L4_FFL + 0.08, 6.2], rotY: 1.1, scale: 1.3 },
+      { pos: [-15.2, ROOF_TOP + 0.08, 7.6], rotY: 0.4, scale: 1.3 },
     ]);
-    mount('model_coffee_table_02', [{ pos: [4.6, 13.38, 2.2], rotY: 0.15, scale: 1.05 }]);
+    mount('model_coffee_table_02', [{ pos: [-10.8, ROOF_TOP + 0.08, 7.4], rotY: 0.15, scale: 1.05 }]);
     mount('model_terrace_set', [
-      { pos: [7.6, 13.38, 5.4], rotY: -0.35, scale: 1.08 },
-      { pos: [0.4, 9.54, -7.2], rotY: 0.2, scale: 1.05 },
+      { pos: [11.8, L4_FFL + 0.08, 4.2], rotY: -0.35, scale: 1.08 },
+      { pos: [11.8, L4_FFL + 0.08, -2.6], rotY: 0.25, scale: 1.08 },
     ]);
   }
 
   private flushInstancedBoxes(): void {
     this.root.updateMatrixWorld(true);
-    const matIds = new Map<THREE.Material, number>();
-    let nextId = 1;
-    const buckets = new Map<string, { mat: THREE.Material; cast: boolean; receive: boolean; matrices: THREE.Matrix4[] }>();
+    const buckets = new Map<
+      string,
+      { mat: THREE.Material; castShadow: boolean; receiveShadow: boolean; matrices: THREE.Matrix4[] }
+    >();
 
     const localM = new THREE.Matrix4();
+    const worldM = new THREE.Matrix4();
     const pos = new THREE.Vector3();
     const quat = new THREE.Quaternion();
     const scl = new THREE.Vector3();
 
     for (const item of this.pendingBoxes) {
-      let mid = matIds.get(item.mat);
-      if (!mid) {
-        mid = nextId++;
-        matIds.set(item.mat, mid);
-      }
-      const key = `${mid}-${item.castShadow ? 1 : 0}-${item.receiveShadow ? 1 : 0}`;
+      const key = `${item.mat.uuid}|${item.castShadow ? 1 : 0}|${item.receiveShadow ? 1 : 0}`;
       let bucket = buckets.get(key);
       if (!bucket) {
-        bucket = { mat: item.mat, cast: item.castShadow, receive: item.receiveShadow, matrices: [] };
+        bucket = {
+          mat: item.mat,
+          castShadow: item.castShadow,
+          receiveShadow: item.receiveShadow,
+          matrices: [],
+        };
         buckets.set(key, bucket);
       }
       pos.set(item.x, item.y, item.z);
       scl.set(item.w, item.h, item.d);
       localM.compose(pos, quat, scl);
-      const worldM = new THREE.Matrix4().multiplyMatrices(item.parent.matrixWorld, localM);
-      bucket.matrices.push(worldM);
+      worldM.multiplyMatrices(item.parent.matrixWorld, localM);
+      bucket.matrices.push(worldM.clone());
     }
 
-    buckets.forEach((b) => {
+    for (const b of buckets.values()) {
       const inst = new THREE.InstancedMesh(this.unitBoxGeo, b.mat, b.matrices.length);
-      inst.castShadow = b.cast;
-      inst.receiveShadow = b.receive;
-      b.matrices.forEach((m, i) => inst.setMatrixAt(i, m));
+      inst.castShadow = b.castShadow;
+      inst.receiveShadow = b.receiveShadow;
+      for (let i = 0; i < b.matrices.length; i++) {
+        inst.setMatrixAt(i, b.matrices[i]);
+      }
       inst.instanceMatrix.needsUpdate = true;
+      inst.computeBoundingSphere();
       this.root.add(inst);
-    });
+    }
     this.pendingBoxes.length = 0;
-  }
-
-  private addContactShadow(
-    parent: THREE.Object3D,
-    x: number,
-    y: number,
-    z: number,
-    w: number,
-    d: number
-  ): void {
-    const plane = new THREE.Mesh(this.trackGeo(new THREE.PlaneGeometry(w, d)), this.mats.contactShadow);
-    plane.rotation.x = -Math.PI / 2;
-    plane.position.set(x, y + 0.012, z);
-    parent.add(plane);
   }
 
   private addPerimeterTrim(
@@ -268,226 +273,315 @@ export class CampusExterior {
     this.addBox(parent, thickness, height, d, cx - w / 2 + thickness / 2, y, cz, this.mats.bronze, false, true);
   }
 
-  private buildSiteAndPlaza(): void {
+  private addContactShadow(
+    parent: THREE.Object3D,
+    x: number,
+    y: number,
+    z: number,
+    w: number,
+    d: number
+  ): void {
+    const plane = new THREE.Mesh(this.trackGeo(new THREE.PlaneGeometry(w, d)), this.mats.contactShadow);
+    plane.rotation.x = -Math.PI / 2;
+    plane.position.set(x, y, z);
+    parent.add(plane);
+  }
+
+  // ===================== 1. SITE PLAZA, STEPPED PODIUM & REFLECTING BASIN =====================
+  private buildSitePlazaAndReflectingPool(): void {
     const site = new THREE.Group();
-    site.name = 'SiteAndArrivalPlaza';
+    site.name = 'SitePlazaAndReflectingPool';
 
-    const apron = new THREE.Mesh(this.trackGeo(new THREE.PlaneGeometry(460, 460)), this.mats.groundApron);
-    apron.rotation.x = -Math.PI / 2;
-    apron.position.y = -0.04;
-    apron.receiveShadow = true;
-    site.add(apron);
+    // Expansive urban-green ground plane
+    const ground = new THREE.Mesh(this.trackGeo(new THREE.PlaneGeometry(240, 240)), this.mats.groundApron);
+    ground.rotation.x = -Math.PI / 2;
+    ground.position.y = -0.04;
+    ground.receiveShadow = true;
+    site.add(ground);
 
-    const courtyard = new THREE.Mesh(this.trackGeo(new THREE.BoxGeometry(64, 0.08, 60)), this.mats.paving);
-    courtyard.position.set(2, -0.02, 4);
-    courtyard.receiveShadow = true;
-    site.add(courtyard);
+    // Honed stone civic arrival plaza
+    this.addBox(site, 68, 0.08, 56, 0, -0.02, 4, this.mats.paving, false, true);
 
-    // Subtle courtyard linear drainage channels
-    this.addBox(site, 36, 0.02, 0.1, 0, 0.02, 13.8, this.mats.bronze, false, true);
-    this.addBox(site, 0.1, 0.02, 22, 16.5, 0.02, 2.8, this.mats.bronze, false, true);
+    // Stepped monumental travertine plinth supporting Twin Wings & Atrium (y = 0.00 -> 0.80)
+    this.addArchitecturalBlock(site, 41.0, 0.42, 23.0, 0.0, 0.21, 0.0, this.mats.limestoneDark, 3.0, true, true);
+    this.addArchitecturalBlock(site, 39.2, 0.38, 21.2, 0.0, 0.61, 0.0, this.mats.limestone, 3.0, true, true);
 
-    // Grounded ambient-occlusion shadow under building podium
-    this.addContactShadow(site, 0, 0.02, 0, 33.5, 27.5);
+    // Ceremonial broad arrival steps leading directly into the recessed Central Atrium
+    this.addArchitecturalBlock(site, 11.4, 0.2, 3.8, 0.5, 0.1, 12.2, this.mats.limestoneDark, 2.4, true, true);
+    this.addArchitecturalBlock(site, 11.0, 0.2, 2.8, 0.5, 0.3, 11.7, this.mats.limestone, 2.4, true, true);
+    this.addArchitecturalBlock(site, 10.6, 0.2, 1.8, 0.5, 0.5, 11.2, this.mats.limestone, 2.4, true, true);
+    this.addArchitecturalBlock(site, 10.2, 0.2, 1.0, 0.5, 0.7, 10.7, this.mats.limestone, 2.4, true, true);
 
+    // Architectural shallow reflecting water basin along East Wing arrival edge
+    this.addArchitecturalBlock(site, 13.4, 0.28, 4.2, 12.4, 0.14, 12.4, this.mats.limestoneDark, 2.6, false, true);
+    const waterMat = this.trackMat(
+      new THREE.MeshPhysicalMaterial({
+        color: new THREE.Color('#1B2F42'),
+        roughness: 0.06,
+        metalness: 0.25,
+        clearcoat: 0.9,
+        envMapIntensity: 1.9,
+      })
+    );
+    const water = new THREE.Mesh(this.trackGeo(new THREE.PlaneGeometry(12.6, 3.4)), waterMat);
+    water.rotation.x = -Math.PI / 2;
+    water.position.set(12.4, 0.29, 12.4);
+    site.add(water);
+
+    this.addContactShadow(site, 0, 0.03, 0, 44, 27);
     this.root.add(site);
   }
 
-  private buildPodiumAndSteps(): void {
-    const podium = new THREE.Group();
-    podium.name = 'ArrivalPodium';
-
-    this.addBox(podium, 28.4, 0.42, 22.8, 0, 0.21, 0, this.mats.limestoneDark);
-    this.addBox(podium, 26.8, 0.43, 21.2, 0, 0.635, 0, this.mats.limestone);
-    this.addPerimeterTrim(podium, 27.0, 21.4, 0, 0.44, 0, 0.06, 0.12);
-
-    // Illuminated arrival steps
-    for (let i = 0; i < 3; i++) {
-      const stepW = 10.6 - i * 0.4;
-      const stepD = 0.55;
-      const y = 0.14 + i * 0.27;
-      const z = 12.15 - i * 0.5;
-      this.addBox(podium, stepW, 0.27, stepD, 6.0, y, z, this.mats.limestone);
-      this.addBox(
-        podium,
-        stepW - 0.5,
-        0.032,
-        0.045,
-        6.0,
-        y - 0.11,
-        z + stepD / 2 + 0.01,
-        this.mats.warmLightFixture,
-        false,
-        false
-      );
-    }
-
-    this.addBox(podium, 0.48, 0.85, 2.2, 0.5, 0.425, 11.55, this.mats.limestoneDark);
-    this.addBox(podium, 0.48, 0.85, 2.2, 11.5, 0.425, 11.55, this.mats.limestoneDark);
-
-    this.root.add(podium);
-  }
-
-  private buildPrimaryStructureAndSlabs(): void {
+  // ===================== 2. ASYMMETRIC TWIN-WING & CANTILEVERED STRUCTURE =====================
+  private buildAsymmetricTwinWingStructure(): void {
     const structure = new THREE.Group();
-    structure.name = 'PrimaryStructure';
+    structure.name = 'AsymmetricTwinWingStructure';
 
-    this.addBox(structure, 25.4, 0.16, 19.4, 0, 0.93, 0, this.mats.interiorFloor, false, true);
+    // ----- WEST WING BASE (Levels 1-2: x = -18.5 -> -4.5, z = -9.6 -> +9.2, y = 0.80 -> 9.60) -----
+    this.addArchitecturalBlock(structure, 14.4, 0.4, 19.2, -11.5, L2_FFL - 0.2, -0.2, this.mats.porcelain, 3.2);
+    this.addPerimeterTrim(structure, 14.56, 19.36, -11.5, L2_FFL - 0.42, -0.2, 0.06, 0.12);
 
-    // Level 2 slab (open around the double-height atrium)
-    this.addBox(structure, 14.4, 0.44, 20.6, -5.6, 5.05, 0.65, this.mats.limestone);
-    this.addBox(structure, 12.2, 0.44, 11.6, 7.6, 5.05, -3.85, this.mats.limestone);
-    this.addBox(structure, 12.2, 0.44, 2.1, 7.6, 5.05, 9.9, this.mats.limestone);
-    this.addBox(structure, 11.6, 0.08, 1.85, 7.6, 4.79, 9.8, this.mats.timber, false, true);
-    this.addPerimeterTrim(structure, 26.8, 20.8, 0.5, 5.29, 0.65, 0.07, 0.14);
-
-    // Level 3 slab
-    this.addBox(structure, 26.6, 0.46, 20.6, 0.4, 9.25, 0.55, this.mats.limestone);
-    this.addPerimeterTrim(structure, 26.8, 20.8, 0.4, 9.51, 0.55, 0.08, 0.14);
-    this.addBox(structure, 25.8, 0.07, 1.4, 0.4, 8.99, 10.1, this.mats.timber, false, true);
-
-    // Cantilevered Level 2 & Level 3 architectural concrete bevel slabs + bronze shadow-gap drip trims
-    this.addArchitecturalBlock(structure, 25.8, 0.34, 19.8, 0.2, 5.05, 0.4, this.mats.porcelain, 3.2);
-    this.addPerimeterTrim(structure, 25.96, 19.96, 0.2, 4.86, 0.4, 0.06, 0.12);
-    this.addArchitecturalBlock(structure, 26.2, 0.38, 20.2, 0.2, 9.24, 0.4, this.mats.porcelain, 3.2);
-    this.addPerimeterTrim(structure, 26.36, 20.36, 0.2, 9.03, 0.4, 0.06, 0.12);
-
-    // Sculptural cantilevered bronze-and-timber arrival portal canopy over double-height entrance
-    this.addArchitecturalBlock(structure, 10.6, 0.24, 3.2, 6.8, 4.92, 10.6, this.mats.porcelain, 2.8);
-    this.addBox(structure, 10.72, 0.07, 3.32, 6.8, 5.06, 10.6, this.mats.bronze, true, true);
-    this.addArchitecturalBlock(structure, 10.1, 0.06, 2.8, 6.8, 4.77, 10.55, this.mats.timber, 2.0, false, true);
-
-    // Roof slab (Level 4 base) with architectural concrete edge + recessed bronze shadow reveal
-    this.addArchitecturalBlock(structure, 22.0, 0.44, 16.4, 2.2, 13.06, 2.15, this.mats.porcelain, 3.2);
-    this.addPerimeterTrim(structure, 22.16, 16.56, 2.2, 13.31, 2.15, 0.08, 0.14);
-    this.addPerimeterTrim(structure, 21.88, 16.28, 2.2, 12.82, 2.15, 0.05, 0.1);
-    this.addArchitecturalBlock(structure, 21.2, 0.07, 15.6, 2.2, 12.79, 2.15, this.mats.timber, 2.4, false, true);
-
-    // Glazed 4-storey atrium skylight lantern crowning the double-height atrium void
-    this.addArchitecturalBlock(structure, 7.6, 0.28, 5.4, 6.8, 13.48, 5.2, this.mats.bronze, 2.0, false, true);
-    const skylightGlass = new THREE.Mesh(
-      this.trackGeo(new THREE.BoxGeometry(7.1, 0.12, 4.9)),
-      this.mats.glass
-    );
-    skylightGlass.position.set(6.8, 13.56, 5.2);
-    structure.add(skylightGlass);
-
-    // World-UV-scaled structural travertine piers with bronze plinth shoes & bevelled capitals
-    const columnPositions: Array<[number, number, number, number, number]> = [
-      [-12.2, 9.6, 1.35, 1.35, 9.25],
-      [-5.4, 9.6, 1.5, 0.95, 13.05],
-      [1.2, 9.6, 1.4, 0.95, 13.05],
-      [12.4, 9.6, 1.35, 1.35, 13.05],
-      [12.4, 1.2, 1.1, 1.55, 13.05],
-      [12.4, -8.8, 1.35, 1.35, 9.25],
-      [4.2, -8.8, 1.5, 1.0, 9.25],
-      [-4.2, -8.8, 1.5, 1.0, 9.25],
-      [-12.2, -8.8, 1.35, 1.35, 9.25],
-      [-12.2, 0.4, 1.1, 1.65, 9.25],
-      [-8.2, 9.6, 0.95, 0.95, 13.05],
-      [-8.2, -5.4, 1.05, 1.05, 13.05],
-      [12.4, -5.4, 1.05, 1.05, 13.05],
+    // Sculptural West Wing structural travertine piers (Levels 1-2)
+    const westBasePiers: Array<[number, number, number, number]> = [
+      [-18.2, 8.8, 1.3, 1.3],
+      [-11.5, 8.8, 1.2, 0.9],
+      [-4.8, 8.8, 1.2, 1.2],
+      [-18.2, -0.2, 1.1, 1.4],
+      [-18.2, -9.2, 1.3, 1.3],
+      [-11.5, -9.2, 1.2, 0.9],
+      [-4.8, -9.2, 1.2, 1.2],
     ];
-
-    for (const [cx, cz, cw, cd, topY] of columnPositions) {
-      const startY = cx === -8.2 || (cx === 12.4 && cz === -5.4) ? 9.25 : 0.85;
-      const h = topY - startY;
-      this.addArchitecturalBlock(structure, cw, h, cd, cx, startY + h / 2, cz, this.mats.limestone, 2.6);
-      this.addBox(structure, cw + 0.08, 0.14, cd + 0.08, cx, startY + 0.07, cz, this.mats.bronze, false, true);
-      this.addBox(structure, cw + 0.06, 0.06, cd + 0.06, cx, topY - 0.03, cz, this.mats.bronze, false, true);
+    for (const [px, pz, pw, pd] of westBasePiers) {
+      const h = L3_FFL - L1_FFL;
+      this.addArchitecturalBlock(structure, pw, h, pd, px, L1_FFL + h / 2, pz, this.mats.limestone, 2.6);
+      this.addBox(structure, pw + 0.08, 0.14, pd + 0.08, px, L1_FFL + 0.07, pz, this.mats.bronze, false, true);
     }
 
-    // Bloomberg-inspired projecting anodized bronze architectural fins along Level 3 upper crown
-    for (let fx = -1.6; fx <= 11.4; fx += 1.62) {
-      this.addBox(structure, 0.07, 3.32, 0.42, fx, 11.15, 9.86, this.mats.bronze, true, true);
-    }
-    for (let fz = -4.6; fz <= 8.6; fz += 1.65) {
-      this.addBox(structure, 0.42, 3.32, 0.07, 12.66, 11.15, fz, this.mats.bronze, true, true);
+    // ----- DRAMATIC 2-STOREY CANTILEVERED UPPER VOLUME (West Levels 3-4) -----
+    // Projects 4.6m forward (+9.2 -> +13.8) over the arrival plaza and 1.8m outward (-18.5 -> -20.3)!
+    const cantX = -12.25; // center of [-20.3, -4.2] => width 16.1
+    const cantW = 16.1;
+    const cantZ = 2.1; // center of [-9.6, +13.8] => depth 23.4
+    const cantD = 23.4;
+
+    // Level 3 Cantilever Base Slab + Warm Oak Soffit under the 4.6m overhang + Linear Soffit Lights
+    this.addArchitecturalBlock(structure, cantW, 0.44, cantD, cantX, L3_FFL - 0.22, cantZ, this.mats.porcelain, 3.2);
+    this.addPerimeterTrim(structure, cantW + 0.16, cantD + 0.16, cantX, L3_FFL - 0.46, cantZ, 0.07, 0.14);
+    this.addArchitecturalBlock(structure, cantW - 0.6, 0.08, 5.0, cantX, L3_FFL - 0.48, 11.2, this.mats.timber, 2.2, false, true);
+    for (const lx of [-17.4, -12.2, -7.0]) {
+      this.addBox(structure, 3.4, 0.04, 0.14, lx, L3_FFL - 0.53, 11.4, this.mats.warmLightFixture, false, false);
     }
 
-    // Architectural concrete core volume
-    this.addArchitecturalBlock(structure, 9.0, 11.8, 7.2, -2.4, 6.8, -0.6, this.mats.porcelain, 3.0, true, true);
+    // Level 4 Mid-Cantilever Slab Blade (thin architectural concrete reveal)
+    this.addArchitecturalBlock(structure, cantW + 0.4, 0.36, cantD + 0.4, cantX, L4_FFL - 0.18, cantZ, this.mats.porcelain, 3.2);
+    this.addPerimeterTrim(structure, cantW + 0.52, cantD + 0.52, cantX, L4_FFL - 0.38, cantZ, 0.06, 0.12);
+
+    // Main Roof Slab Top (y = 17.60m exact) crowning the 4-floor West Cantilever
+    this.addArchitecturalBlock(structure, cantW + 0.6, 0.42, cantD + 0.6, cantX, ROOF_TOP - 0.21, cantZ, this.mats.porcelain, 3.2);
+    this.addPerimeterTrim(structure, cantW + 0.72, cantD + 0.72, cantX, ROOF_TOP + 0.02, cantZ, 0.08, 0.14);
+    this.addPerimeterTrim(structure, cantW + 0.48, cantD + 0.48, cantX, ROOF_TOP - 0.44, cantZ, 0.06, 0.1);
+
+    // Sculptural Corner & Frame Piers inside the 2-storey Cantilever (y = 9.60 -> 17.60)
+    const cantH = ROOF_TOP - L3_FFL;
+    const cantPiers: Array<[number, number, number, number]> = [
+      [-19.8, 13.3, 1.0, 1.0],
+      [-4.7, 13.3, 1.0, 1.0],
+      [-19.8, -9.1, 1.1, 1.1],
+      [-4.7, -9.1, 1.0, 1.0],
+      [-12.2, 13.3, 0.9, 0.75],
+    ];
+    for (const [px, pz, pw, pd] of cantPiers) {
+      this.addArchitecturalBlock(structure, pw, cantH, pd, px, L3_FFL + cantH / 2, pz, this.mats.limestone, 2.6);
+    }
+
+    // Dramatic vertical anodized bronze architectural fins along the projecting Cantilever North & West faces
+    for (let fx = -19.0; fx <= -5.4; fx += 1.7) {
+      this.addBox(structure, 0.07, cantH - 0.6, 0.42, fx, L3_FFL + cantH / 2, 13.95, this.mats.bronze, true, true);
+    }
+
+    // West Wing Architectural Concrete Core (opaque service spine tucked behind glass bays)
+    this.addArchitecturalBlock(structure, 5.2, ROOF_TOP - L1_FFL - 0.4, 8.6, -11.6, (L1_FFL + ROOF_TOP) / 2, -2.4, this.mats.porcelain, 3.0);
+
+    // ----- EAST WING (3 Full Floors: x = +5.5 -> +18.5, z = -9.6 -> +9.6, y = 0.80 -> 13.60) -----
+    // Terminates cleanly at y = 13.60m to create the prominent Stepped East Landscaped Terrace!
+    const eastX = 12.0;
+    const eastW = 13.2;
+    const eastD = 19.4;
+    for (const slabY of [L2_FFL, L3_FFL, L4_FFL]) {
+      this.addArchitecturalBlock(structure, eastW, 0.38, eastD, eastX, slabY - 0.19, 0.0, this.mats.porcelain, 3.2);
+      this.addPerimeterTrim(structure, eastW + 0.16, eastD + 0.16, eastX, slabY - 0.4, 0.0, 0.06, 0.12);
+    }
+    this.addPerimeterTrim(structure, eastW + 0.18, eastD + 0.18, eastX, L4_FFL + 0.02, 0.0, 0.08, 0.14);
+
+    // East Wing travertine piers (y = 0.80 -> 13.60)
+    const eastH = L4_FFL - L1_FFL;
+    const eastPiers: Array<[number, number, number, number]> = [
+      [5.9, 9.2, 1.1, 1.1],
+      [18.1, 9.2, 1.25, 1.25],
+      [18.1, 0.0, 1.1, 1.3],
+      [18.1, -9.2, 1.25, 1.25],
+      [11.8, -9.2, 1.1, 0.9],
+      [5.9, -9.2, 1.1, 1.1],
+    ];
+    for (const [px, pz, pw, pd] of eastPiers) {
+      this.addArchitecturalBlock(structure, pw, eastH, pd, px, L1_FFL + eastH / 2, pz, this.mats.limestone, 2.6);
+      this.addBox(structure, pw + 0.08, 0.14, pd + 0.08, px, L1_FFL + 0.07, pz, this.mats.bronze, false, true);
+    }
+
+    // Bloomberg-inspired projecting anodized bronze solar fins across the East Wing North & East elevations
+    for (let fx = 6.9; fx <= 17.1; fx += 1.45) {
+      this.addBox(structure, 0.07, eastH - 0.5, 0.48, fx, L1_FFL + eastH / 2, 9.82, this.mats.bronze, true, true);
+    }
+    for (let fz = -8.2; fz <= 8.2; fz += 1.64) {
+      this.addBox(structure, 0.48, eastH - 0.5, 0.07, 18.78, L1_FFL + eastH / 2, fz, this.mats.bronze, true, true);
+    }
+
+    // East Wing compact core
+    this.addArchitecturalBlock(structure, 4.4, eastH - 0.4, 7.6, 11.4, L1_FFL + eastH / 2, -1.8, this.mats.porcelain, 3.0);
 
     this.root.add(structure);
   }
 
-  private buildCentralAtriumAndEntrance(): void {
+  // ===================== 3. TRIPLE-HEIGHT GLAZED ATRIUM, STAIRCASE & SKY-BRIDGE =====================
+  private buildTripleHeightAtriumInterior(): void {
     const atrium = new THREE.Group();
-    atrium.name = 'CentralAtriumAndEntrance';
+    atrium.name = 'TripleHeightGlazedAtrium';
 
-    // Double-height vertical timber feature wall + grazing cove light
-    this.addBox(atrium, 9.4, 8.1, 0.35, 6.8, 4.95, 1.65, this.mats.timber);
-    this.addBox(atrium, 8.8, 0.06, 0.14, 6.8, 8.88, 1.9, this.mats.warmLightFixture, false, false);
+    // Atrium spans x = -4.5 -> +5.5 (10m wide), z = -8.2 -> +6.0 (14.2m deep), y = 0.80 -> 13.60 (12.8m clear!)
+    const atrX = 0.5;
+    const atrW = 10.0;
+    const northZ = 6.0;
+    const southZ = -8.2;
+    const atrH = L4_FFL - L1_FFL;
 
-    // Sculptural reception desk with warm under-counter wash
-    this.addBox(atrium, 3.8, 1.05, 0.95, 6.4, 1.5, 4.4, this.mats.limestone);
-    this.addBox(atrium, 3.92, 0.08, 1.02, 6.4, 2.06, 4.4, this.mats.timber);
-    this.addBox(atrium, 3.5, 0.05, 0.08, 6.4, 1.05, 4.9, this.mats.warmLightFixture, false, false);
+    // Warm oak Grand Lobby floor
+    this.addArchitecturalBlock(atrium, atrW, 0.08, 14.4, atrX, L1_FFL + 0.04, -1.1, this.mats.interiorFloor, 2.4, false, true);
 
-    // Atrium visitor lounge grouping (procedural fallback hidden once Phase 1 CC0 GLBs load)
-    this.addBox(atrium, 3.6, 0.03, 2.6, 9.4, 1.02, 5.9, this.mats.interiorRug, false, true);
-    this.addBox(this.proceduralLobbyLounge, 0.95, 0.42, 0.85, 8.4, 1.24, 5.9, this.mats.interiorFabricWarm);
-    this.addBox(this.proceduralLobbyLounge, 0.22, 0.44, 0.85, 8.0, 1.58, 5.9, this.mats.interiorFabricWarm);
-    this.addBox(this.proceduralLobbyLounge, 0.95, 0.42, 0.85, 10.4, 1.24, 5.9, this.mats.interiorFabricWarm);
-    this.addBox(this.proceduralLobbyLounge, 0.22, 0.44, 0.85, 10.8, 1.58, 5.9, this.mats.interiorFabricWarm);
-    this.addBox(this.proceduralLobbyLounge, 0.95, 0.34, 0.65, 9.4, 1.2, 5.9, this.mats.limestone);
+    // Monumental Double-Height Honed Travertine Monolith Feature Wall at rear of lobby (for Tanmay Jain installation)
+    this.addArchitecturalBlock(atrium, 7.8, 8.8, 0.45, atrX, L1_FFL + 4.4, -4.6, this.mats.limestone, 2.4, true, true);
+    // Warm timber slatted flanking returns + architectural grazing cove lighting
+    this.addArchitecturalBlock(atrium, 1.0, 8.8, 0.35, -3.9, L1_FFL + 4.4, -4.5, this.mats.timber, 2.0, false, true);
+    this.addArchitecturalBlock(atrium, 1.0, 8.8, 0.35, 4.9, L1_FFL + 4.4, -4.5, this.mats.timber, 2.0, false, true);
+    this.addBox(atrium, 7.4, 0.06, 0.16, atrX, L1_FFL + 8.65, -4.3, this.mats.warmLightFixture, false, false);
+    this.addBox(atrium, 5.2, 0.06, 0.08, atrX, L1_FFL + 4.9, -4.32, this.mats.bronze, false, false);
+    this.addBox(atrium, 3.6, 0.04, 0.06, atrX, L1_FFL + 4.35, -4.32, this.mats.bronze, false, false);
+
+    // Sculptural stone-and-walnut reception counter with under-counter warm light wash
+    this.addArchitecturalBlock(atrium, 4.2, 1.06, 0.95, 2.1, L1_FFL + 0.53, 1.2, this.mats.limestone, 2.0);
+    this.addArchitecturalBlock(atrium, 4.34, 0.09, 1.04, 2.1, L1_FFL + 1.1, 1.2, this.mats.timber, 2.0);
+    this.addBox(atrium, 3.9, 0.05, 0.08, 2.1, L1_FFL + 0.09, 1.7, this.mats.warmLightFixture, false, false);
+
+    // Lobby Lounge Rug + Procedural Fallback Lounge (hidden automatically once CC0 GLBs load)
+    this.addBox(atrium, 3.8, 0.03, 2.8, -1.3, L1_FFL + 0.09, 3.2, this.mats.interiorRug, false, true);
+    this.addBox(this.proceduralLobbyLounge, 0.95, 0.42, 0.85, -2.4, L1_FFL + 0.32, 3.2, this.mats.interiorFabricWarm);
+    this.addBox(this.proceduralLobbyLounge, 0.95, 0.42, 0.85, -0.2, L1_FFL + 0.32, 3.2, this.mats.interiorFabricWarm);
+    this.addBox(this.proceduralLobbyLounge, 0.95, 0.34, 0.65, -1.3, L1_FFL + 0.28, 3.2, this.mats.limestone);
     atrium.add(this.proceduralLobbyLounge);
 
-    // Floating-tread timber open staircase + slender bronze stringer + glass rail
+    // ----- SCULPTURAL VISIBLE ATRIUM STAIRCASE (Level 1 -> Level 2 -> Level 3) -----
+    // Flight 1: Level 1 (y=0.80) -> Mid-Landing (y=3.20)
+    for (let s = 0; s < 10; s++) {
+      const t = (s + 1) / 10;
+      this.addBox(atrium, 0.36, 0.09, 1.8, -3.4 + t * 2.5, L1_FFL + t * 2.4, -1.8, this.mats.timber, true, true);
+    }
+    // Mono-stringer spine under Flight 1
+    const str1 = new THREE.Mesh(this.trackGeo(new THREE.BoxGeometry(3.4, 0.24, 0.22)), this.mats.bronze);
+    str1.position.set(-2.15, L1_FFL + 1.15, -1.8);
+    str1.rotation.z = Math.atan2(2.4, 2.5);
+    atrium.add(str1);
+
+    // Mid-Landing Slab (y = 3.20)
+    this.addArchitecturalBlock(atrium, 1.9, 0.16, 2.2, -0.1, L1_FFL + 2.4, -1.9, this.mats.timber, 2.0);
+    // Flight 2: Mid-Landing (y=3.20) -> Level 2 East Atrium Gallery (y=5.60)
+    for (let s = 0; s < 10; s++) {
+      const t = (s + 1) / 10;
+      this.addBox(atrium, 0.36, 0.09, 1.8, 0.8 + t * 2.8, L1_FFL + 2.4 + t * 2.4, -2.0, this.mats.timber, true, true);
+    }
+    const str2 = new THREE.Mesh(this.trackGeo(new THREE.BoxGeometry(3.6, 0.24, 0.22)), this.mats.bronze);
+    str2.position.set(2.2, L1_FFL + 3.55, -2.0);
+    str2.rotation.z = Math.atan2(2.4, 2.8);
+    atrium.add(str2);
+
+    // Level 2 Cantilevered Mezzanine Balcony along East & South Atrium Edge (y = 5.60)
+    this.addArchitecturalBlock(atrium, 2.2, 0.24, 11.6, 4.4, L2_FFL - 0.12, -1.6, this.mats.porcelain, 2.4);
+    this.addGlassBalustrade(atrium, 3.35, -7.2, 3.35, 4.1, L2_FFL, 1.1);
+
+    // Flight 3: Level 2 (y=5.60) -> Level 3 Sky-Bridge (y=9.60) rising along East Atrium Gallery
     for (let s = 0; s < 14; s++) {
-      this.addBox(atrium, 1.75, 0.09, 0.34, 3.1 + s * 0.24, 1.25 + s * 0.27, 2.55, this.mats.timber, true, true);
-    }
-    const stairRail = new THREE.Mesh(this.trackGeo(new THREE.BoxGeometry(3.8, 0.95, 0.04)), this.mats.balustradeGlass);
-    stairRail.position.set(4.75, 3.42, 2.78);
-    stairRail.rotation.z = 0.68;
-    atrium.add(stairRail);
-
-    // Suspended warm linear pendant lights in the double-height volume
-    for (const lx of [4.2, 6.8, 9.4]) {
-      this.addBox(atrium, 0.03, 1.35, 0.03, lx, 8.32, 4.0, this.mats.bronze, false, false);
-      this.addBox(atrium, 0.03, 1.35, 0.03, lx, 8.32, 6.8, this.mats.bronze, false, false);
-      this.addBox(atrium, 0.14, 0.07, 4.2, lx, 7.62, 5.4, this.mats.bronze, false, false);
-      this.addBox(atrium, 0.1, 0.03, 4.1, lx, 7.57, 5.4, this.mats.warmLightFixture, false, false);
+      const t = (s + 1) / 14;
+      this.addBox(atrium, 1.65, 0.09, 0.34, 4.15, L2_FFL + t * 4.0, -3.2 + t * 5.0, this.mats.timber, true, true);
     }
 
-    // Recessed entrance vestibule portal
-    const portalZ = 8.5;
-    this.addBox(atrium, 9.6, 0.26, 0.6, 6.8, 4.72, portalZ, this.mats.bronze);
-    this.addBox(atrium, 0.24, 3.85, 0.6, 2.1, 2.8, portalZ, this.mats.bronze);
-    this.addBox(atrium, 0.24, 3.85, 0.6, 11.5, 2.8, portalZ, this.mats.bronze);
-    this.addBox(atrium, 0.09, 3.7, 0.14, 5.2, 2.75, portalZ, this.mats.bronze);
-    this.addBox(atrium, 0.09, 3.7, 0.14, 8.4, 2.75, portalZ, this.mats.bronze);
-    this.addBox(atrium, 0.055, 3.7, 0.1, 6.8, 2.75, portalZ, this.mats.bronze);
-    this.addBox(atrium, 0.04, 1.15, 0.14, 6.55, 2.15, portalZ + 0.1, this.mats.bronze, false, false);
-    this.addBox(atrium, 0.04, 1.15, 0.14, 7.05, 2.15, portalZ + 0.1, this.mats.bronze, false, false);
+    // ----- PROMINENT LEVEL 3 GLAZED SKY-BRIDGE (y = 9.60, spanning West Wing <-> East Wing) -----
+    const bridgeZ = 2.6;
+    const bridgeD = 2.6;
+    this.addArchitecturalBlock(atrium, atrW + 0.4, 0.24, bridgeD, atrX, L3_FFL - 0.12, bridgeZ, this.mats.timber, 2.2, true, true);
+    // Twin dark-bronze structural steel box girders underneath the bridge
+    this.addBox(atrium, atrW + 0.4, 0.32, 0.18, atrX, L3_FFL - 0.38, bridgeZ + bridgeD / 2 - 0.25, this.mats.bronze, true, true);
+    this.addBox(atrium, atrW + 0.4, 0.32, 0.18, atrX, L3_FFL - 0.38, bridgeZ - bridgeD / 2 + 0.25, this.mats.bronze, true, true);
+    // Warm architectural underside cove light along sky-bridge
+    this.addBox(atrium, atrW - 0.8, 0.05, 0.14, atrX, L3_FFL - 0.26, bridgeZ, this.mats.warmLightFixture, false, false);
+    // Frameless glass balustrades on both edges of the sky-bridge
+    this.addGlassBalustrade(atrium, -4.4, bridgeZ + bridgeD / 2 - 0.08, 5.4, bridgeZ + bridgeD / 2 - 0.08, L3_FFL, 1.15);
+    this.addGlassBalustrade(atrium, -4.4, bridgeZ - bridgeD / 2 + 0.08, 5.4, bridgeZ - bridgeD / 2 + 0.08, L3_FFL, 1.15);
 
-    // Clear double-height curtain wall glass
-    const northAtriumGlass = new THREE.Mesh(this.trackGeo(new THREE.PlaneGeometry(9.3, 8.0)), this.mats.glass);
-    northAtriumGlass.position.set(6.8, 4.95, portalZ);
-    atrium.add(northAtriumGlass);
-
-    this.addBox(atrium, 9.5, 0.14, 0.22, 6.8, 7.1, portalZ + 0.04, this.mats.bronze);
-    for (const mx of [3.8, 6.8, 9.8]) {
-      this.addBox(atrium, 0.085, 3.9, 0.22, mx, 7.0, portalZ + 0.04, this.mats.bronze);
+    // Suspended architectural linear bronze pendant lights hanging in the triple-height void
+    for (const lx of [-2.2, 0.5, 3.2]) {
+      this.addBox(atrium, 0.03, 2.2, 0.03, lx, L4_FFL - 1.3, 0.2, this.mats.bronze, false, false);
+      this.addBox(atrium, 0.03, 2.2, 0.03, lx, L4_FFL - 1.3, 4.2, this.mats.bronze, false, false);
+      this.addBox(atrium, 0.14, 0.07, 4.6, lx, L4_FFL - 2.4, 2.2, this.mats.bronze, false, false);
+      this.addBox(atrium, 0.1, 0.04, 4.4, lx, L4_FFL - 2.45, 2.2, this.mats.warmLightFixture, false, false);
     }
 
-    const eastAtriumGlass = new THREE.Mesh(this.trackGeo(new THREE.PlaneGeometry(7.2, 8.0)), this.mats.glass);
-    eastAtriumGlass.rotation.y = Math.PI / 2;
-    eastAtriumGlass.position.set(12.15, 4.95, 5.4);
-    atrium.add(eastAtriumGlass);
-    for (const mz of [2.6, 5.4, 8.2]) {
-      this.addBox(atrium, 0.22, 8.0, 0.085, 12.22, 4.95, mz, this.mats.bronze);
-    }
-    this.addBox(atrium, 0.22, 0.14, 7.4, 12.22, 5.05, 5.4, this.mats.bronze);
+    // ----- TRIPLE-HEIGHT CURTAIN WALL GLAZING & CANTILEVERED ENTRANCE CANOPY -----
+    const northGlass = new THREE.Mesh(this.trackGeo(new THREE.PlaneGeometry(atrW - 0.2, atrH - 0.2)), this.mats.glass);
+    northGlass.position.set(atrX, L1_FFL + atrH / 2, northZ);
+    atrium.add(northGlass);
 
-    // Entrance soffit downlights
-    for (const dx of [3.2, 5.6, 8.0, 10.4]) {
-      this.addBox(atrium, 0.24, 0.04, 0.24, dx, 4.74, 9.65, this.mats.warmLightFixture, false, false);
+    // Slender vertical structural bronze mullions & horizontal steel wind-girts on North Atrium Glass
+    for (const mx of [-4.4, -2.0, 0.5, 3.0, 5.4]) {
+      this.addBox(atrium, 0.1, atrH, 0.28, mx, L1_FFL + atrH / 2, northZ + 0.04, this.mats.bronze);
+    }
+    for (const my of [L2_FFL - 0.1, L3_FFL - 0.1, L4_FFL - 0.15]) {
+      this.addBox(atrium, atrW, 0.14, 0.24, atrX, my, northZ + 0.04, this.mats.bronze);
+    }
+    // Framed double glass entrance doors + bronze pull handles
+    this.addBox(atrium, 0.06, 3.6, 0.16, -0.7, L1_FFL + 1.8, northZ + 0.08, this.mats.bronze);
+    this.addBox(atrium, 0.06, 3.6, 0.16, 1.7, L1_FFL + 1.8, northZ + 0.08, this.mats.bronze);
+    this.addBox(atrium, 0.04, 1.25, 0.14, 0.32, L1_FFL + 1.5, northZ + 0.16, this.mats.bronze, false, false);
+    this.addBox(atrium, 0.04, 1.25, 0.14, 0.68, L1_FFL + 1.5, northZ + 0.16, this.mats.bronze, false, false);
+
+    // Cantilevered Arrival Canopy projecting forward from Atrium Portal (z = 6.0 -> 9.4 at y = 5.30)
+    this.addArchitecturalBlock(atrium, atrW + 0.4, 0.24, 3.4, atrX, L2_FFL - 0.28, northZ + 1.7, this.mats.porcelain, 2.8);
+    this.addBox(atrium, atrW + 0.52, 0.07, 3.52, atrX, L2_FFL - 0.14, northZ + 1.7, this.mats.bronze);
+    this.addArchitecturalBlock(atrium, atrW - 0.2, 0.06, 3.0, atrX, L2_FFL - 0.42, northZ + 1.65, this.mats.timber, 2.0, false, true);
+    for (const dx of [-2.4, 0.5, 3.4]) {
+      this.addBox(atrium, 0.28, 0.04, 0.28, dx, L2_FFL - 0.46, northZ + 2.1, this.mats.warmLightFixture, false, false);
+    }
+
+    // South Atrium Curtain Wall Glass
+    const southGlass = new THREE.Mesh(this.trackGeo(new THREE.PlaneGeometry(atrW - 0.2, atrH - 0.2)), this.mats.glass);
+    southGlass.rotation.y = Math.PI;
+    southGlass.position.set(atrX, L1_FFL + atrH / 2, southZ);
+    atrium.add(southGlass);
+    for (const mx of [-4.4, -1.2, 2.2, 5.4]) {
+      this.addBox(atrium, 0.1, atrH, 0.26, mx, L1_FFL + atrH / 2, southZ - 0.04, this.mats.bronze);
+    }
+
+    // Clerestory Skylight Lantern crowning the Triple-Height Atrium (y = 13.60 -> 14.55)
+    this.addArchitecturalBlock(atrium, atrW + 0.2, 0.32, 14.4, atrX, L4_FFL - 0.16, -1.1, this.mats.porcelain, 3.0);
+    this.addPerimeterTrim(atrium, atrW - 0.8, 12.2, atrX, L4_FFL + 0.42, -1.1, 0.72, 0.22);
+    const skylight = new THREE.Mesh(this.trackGeo(new THREE.BoxGeometry(atrW - 1.2, 0.12, 11.8)), this.mats.glass);
+    skylight.position.set(atrX, L4_FFL + 0.82, -1.1);
+    atrium.add(skylight);
+    for (let sz = -6.0; sz <= 4.0; sz += 2.5) {
+      this.addBox(atrium, atrW - 1.1, 0.14, 0.12, atrX, L4_FFL + 0.74, sz, this.mats.bronze, false, false);
     }
 
     this.root.add(atrium);
   }
 
+  // ===================== 4. RECESSED STUDIO BAYS & ALL 14 SUITE ANCHORS =====================
   private buildRecessedStudioBay(spec: BaySpec): void {
     const bay = new THREE.Group();
     bay.position.copy(spec.center);
@@ -496,121 +590,94 @@ export class CampusExterior {
     const { width, height, depth } = spec;
     const variant = spec.roomVariant ?? 0;
 
-    // 1. Deep architectural bronze reveal frame (inset 0.035m from stone piers/slabs to eliminate z-fighting)
+    // Inset bronze outer frame by 0.035m to guarantee zero grazing-angle z-fighting
     const inset = 0.035;
     const fw = width - inset * 2;
     const fh = height - inset * 2;
-    const frameThick = 0.12;
-    const revealD = 0.58;
+    const frameThick = 0.11;
+    const revealD = 0.56;
     this.addBox(bay, fw, frameThick, revealD, 0, fh / 2 - frameThick / 2, -revealD / 2 - 0.02, this.mats.bronze);
     this.addBox(bay, fw, frameThick, revealD, 0, -fh / 2 + frameThick / 2, -revealD / 2 - 0.02, this.mats.bronze);
     this.addBox(bay, frameThick, fh - frameThick * 2, revealD, -fw / 2 + frameThick / 2, 0, -revealD / 2 - 0.02, this.mats.bronze);
     this.addBox(bay, frameThick, fh - frameThick * 2, revealD, fw / 2 - frameThick / 2, 0, -revealD / 2 - 0.02, this.mats.bronze);
 
-    // 2. Slim mullions & transom
+    // Slender interior mullions & architectural transom
     for (let i = 1; i < spec.mullionCount; i++) {
-      const mx = -width / 2 + (i / spec.mullionCount) * width;
-      this.addBox(bay, 0.07, height - frameThick * 2, 0.18, mx, 0, -0.22, this.mats.bronze);
+      const mx = -fw / 2 + (i / spec.mullionCount) * fw;
+      this.addBox(bay, 0.06, fh - frameThick * 2, 0.18, mx, 0, -0.24, this.mats.bronze);
     }
-    this.addBox(bay, width - frameThick * 2, 0.065, 0.16, 0, height * 0.24, -0.22, this.mats.bronze);
+    this.addBox(bay, fw - frameThick * 2, 0.06, 0.16, 0, fh * 0.26, -0.24, this.mats.bronze);
 
-    // 3. Detailed, occupied 3D studio interior room
-    const innerW = width - 0.24;
-    const innerH = height - 0.24;
-    const floorY = -innerH / 2 + 0.12;
-    const ceilY = innerH / 2 - 0.1;
+    // Occupied recessed interior room
+    const innerW = fw - 0.2;
+    const innerH = fh - 0.2;
+    const floorY = -innerH / 2 + 0.1;
+    const ceilY = innerH / 2 - 0.08;
 
     this.addBox(bay, innerW, innerH, 0.14, 0, 0, -depth, this.mats.interiorWall, false, true);
-    this.addBox(bay, 0.14, innerH, depth, -innerW / 2, 0, -depth / 2, this.mats.interiorWall, false, true);
-    this.addBox(bay, 0.14, innerH, depth, innerW / 2, 0, -depth / 2, this.mats.interiorWall, false, true);
-    this.addBox(bay, innerW, 0.12, depth, 0, floorY - 0.06, -depth / 2, this.mats.interiorFloor, false, true);
-    this.addBox(bay, innerW, 0.1, depth, 0, ceilY + 0.05, -depth / 2, this.mats.porcelain, false, true);
+    this.addBox(bay, 0.12, innerH, depth, -innerW / 2, 0, -depth / 2, this.mats.interiorWall, false, true);
+    this.addBox(bay, 0.12, innerH, depth, innerW / 2, 0, -depth / 2, this.mats.interiorWall, false, true);
+    this.addBox(bay, innerW, 0.1, depth, 0, floorY - 0.05, -depth / 2, this.mats.interiorFloor, false, true);
+    this.addBox(bay, innerW, 0.08, depth, 0, ceilY + 0.04, -depth / 2, this.mats.porcelain, false, true);
 
-    // Acoustic timber ceiling baffle strips + warm linear pendant/cove lighting
-    const baffles = 4;
-    for (let b = 0; b < baffles; b++) {
-      const bz = -0.55 - (b / (baffles - 1)) * (depth - 1.1);
-      this.addBox(bay, innerW * 0.9, 0.1, 0.06, 0, ceilY - 0.04, bz, this.mats.timber, false, false);
+    // Timber acoustic ceiling baffles + warm linear cove lighting
+    for (let b = 0; b < 4; b++) {
+      const bz = -0.55 - (b / 3) * (depth - 1.1);
+      this.addBox(bay, innerW * 0.88, 0.09, 0.06, 0, ceilY - 0.04, bz, this.mats.timber, false, false);
     }
-    this.addBox(bay, innerW * 0.72, 0.045, 0.18, 0, ceilY - 0.09, -depth * 0.42, this.mats.warmLightFixture, false, false);
-    this.addBox(bay, innerW * 0.56, 0.04, 0.12, 0, ceilY - 0.08, -depth * 0.78, this.mats.warmLightFixture, false, false);
+    this.addBox(bay, innerW * 0.72, 0.045, 0.16, 0, ceilY - 0.09, -depth * 0.44, this.mats.warmLightFixture, false, false);
 
-    // Warm timber accent partition or rear credenza shelving
-    this.addBox(bay, innerW * 0.34, innerH * 0.82, 0.12, innerW * 0.28, 0, -depth + 0.18, this.mats.timber, false, true);
-    // Floating wall shelves on back wall
-    this.addBox(bay, innerW * 0.36, 0.05, 0.28, -innerW * 0.22, 0.35, -depth + 0.22, this.mats.interiorFurnitureWood, false, true);
-    this.addBox(bay, innerW * 0.36, 0.05, 0.28, -innerW * 0.22, -0.15, -depth + 0.22, this.mats.interiorFurnitureWood, false, true);
+    // Warm timber accent panel & architectural presentation display wall
+    this.addBox(bay, innerW * 0.36, innerH * 0.82, 0.1, innerW * 0.26, 0, -depth + 0.16, this.mats.timber, false, true);
+    this.addBox(bay, innerW * 0.38, innerH * 0.42, 0.05, -innerW * 0.2, 0.18, -depth + 0.14, this.mats.bronze, false, false);
+    this.addBox(bay, innerW * 0.35, innerH * 0.38, 0.03, -innerW * 0.2, 0.18, -depth + 0.17, this.mats.monitorScreen, false, false);
 
-    // Main workstation desk + slender bronze legs + ultrawide monitor + task chair
-    const deskW = Math.min(2.6, innerW * 0.5);
-    const deskX = variant % 2 === 0 ? -innerW * 0.14 : innerW * 0.08;
+    // Workstation desk, monitor & chair
+    const deskW = Math.min(2.6, innerW * 0.48);
+    const deskX = variant % 2 === 0 ? -innerW * 0.12 : innerW * 0.1;
     const deskZ = -depth * 0.52;
     this.addBox(bay, deskW, 0.065, 0.84, deskX, floorY + 0.74, deskZ, this.mats.interiorFurnitureWood, true, true);
     this.addBox(bay, 0.06, 0.74, 0.74, deskX - deskW / 2 + 0.1, floorY + 0.37, deskZ, this.mats.bronze, false, true);
     this.addBox(bay, 0.06, 0.74, 0.74, deskX + deskW / 2 - 0.1, floorY + 0.37, deskZ, this.mats.bronze, false, true);
-
-    // Monitor display & stand
-    this.addBox(bay, 0.05, 0.2, 0.05, deskX, floorY + 0.86, deskZ - 0.14, this.mats.bronze, false, false);
-    this.addBox(bay, 0.82, 0.44, 0.04, deskX, floorY + 1.12, deskZ - 0.14, this.mats.bronze, false, false);
-    this.addBox(bay, 0.78, 0.4, 0.02, deskX, floorY + 1.12, deskZ - 0.11, this.mats.monitorScreen, false, false);
-
-    // Ergonomic chair behind desk
+    this.addBox(bay, 0.82, 0.44, 0.04, deskX, floorY + 1.1, deskZ - 0.14, this.mats.bronze, false, false);
+    this.addBox(bay, 0.78, 0.4, 0.02, deskX, floorY + 1.1, deskZ - 0.11, this.mats.monitorScreen, false, false);
     this.addBox(bay, 0.52, 0.08, 0.48, deskX, floorY + 0.46, deskZ + 0.42, this.mats.interiorFurnitureDark, false, true);
     this.addBox(bay, 0.5, 0.54, 0.08, deskX, floorY + 0.74, deskZ + 0.64, this.mats.interiorFurnitureDark, false, true);
-    this.addBox(bay, 0.07, 0.44, 0.07, deskX, floorY + 0.22, deskZ + 0.42, this.mats.bronze, false, false);
 
-    // Warm architectural floor/side lamp + lounge seat on opposite side of larger rooms
-    if (innerW >= 4.4) {
-      const loungeX = variant % 2 === 0 ? innerW * 0.28 : -innerW * 0.28;
-      this.addBox(bay, 1.25, 0.38, 0.72, loungeX, floorY + 0.2, -depth * 0.68, this.mats.interiorFabricWarm, true, true);
-      this.addBox(bay, 1.25, 0.36, 0.18, loungeX, floorY + 0.52, -depth * 0.68 - 0.28, this.mats.interiorFabricWarm, false, true);
-      // Warm standing floor lamp
-      const lampX = loungeX + (variant % 2 === 0 ? 0.78 : -0.78);
-      this.addBox(bay, 0.04, 1.55, 0.04, lampX, floorY + 0.78, -depth * 0.74, this.mats.bronze, false, false);
-      this.addBox(bay, 0.24, 0.28, 0.24, lampX, floorY + 1.58, -depth * 0.74, this.mats.warmLightFixture, false, false);
-    }
-
-    // 4. Clear/lightly tinted architectural glazing
-    const glassMesh = new THREE.Mesh(
-      this.trackGeo(new THREE.PlaneGeometry(innerW, innerH)),
-      this.mats.glass
-    );
-    glassMesh.position.set(0, 0, -0.24);
+    // Low-iron reflective architectural glass
+    const glassMesh = new THREE.Mesh(this.trackGeo(new THREE.PlaneGeometry(innerW, innerH)), this.mats.glass);
+    glassMesh.position.set(0, 0, -0.26);
     bay.add(glassMesh);
 
     if (spec.hasSunShelf) {
-      this.addBox(bay, width + 0.4, 0.16, 0.82, 0, height * 0.24, 0.34, this.mats.limestone);
-      this.addBox(bay, width + 0.42, 0.04, 0.12, 0, height * 0.24 + 0.09, 0.72, this.mats.bronze, false, true);
+      this.addBox(bay, width + 0.35, 0.16, 0.85, 0, fh * 0.26, 0.36, this.mats.porcelain);
+      this.addBox(bay, width + 0.38, 0.05, 0.12, 0, fh * 0.26 + 0.09, 0.74, this.mats.bronze, false, true);
     }
 
     if (spec.hasBriseSoleil) {
-      const finCount = Math.max(4, Math.round(width / 1.35));
+      const finCount = Math.max(4, Math.round(width / 1.45));
       for (let f = 0; f < finCount; f++) {
-        const fx = -width / 2 + 0.55 + (f / Math.max(1, finCount - 1)) * (width - 1.1);
-        this.addBox(bay, 0.065, height - 0.18, 0.34, fx, 0, 0.14, this.mats.timber);
-        this.addBox(bay, 0.025, height - 0.18, 0.36, fx + 0.038, 0, 0.14, this.mats.bronze, false, true);
+        const fx = -width / 2 + 0.5 + (f / Math.max(1, finCount - 1)) * (width - 1.0);
+        this.addBox(bay, 0.065, fh - 0.16, 0.38, fx, 0, 0.14, this.mats.timber);
+        this.addBox(bay, 0.025, fh - 0.16, 0.4, fx + 0.038, 0, 0.14, this.mats.bronze, false, true);
       }
     }
 
     if (spec.suite) {
       const indicatorMat = spec.suite.tier === 'flagship' ? this.mats.accentPersimmon : this.mats.accentCobalt;
-      this.addBox(bay, 0.55, 0.05, 0.08, -width / 2 + 0.48, -height / 2 + 0.18, -0.02, indicatorMat, false, false);
+      this.addBox(bay, 0.6, 0.055, 0.08, -fw / 2 + 0.48, -fh / 2 + 0.18, -0.02, indicatorMat, false, false);
 
-      const hitMat = this.trackMat(
-        new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false })
-      );
+      const hitMat = this.trackMat(new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false }));
       const hitMesh = new THREE.Mesh(this.trackGeo(new THREE.PlaneGeometry(width, height)), hitMat);
       hitMesh.position.set(0, 0, -0.04);
       hitMesh.userData = { type: 'suite-window', suiteId: spec.suite.id };
       bay.add(hitMesh);
       this.interactables.push(hitMesh);
 
-      const worldPos = spec.center.clone();
-      const worldNormal = FACE_NORMALS[spec.suite.wing].clone();
       this.suiteAnchors.set(spec.suite.id, {
         suite: spec.suite,
-        worldPos,
-        worldNormal,
+        worldPos: spec.center.clone(),
+        worldNormal: FACE_NORMALS[spec.suite.wing].clone(),
         hitMesh,
       });
     }
@@ -618,47 +685,68 @@ export class CampusExterior {
     this.root.add(bay);
   }
 
-  private buildWingFacadesAndInteriors(): void {
+  private buildWingFacadesAndSuiteBays(): void {
     const byId = new Map(PROJECT_SUITES.map((s) => [s.id, s]));
 
+    // Mid-height centers for each level based on exact unified datums
+    const yL1 = L1_FFL + 2.2;  // 3.00 m (height 4.25 m)
+    const yL2 = L2_FFL + 1.82; // 7.42 m (height 3.52 m)
+    const yL3 = L3_FFL + 1.82; // 11.42 m (height 3.52 m)
+    const yL4 = L4_FFL + 1.82; // 15.42 m (height 3.52 m)
+
     const bays: BaySpec[] = [
-      // NORTH FAÇADE (+Z)
-      { center: new THREE.Vector3(-8.8, 2.95, 9.6), width: 5.3, height: 3.65, depth: 3.2, rotY: 0, mullionCount: 3, suite: byId.get('vendorshield'), roomVariant: 0 },
-      { center: new THREE.Vector3(-2.1, 2.95, 9.6), width: 5.0, height: 3.65, depth: 3.2, rotY: 0, mullionCount: 3, suite: byId.get('drainnet'), roomVariant: 1 },
-      { center: new THREE.Vector3(-8.8, 7.15, 9.75), width: 5.4, height: 3.65, depth: 3.4, rotY: 0, mullionCount: 3, suite: byId.get('aegis'), roomVariant: 1 },
-      { center: new THREE.Vector3(-2.1, 7.15, 9.75), width: 5.0, height: 3.65, depth: 3.4, rotY: 0, mullionCount: 3, suite: byId.get('brinelock'), roomVariant: 0 },
-      { center: new THREE.Vector3(-2.1, 11.15, 9.55), width: 5.0, height: 3.25, depth: 3.0, rotY: 0, mullionCount: 3, roomVariant: 0 },
-      { center: new THREE.Vector3(6.8, 11.15, 9.55), width: 9.2, height: 3.25, depth: 3.2, rotY: 0, mullionCount: 4, roomVariant: 1 },
+      // ----- NORTH FAÇADE (+Z) -----
+      // West Base L1 & L2
+      { center: new THREE.Vector3(-14.8, yL1, 8.85), width: 5.4, height: 4.25, depth: 3.4, rotY: 0, mullionCount: 3, suite: byId.get('vendorshield'), roomVariant: 0 },
+      { center: new THREE.Vector3(-8.2, yL1, 8.85), width: 5.4, height: 4.25, depth: 3.4, rotY: 0, mullionCount: 3, roomVariant: 1 },
+      { center: new THREE.Vector3(-14.8, yL2, 8.85), width: 5.4, height: 3.52, depth: 3.6, rotY: 0, mullionCount: 3, suite: byId.get('aegis'), roomVariant: 1 },
+      { center: new THREE.Vector3(-8.2, yL2, 8.85), width: 5.4, height: 3.52, depth: 3.6, rotY: 0, mullionCount: 3, roomVariant: 0 },
+      // West Cantilever L3 & L4 (projecting out to z = +13.45!)
+      { center: new THREE.Vector3(-16.0, yL3, 13.45), width: 6.4, height: 3.52, depth: 3.8, rotY: 0, mullionCount: 4, suite: byId.get('brinelock'), roomVariant: 0 },
+      { center: new THREE.Vector3(-8.4, yL3, 13.45), width: 6.4, height: 3.52, depth: 3.8, rotY: 0, mullionCount: 4, roomVariant: 1 },
+      { center: new THREE.Vector3(-16.0, yL4, 13.45), width: 6.4, height: 3.52, depth: 3.6, rotY: 0, mullionCount: 4, roomVariant: 1 },
+      { center: new THREE.Vector3(-8.4, yL4, 13.45), width: 6.4, height: 3.52, depth: 3.6, rotY: 0, mullionCount: 4, roomVariant: 0 },
+      // East Wing North L1, L2, L3
+      { center: new THREE.Vector3(12.0, yL1, 9.25), width: 10.8, height: 4.25, depth: 3.4, rotY: 0, mullionCount: 5, suite: byId.get('drainnet'), roomVariant: 1 },
+      { center: new THREE.Vector3(12.0, yL2, 9.25), width: 10.8, height: 3.52, depth: 3.4, rotY: 0, mullionCount: 5, roomVariant: 0 },
+      { center: new THREE.Vector3(12.0, yL3, 9.25), width: 10.8, height: 3.52, depth: 3.4, rotY: 0, mullionCount: 5, roomVariant: 1 },
 
-      // EAST FAÇADE (+X)
-      { center: new THREE.Vector3(12.35, 2.95, -2.0), width: 4.5, height: 3.65, depth: 3.2, rotY: Math.PI / 2, mullionCount: 3, suite: byId.get('satquery'), roomVariant: 0 },
-      { center: new THREE.Vector3(12.35, 2.95, -6.5), width: 3.4, height: 3.65, depth: 3.0, rotY: Math.PI / 2, mullionCount: 2, suite: byId.get('arxiv-intel'), roomVariant: 1 },
-      { center: new THREE.Vector3(12.45, 7.15, -2.6), width: 5.6, height: 3.65, depth: 3.4, rotY: Math.PI / 2, mullionCount: 3, hasSunShelf: true, suite: byId.get('topos'), roomVariant: 1 },
-      { center: new THREE.Vector3(12.45, 7.15, -7.0), width: 2.8, height: 3.65, depth: 3.0, rotY: Math.PI / 2, mullionCount: 2, suite: byId.get('agora'), roomVariant: 0 },
-      { center: new THREE.Vector3(12.35, 11.15, 3.6), width: 9.2, height: 3.25, depth: 3.0, rotY: Math.PI / 2, mullionCount: 4, roomVariant: 0 },
-      { center: new THREE.Vector3(12.35, 11.15, -2.8), width: 4.6, height: 3.25, depth: 3.0, rotY: Math.PI / 2, mullionCount: 2, roomVariant: 1 },
+      // ----- EAST FAÇADE (+X) -----
+      { center: new THREE.Vector3(18.2, yL1, 4.6), width: 7.8, height: 4.25, depth: 3.4, rotY: Math.PI / 2, mullionCount: 4, suite: byId.get('satquery'), roomVariant: 0 },
+      { center: new THREE.Vector3(18.2, yL1, -4.6), width: 7.8, height: 4.25, depth: 3.4, rotY: Math.PI / 2, mullionCount: 4, suite: byId.get('arxiv-intel'), roomVariant: 1 },
+      { center: new THREE.Vector3(18.2, yL2, 4.6), width: 7.8, height: 3.52, depth: 3.6, rotY: Math.PI / 2, mullionCount: 4, hasSunShelf: true, suite: byId.get('topos'), roomVariant: 1 },
+      { center: new THREE.Vector3(18.2, yL2, -4.6), width: 7.8, height: 3.52, depth: 3.4, rotY: Math.PI / 2, mullionCount: 4, roomVariant: 0 },
+      { center: new THREE.Vector3(18.2, yL3, 4.6), width: 7.8, height: 3.52, depth: 3.4, rotY: Math.PI / 2, mullionCount: 4, suite: byId.get('agora'), roomVariant: 0 },
+      { center: new THREE.Vector3(18.2, yL3, -4.6), width: 7.8, height: 3.52, depth: 3.4, rotY: Math.PI / 2, mullionCount: 4, roomVariant: 1 },
+      // West Wing Level 3 Cantilever East-facing glazed return overlooking the arrival canyon
+      { center: new THREE.Vector3(-4.4, yL3, 9.6), width: 6.8, height: 3.52, depth: 3.2, rotY: Math.PI / 2, mullionCount: 3, roomVariant: 0 },
+      // West Wing Level 4 East-facing glazed wall overlooking the East Stepped Terrace!
+      { center: new THREE.Vector3(-4.4, yL4, 2.0), width: 18.0, height: 3.52, depth: 3.4, rotY: Math.PI / 2, mullionCount: 6, roomVariant: 1 },
 
-      // SOUTH FAÇADE (-Z)
-      { center: new THREE.Vector3(8.2, 2.95, -8.8), width: 6.2, height: 3.65, depth: 3.2, rotY: Math.PI, mullionCount: 3, suite: byId.get('calcmethods'), roomVariant: 0 },
-      { center: new THREE.Vector3(-8.2, 2.95, -8.8), width: 6.2, height: 3.65, depth: 3.2, rotY: Math.PI, mullionCount: 3, suite: byId.get('ecosort'), roomVariant: 1 },
-      { center: new THREE.Vector3(0.0, 7.15, -8.8), width: 6.8, height: 3.65, depth: 3.4, rotY: Math.PI, mullionCount: 4, suite: byId.get('campusiq'), roomVariant: 0 },
-      { center: new THREE.Vector3(8.2, 7.15, -8.8), width: 6.2, height: 3.65, depth: 3.2, rotY: Math.PI, mullionCount: 3, roomVariant: 1 },
-      { center: new THREE.Vector3(-8.2, 7.15, -8.8), width: 6.2, height: 3.65, depth: 3.2, rotY: Math.PI, mullionCount: 3, roomVariant: 0 },
-      { center: new THREE.Vector3(2.0, 11.15, -5.4), width: 17.6, height: 3.25, depth: 3.0, rotY: Math.PI, mullionCount: 6, roomVariant: 1 },
+      // ----- SOUTH FAÇADE (-Z) -----
+      { center: new THREE.Vector3(12.0, yL1, -9.25), width: 10.6, height: 4.25, depth: 3.4, rotY: Math.PI, mullionCount: 5, suite: byId.get('calcmethods'), roomVariant: 0 },
+      { center: new THREE.Vector3(-11.5, yL1, -9.25), width: 11.4, height: 4.25, depth: 3.4, rotY: Math.PI, mullionCount: 5, suite: byId.get('ecosort'), roomVariant: 1 },
+      { center: new THREE.Vector3(12.0, yL2, -9.25), width: 10.6, height: 3.52, depth: 3.6, rotY: Math.PI, mullionCount: 5, suite: byId.get('campusiq'), roomVariant: 0 },
+      { center: new THREE.Vector3(-11.5, yL2, -9.25), width: 11.4, height: 3.52, depth: 3.4, rotY: Math.PI, mullionCount: 5, roomVariant: 1 },
+      { center: new THREE.Vector3(12.0, yL3, -9.25), width: 10.6, height: 3.52, depth: 3.4, rotY: Math.PI, mullionCount: 5, roomVariant: 0 },
+      { center: new THREE.Vector3(-12.2, yL3, -9.25), width: 13.8, height: 3.52, depth: 3.4, rotY: Math.PI, mullionCount: 6, roomVariant: 1 },
+      { center: new THREE.Vector3(-12.2, yL4, -9.25), width: 13.8, height: 3.52, depth: 3.4, rotY: Math.PI, mullionCount: 6, roomVariant: 0 },
 
-      // WEST FAÇADE (-X)
-      { center: new THREE.Vector3(-12.2, 2.95, 5.0), width: 7.4, height: 3.65, depth: 3.2, rotY: -Math.PI / 2, mullionCount: 4, hasBriseSoleil: true, suite: byId.get('equiwatch'), roomVariant: 0 },
-      { center: new THREE.Vector3(-12.2, 2.95, -4.2), width: 7.4, height: 3.65, depth: 3.2, rotY: -Math.PI / 2, mullionCount: 4, hasBriseSoleil: true, suite: byId.get('case-closed'), roomVariant: 1 },
-      { center: new THREE.Vector3(-12.2, 7.15, 5.0), width: 7.4, height: 3.65, depth: 3.4, rotY: -Math.PI / 2, mullionCount: 4, hasBriseSoleil: true, suite: byId.get('koshpramaan'), roomVariant: 1 },
-      { center: new THREE.Vector3(-12.2, 7.15, -4.2), width: 7.4, height: 3.65, depth: 3.4, rotY: -Math.PI / 2, mullionCount: 4, hasBriseSoleil: true, roomVariant: 0 },
-      { center: new THREE.Vector3(-8.2, 11.15, 2.0), width: 13.6, height: 3.25, depth: 3.0, rotY: -Math.PI / 2, mullionCount: 5, roomVariant: 0 },
+      // ----- WEST FAÇADE (-X) -----
+      { center: new THREE.Vector3(-18.25, yL1, 4.3), width: 7.4, height: 4.25, depth: 3.4, rotY: -Math.PI / 2, mullionCount: 4, hasBriseSoleil: true, suite: byId.get('equiwatch'), roomVariant: 0 },
+      { center: new THREE.Vector3(-18.25, yL1, -4.7), width: 7.4, height: 4.25, depth: 3.4, rotY: -Math.PI / 2, mullionCount: 4, hasBriseSoleil: true, roomVariant: 1 },
+      { center: new THREE.Vector3(-18.25, yL2, 4.3), width: 7.4, height: 3.52, depth: 3.4, rotY: -Math.PI / 2, mullionCount: 4, hasBriseSoleil: true, suite: byId.get('case-closed'), roomVariant: 1 },
+      { center: new THREE.Vector3(-18.25, yL2, -4.7), width: 7.4, height: 3.52, depth: 3.4, rotY: -Math.PI / 2, mullionCount: 4, hasBriseSoleil: true, roomVariant: 0 },
+      // Cantilevered West L3 & L4 (projecting outward to x = -19.95!)
+      { center: new THREE.Vector3(-19.95, yL3, 6.2), width: 11.4, height: 3.52, depth: 3.8, rotY: -Math.PI / 2, mullionCount: 5, hasBriseSoleil: true, suite: byId.get('koshpramaan'), roomVariant: 1 },
+      { center: new THREE.Vector3(-19.95, yL3, -4.2), width: 8.2, height: 3.52, depth: 3.6, rotY: -Math.PI / 2, mullionCount: 4, hasBriseSoleil: true, roomVariant: 0 },
+      { center: new THREE.Vector3(-19.95, yL4, 6.2), width: 11.4, height: 3.52, depth: 3.6, rotY: -Math.PI / 2, mullionCount: 5, hasBriseSoleil: true, roomVariant: 0 },
+      { center: new THREE.Vector3(-19.95, yL4, -4.2), width: 8.2, height: 3.52, depth: 3.6, rotY: -Math.PI / 2, mullionCount: 4, hasBriseSoleil: true, roomVariant: 1 },
     ];
 
     for (const spec of bays) {
       this.buildRecessedStudioBay(spec);
     }
-
-    this.addBox(this.root, 6.8, 3.8, 0.75, 0.0, 2.95, -8.8, this.mats.limestone);
   }
 
   private addGlassBalustrade(
@@ -668,7 +756,7 @@ export class CampusExterior {
     x2: number,
     z2: number,
     baseY: number,
-    height = 1.1
+    height = 1.15
   ): void {
     const dx = x2 - x1;
     const dz = z2 - z1;
@@ -690,7 +778,7 @@ export class CampusExterior {
     railGroup.add(glass);
     this.addBox(railGroup, 0.075, 0.05, len + 0.04, 0, height, 0, this.mats.bronze, true, false);
 
-    const posts = Math.max(2, Math.round(len / 2.8) + 1);
+    const posts = Math.max(2, Math.round(len / 3.0) + 1);
     for (let i = 0; i < posts; i++) {
       const pz = -len / 2 + (i / (posts - 1)) * len;
       this.addBox(railGroup, 0.05, height, 0.05, 0, height / 2, pz, this.mats.bronze, false, false);
@@ -699,392 +787,233 @@ export class CampusExterior {
     parent.add(railGroup);
   }
 
-  private buildMidLevelTerrace(): void {
+  // ===================== 5. STEPPED EAST LANDSCAPED TERRACE (y = 13.60 m) =====================
+  private buildEastSteppedTerrace(): void {
     const terrace = new THREE.Group();
-    terrace.name = 'MidLevelPlantedTerrace';
+    terrace.name = 'EastSteppedLandscapedTerrace';
 
-    const baseY = 9.5;
-    this.addBox(terrace, 25.2, 0.06, 3.3, 0.2, baseY, -7.45, this.mats.timber, false, true);
-    this.addBox(terrace, 3.6, 0.06, 15.8, -10.55, baseY, 1.5, this.mats.timber, false, true);
+    // Warm timber garden deck across the entire East Wing roof
+    this.addArchitecturalBlock(terrace, 12.2, 0.08, 18.2, 12.0, L4_FFL + 0.04, 0.0, this.mats.timber, 2.4, false, true);
 
-    this.addGlassBalustrade(terrace, -12.4, -9.2, 12.8, -9.2, baseY);
-    this.addGlassBalustrade(terrace, -12.4, -9.2, -12.4, 9.8, baseY);
-    this.addGlassBalustrade(terrace, -12.4, 9.8, -8.5, 9.8, baseY);
-    this.addGlassBalustrade(terrace, 12.8, -9.2, 12.8, -5.6, baseY);
+    // Perimeter frameless glass balustrades
+    this.addGlassBalustrade(terrace, 5.7, 9.4, 18.4, 9.4, L4_FFL + 0.04);
+    this.addGlassBalustrade(terrace, 18.4, 9.4, 18.4, -9.4, L4_FFL + 0.04);
+    this.addGlassBalustrade(terrace, 18.4, -9.4, 5.7, -9.4, L4_FFL + 0.04);
 
-    this.addPlanterBed(terrace, -6.2, baseY, -8.4, 6.2, 0.65, 1.0, 12);
-    this.addPlanterBed(terrace, 5.2, baseY, -8.4, 6.8, 0.65, 1.0, 14);
-    this.addPlanterBed(terrace, -11.55, baseY, 2.2, 1.0, 0.65, 6.8, 14);
+    // Sculptural stone planter beds & terrace shrubs
+    this.addPlanterBed(terrace, 17.2, L4_FFL + 0.04, 4.0, 1.4, 0.65, 7.6, 16);
+    this.addPlanterBed(terrace, 17.2, L4_FFL + 0.04, -4.4, 1.4, 0.65, 7.2, 16);
+    this.addPlanterBed(terrace, 11.4, L4_FFL + 0.04, 8.4, 8.2, 0.65, 1.2, 16);
 
-    this.addBench(terrace, -0.4, baseY, -7.2, 0);
-    this.addBench(terrace, -10.2, baseY, -2.6, Math.PI / 2);
+    // Architectural terrace shade pergola strip on South-East corner
+    for (const [px, pz] of [[9.2, -2.5], [15.2, -2.5], [9.2, -7.8], [15.2, -7.8]]) {
+      this.addBox(terrace, 0.14, 3.0, 0.14, px, L4_FFL + 1.54, pz, this.mats.bronze);
+    }
+    this.addBox(terrace, 6.4, 0.12, 0.14, 12.2, L4_FFL + 3.04, -2.5, this.mats.bronze);
+    this.addBox(terrace, 6.4, 0.12, 0.14, 12.2, L4_FFL + 3.04, -7.8, this.mats.bronze);
+    for (let i = 0; i < 12; i++) {
+      const lx = 9.4 + (i / 11) * 5.6;
+      this.addBox(terrace, 0.09, 0.14, 5.5, lx, L4_FFL + 3.08, -5.15, this.mats.timber);
+    }
 
     this.root.add(terrace);
   }
 
-  private buildRooftopPavilionAndPergola(): void {
-    const roof = new THREE.Group();
-    roof.name = 'RooftopPavilionAndPergola';
+  // ===================== 6. WEST CROWN OBSERVATORY PAVILION & FLOATING PERGOLA (y = 17.60 m) =====================
+  private buildWestCrownPavilionAndPergola(): void {
+    const crown = new THREE.Group();
+    crown.name = 'WestCrownObservatory';
 
-    const baseY = 13.32;
-    this.addBox(roof, 21.2, 0.08, 15.6, 2.2, baseY, 2.15, this.mats.paving, false, true);
+    // Paved roof deck on West Wing
+    this.addArchitecturalBlock(crown, 15.6, 0.08, 22.8, -12.25, ROOF_TOP + 0.04, 2.1, this.mats.paving, 3.0, false, true);
 
-    this.addGlassBalustrade(roof, -8.3, 9.85, 12.7, 9.85, baseY + 0.04, 1.15);
-    this.addGlassBalustrade(roof, 12.7, 9.85, 12.7, -5.55, baseY + 0.04, 1.15);
-    this.addGlassBalustrade(roof, 12.7, -5.55, -8.3, -5.55, baseY + 0.04, 1.15);
-    this.addGlassBalustrade(roof, -8.3, -5.55, -8.3, 9.85, baseY + 0.04, 1.15);
+    // Perimeter glass balustrades around West Roof Terrace
+    this.addGlassBalustrade(crown, -20.1, 13.5, -4.4, 13.5, ROOF_TOP + 0.04);
+    this.addGlassBalustrade(crown, -4.4, 13.5, -4.4, -9.3, ROOF_TOP + 0.04);
+    this.addGlassBalustrade(crown, -4.4, -9.3, -20.1, -9.3, ROOF_TOP + 0.04);
+    this.addGlassBalustrade(crown, -20.1, -9.3, -20.1, 13.5, ROOF_TOP + 0.04);
 
-    const pavX = -2.4;
-    const pavZ = 1.6;
-    const pavW = 9.2;
-    const pavD = 6.8;
-    const pavH = 3.1;
+    // Set-back Glazed Rooftop Observatory Pavilion (y = 17.60 -> 20.60)
+    const pavX = -12.2;
+    const pavZ = -2.2;
+    const pavW = 11.4;
+    const pavD = 8.4;
+    const pavH = 2.95;
 
-    this.addBox(roof, pavW + 1.4, 0.34, pavD + 1.4, pavX, baseY + pavH + 0.17, pavZ, this.mats.limestone);
-    this.addPerimeterTrim(roof, pavW + 1.48, pavD + 1.48, pavX, baseY + pavH + 0.36, pavZ, 0.06, 0.14);
-    this.addBox(roof, pavW + 1.0, 0.06, pavD + 1.0, pavX, baseY + pavH - 0.02, pavZ, this.mats.timber, false, true);
-    this.addBox(roof, 0.45, pavH, pavD, pavX - pavW / 2 + 0.22, baseY + pavH / 2, pavZ, this.mats.limestone);
-    this.addBox(roof, pavW * 0.55, pavH, 0.45, pavX - pavW * 0.22, baseY + pavH / 2, pavZ - pavD / 2 + 0.22, this.mats.limestone);
-    this.addBox(roof, pavW - 0.5, 0.08, pavD - 0.5, pavX, baseY + 0.08, pavZ, this.mats.interiorFloor, false, true);
-    this.addBox(roof, 5.4, 0.06, 0.2, pavX + 0.4, baseY + pavH - 0.08, pavZ, this.mats.warmLightFixture, false, false);
+    this.addArchitecturalBlock(crown, pavW + 1.8, 0.34, pavD + 1.8, pavX, ROOF_TOP + pavH + 0.17, pavZ, this.mats.porcelain, 3.0);
+    this.addPerimeterTrim(crown, pavW + 1.92, pavD + 1.92, pavX, ROOF_TOP + pavH + 0.36, pavZ, 0.07, 0.14);
+    this.addArchitecturalBlock(crown, pavW + 1.2, 0.06, pavD + 1.2, pavX, ROOF_TOP + pavH - 0.02, pavZ, this.mats.timber, 2.2, false, true);
+    this.addArchitecturalBlock(crown, 0.45, pavH, pavD, pavX - pavW / 2 + 0.22, ROOF_TOP + pavH / 2, pavZ, this.mats.limestone, 2.4);
+    this.addArchitecturalBlock(crown, pavW * 0.65, pavH, 0.45, pavX - pavW * 0.15, ROOF_TOP + pavH / 2, pavZ - pavD / 2 + 0.22, this.mats.limestone, 2.4);
 
-    // Interior reading table inside the rooftop pavilion
-    this.addBox(roof, 2.8, 0.07, 1.1, pavX + 0.4, baseY + 0.84, pavZ + 0.2, this.mats.interiorFurnitureWood);
-    this.addBox(roof, 0.08, 0.78, 0.9, pavX - 0.8, baseY + 0.45, pavZ + 0.2, this.mats.bronze);
-    this.addBox(roof, 0.08, 0.78, 0.9, pavX + 1.6, baseY + 0.45, pavZ + 0.2, this.mats.bronze);
+    // Pavilion glazing facing North & East (overlooking East Terrace & Skyline)
+    const pavNorthGlass = new THREE.Mesh(this.trackGeo(new THREE.PlaneGeometry(pavW - 0.4, pavH - 0.15)), this.mats.glass);
+    pavNorthGlass.position.set(pavX, ROOF_TOP + pavH / 2, pavZ + pavD / 2);
+    crown.add(pavNorthGlass);
+    const pavEastGlass = new THREE.Mesh(this.trackGeo(new THREE.PlaneGeometry(pavD - 0.4, pavH - 0.15)), this.mats.glass);
+    pavEastGlass.rotation.y = Math.PI / 2;
+    pavEastGlass.position.set(pavX + pavW / 2, ROOF_TOP + pavH / 2, pavZ);
+    crown.add(pavEastGlass);
 
-    const glassN = new THREE.Mesh(this.trackGeo(new THREE.PlaneGeometry(pavW - 0.4, pavH - 0.1)), this.mats.glass);
-    glassN.position.set(pavX, baseY + pavH / 2, pavZ + pavD / 2);
-    roof.add(glassN);
-    const glassE = new THREE.Mesh(this.trackGeo(new THREE.PlaneGeometry(pavD - 0.4, pavH - 0.1)), this.mats.glass);
-    glassE.rotation.y = Math.PI / 2;
-    glassE.position.set(pavX + pavW / 2, baseY + pavH / 2, pavZ);
-    roof.add(glassE);
-    for (const mx of [pavX - 1.5, pavX + 1.5, pavX + pavW / 2]) {
-      this.addBox(roof, 0.1, pavH, 0.14, mx, baseY + pavH / 2, pavZ + pavD / 2, this.mats.bronze);
+    // Floating Slatted Timber & Bronze Pergola extending forward over the cantilevered terrace
+    const pergZ = 7.4;
+    const pergW = 11.4;
+    const pergD = 7.2;
+    for (const [px, pz] of [
+      [pavX - pergW / 2 + 0.2, pergZ - pergD / 2 + 0.2],
+      [pavX + pergW / 2 - 0.2, pergZ - pergD / 2 + 0.2],
+      [pavX - pergW / 2 + 0.2, pergZ + pergD / 2 - 0.2],
+      [pavX + pergW / 2 - 0.2, pergZ + pergD / 2 - 0.2],
+    ]) {
+      this.addBox(crown, 0.16, pavH, 0.16, px, ROOF_TOP + pavH / 2, pz, this.mats.bronze);
     }
-    for (const mz of [pavZ - pavD / 2, pavZ, pavZ + pavD / 2]) {
-      this.addBox(roof, 0.14, pavH, 0.1, pavX + pavW / 2, baseY + pavH / 2, mz, this.mats.bronze);
+    this.addPerimeterTrim(crown, pergW, pergD, pavX, ROOF_TOP + pavH, pergZ, 0.16, 0.16);
+    for (let i = 0; i < 16; i++) {
+      const sz = pergZ - pergD / 2 + 0.35 + (i / 15) * (pergD - 0.7);
+      this.addBox(crown, pergW - 0.35, 0.14, 0.09, pavX, ROOF_TOP + pavH + 0.02, sz, this.mats.timber);
     }
 
-    // Slatted Timber & Dark-Bronze Pergola
-    const pergX = 7.4;
-    const pergZ = 2.0;
-    const pergW = 8.4;
-    const pergD = 10.6;
-    const pergY = baseY + 3.05;
+    // Perimeter rooftop planter beds
+    this.addPlanterBed(crown, -18.8, ROOF_TOP + 0.04, 6.8, 1.3, 0.65, 9.4, 16);
+    this.addPlanterBed(crown, -5.6, ROOF_TOP + 0.04, 6.8, 1.3, 0.65, 9.4, 16);
 
-    for (const px of [pergX - pergW / 2 + 0.2, pergX + pergW / 2 - 0.2]) {
-      for (const pz of [pergZ - pergD / 2 + 0.2, pergZ, pergZ + pergD / 2 - 0.2]) {
-        this.addBox(roof, 0.2, 3.05, 0.2, px, baseY + 1.525, pz, this.mats.bronze);
-      }
-    }
-    this.addBox(roof, pergW + 0.4, 0.28, 0.32, pergX, pergY, pergZ + pergD / 2, this.mats.limestone);
-    this.addBox(roof, pergW + 0.4, 0.28, 0.32, pergX, pergY, pergZ - pergD / 2, this.mats.limestone);
-    this.addBox(roof, 0.32, 0.28, pergD + 0.4, pergX - pergW / 2, pergY, pergZ, this.mats.limestone);
-    this.addBox(roof, 0.32, 0.28, pergD + 0.4, pergX + pergW / 2, pergY, pergZ, this.mats.limestone);
-
-    const slatCount = 20;
-    const slatGeo = this.trackGeo(new THREE.BoxGeometry(pergW - 0.3, 0.14, 0.16));
-    const slatsInst = new THREE.InstancedMesh(slatGeo, this.mats.timber, slatCount);
-    slatsInst.castShadow = true;
-    slatsInst.receiveShadow = true;
-    const dummy = new THREE.Object3D();
-    for (let i = 0; i < slatCount; i++) {
-      const z = pergZ - pergD / 2 + 0.45 + (i / (slatCount - 1)) * (pergD - 0.9);
-      dummy.position.set(pergX, pergY - 0.02, z);
-      dummy.rotation.set(0, 0, 0);
-      dummy.scale.set(1, 1, 1);
-      dummy.updateMatrix();
-      slatsInst.setMatrixAt(i, dummy.matrix);
-    }
-    slatsInst.instanceMatrix.needsUpdate = true;
-    roof.add(slatsInst);
-
-    // Rooftop lounge seating + coffee table + warm lantern + contact shadow
-    this.addContactShadow(roof, 7.8, baseY + 0.04, 3.2, 5.4, 5.2);
-    this.addBox(roof, 3.4, 0.44, 1.05, 7.2, baseY + 0.26, 4.4, this.mats.interiorFurnitureDark);
-    this.addBox(roof, 3.4, 0.4, 0.24, 7.2, baseY + 0.6, 4.82, this.mats.interiorFurnitureDark);
-    this.addBox(roof, 1.05, 0.44, 3.0, 9.4, baseY + 0.26, 2.5, this.mats.interiorFurnitureDark);
-    this.addBox(roof, 1.8, 0.34, 1.2, 7.2, baseY + 0.21, 2.4, this.mats.limestone);
-    this.addBox(roof, 0.22, 0.32, 0.22, 7.5, baseY + 0.54, 2.3, this.mats.warmLightFixture, false, false);
-
-    this.addPlanterBed(roof, 6.8, baseY + 0.04, 8.95, 9.4, 0.62, 1.0, 18);
-    this.addPlanterBed(roof, 11.75, baseY + 0.04, -0.8, 1.0, 0.62, 7.6, 14);
-    this.addPlanterBed(roof, -3.0, baseY + 0.04, -4.65, 8.4, 0.62, 1.0, 14);
-
-    this.addCourtyardTree(roof, 11.6, baseY + 0.6, 8.6, 0.62, 701);
-    this.addCourtyardTree(roof, -6.8, baseY + 0.6, -4.4, 0.58, 702);
-
-    this.root.add(roof);
+    this.root.add(crown);
   }
 
-  /**
-   * Architectural stone planter filled with lush, multi-angled alpha-cutout botanical shrubs.
-   */
+  // ===================== 7. PLANTERS, TREES & DISTANT URBAN CONTEXT =====================
   private addPlanterBed(
     parent: THREE.Object3D,
     x: number,
-    baseY: number,
+    y: number,
     z: number,
     w: number,
     h: number,
     d: number,
     shrubCount: number
   ): void {
-    const planter = new THREE.Group();
-    planter.position.set(x, baseY, z);
+    this.addBox(parent, w, h, d, x, y + h / 2, z, this.mats.limestoneDark, true, true);
+    this.addBox(parent, w - 0.2, 0.08, d - 0.2, x, y + h - 0.03, z, this.mats.soil, false, true);
 
-    this.addContactShadow(planter, 0, 0, 0, w + 0.9, d + 0.9);
-    this.addBox(planter, w, h, d, 0, h / 2, 0, this.mats.limestone);
-    this.addBox(planter, w - 0.22, 0.08, d - 0.22, 0, h - 0.02, 0, this.mats.soil, false, true);
-
-    const cardGeo = this.trackGeo(new THREE.PlaneGeometry(0.85, 0.72));
+    const cardGeo = this.trackGeo(new THREE.PlaneGeometry(0.62, 0.62));
     const totalCards = shrubCount * 3;
     const inst = new THREE.InstancedMesh(cardGeo, this.mats.foliageCard, totalCards);
-    inst.castShadow = true;
+    inst.castShadow = false;
     inst.receiveShadow = true;
 
     const dummy = new THREE.Object3D();
-    const color = new THREE.Color();
-    const tones = [0x889b6e, 0x73875b, 0x99ab7c, 0x677c52];
-    const alongX = w >= d;
-
     let idx = 0;
     for (let i = 0; i < shrubCount; i++) {
       const t = shrubCount === 1 ? 0.5 : i / (shrubCount - 1);
-      const sx = alongX ? -w / 2 + 0.35 + t * (w - 0.7) : ((i % 3) - 1) * (w * 0.22);
-      const sz = alongX ? ((i % 3) - 1) * (d * 0.22) : -d / 2 + 0.35 + t * (d - 0.7);
-      const scale = 0.72 + ((i * 29) % 10) * 0.055;
-
-      // Three crossed botanical cards per shrub for lush 360-degree silhouette
-      for (let k = 0; k < 3; k++) {
-        dummy.position.set(sx + (k - 1) * 0.08, h + 0.26 * scale, sz + ((k % 2) - 0.5) * 0.08);
-        dummy.rotation.set(
-          (k === 2 ? 0.35 : -0.15) + ((i % 3) - 1) * 0.12,
-          (k * Math.PI) / 3 + i * 0.7,
-          ((k % 2) - 0.5) * 0.18
-        );
-        dummy.scale.set(scale, scale, scale);
+      const sx = w >= d ? x - w / 2 + 0.45 + t * (w - 0.9) : x + (Math.sin(i * 2.1) * (w - 0.6)) * 0.25;
+      const sz = d > w ? z - d / 2 + 0.45 + t * (d - 0.9) : z + (Math.cos(i * 2.3) * (d - 0.6)) * 0.25;
+      const baseH = y + h + 0.24 + (i % 3) * 0.06;
+      for (let c = 0; c < 3; c++) {
+        dummy.position.set(sx, baseH, sz);
+        dummy.rotation.set((c - 1) * 0.14, (c * Math.PI) / 3 + i * 0.5, 0);
+        dummy.scale.setScalar(0.85 + (i % 4) * 0.1);
         dummy.updateMatrix();
-        inst.setMatrixAt(idx, dummy.matrix);
-        color.setHex(tones[(i + k) % tones.length]);
-        inst.setColorAt(idx, color);
-        idx++;
+        inst.setMatrixAt(idx++, dummy.matrix);
       }
     }
     inst.instanceMatrix.needsUpdate = true;
-    if (inst.instanceColor) inst.instanceColor.needsUpdate = true;
-    planter.add(inst);
-
-    parent.add(planter);
+    parent.add(inst);
   }
 
-  /**
-   * Sculptural multi-stem architectural courtyard tree with branching trunks and
-   * instanced botanical leaf-cluster cards (organic, airy silhouette — never low-poly spheres).
-   */
-  private addCourtyardTree(
-    parent: THREE.Object3D,
-    x: number,
-    baseY: number,
-    z: number,
-    scale: number,
-    seed: number
-  ): void {
+  private addArchitecturalTree(parent: THREE.Object3D, x: number, y: number, z: number, scale = 1.0): void {
     const tree = new THREE.Group();
-    tree.position.set(x, baseY, z);
-    tree.scale.setScalar(scale);
+    tree.position.set(x, y, z);
 
-    const stems: Array<{ tiltX: number; tiltZ: number; h: number; rBot: number; rTop: number }> = [
-      { tiltX: 0.08, tiltZ: 0.07, h: 3.4, rBot: 0.12, rTop: 0.045 },
-      { tiltX: -0.15, tiltZ: 0.12, h: 3.0, rBot: 0.095, rTop: 0.04 },
-      { tiltX: 0.07, tiltZ: -0.16, h: 2.8, rBot: 0.09, rTop: 0.038 },
-    ];
+    const trunkGeo = this.trackGeo(new THREE.CylinderGeometry(0.11 * scale, 0.18 * scale, 2.6 * scale, 7));
+    const trunk = new THREE.Mesh(trunkGeo, this.mats.bark);
+    trunk.position.y = 1.3 * scale;
+    trunk.castShadow = true;
+    tree.add(trunk);
 
-    const canopyCenters: Array<[number, number, number]> = [];
-
-    stems.forEach((st, idx) => {
-      const trunk = new THREE.Mesh(
-        this.trackGeo(new THREE.CylinderGeometry(st.rTop, st.rBot, st.h, 10)),
-        this.mats.bark
-      );
-      const midX = Math.sin(st.tiltZ) * st.h * 0.35;
-      const midZ = Math.sin(st.tiltX) * st.h * 0.35;
-      trunk.position.set(midX, st.h / 2, midZ);
-      trunk.rotation.set(st.tiltX, idx * 0.7, -st.tiltZ);
-      trunk.castShadow = true;
-      trunk.receiveShadow = true;
-      tree.add(trunk);
-
-      const tipX = Math.sin(st.tiltZ) * st.h * 0.72;
-      const tipY = st.h - 0.05;
-      const tipZ = Math.sin(st.tiltX) * st.h * 0.72;
-      canopyCenters.push([tipX, tipY + 0.25, tipZ]);
-
-      // Secondary architectural twigs reaching out into the crown
-      for (let b = 0; b < 2; b++) {
-        const bAng = idx * 2.1 + b * 2.8 + seed * 0.1;
-        const bLen = 1.05;
-        const branch = new THREE.Mesh(
-          this.trackGeo(new THREE.CylinderGeometry(0.022, 0.042, bLen, 7)),
-          this.mats.bark
-        );
-        branch.position.set(
-          tipX + Math.cos(bAng) * 0.28,
-          tipY + 0.15,
-          tipZ + Math.sin(bAng) * 0.28
-        );
-        branch.rotation.set(Math.sin(bAng) * 0.62, 0, -Math.cos(bAng) * 0.62);
-        branch.castShadow = true;
-        tree.add(branch);
-        canopyCenters.push([
-          tipX + Math.cos(bAng) * 0.65,
-          tipY + 0.45 + b * 0.18,
-          tipZ + Math.sin(bAng) * 0.65,
-        ]);
-      }
-    });
-
-    // Instanced crossed botanical foliage cards across all crown clusters
-    const cardsPerCluster = 9;
-    const totalCards = canopyCenters.length * cardsPerCluster;
-    const cardGeo = this.trackGeo(new THREE.PlaneGeometry(1.18, 1.08));
+    const cardGeo = this.trackGeo(new THREE.PlaneGeometry(1.55 * scale, 1.55 * scale));
+    const totalCards = 28;
     const inst = new THREE.InstancedMesh(cardGeo, this.mats.foliageCard, totalCards);
     inst.castShadow = true;
     inst.receiveShadow = true;
 
     const dummy = new THREE.Object3D();
-    const color = new THREE.Color();
-    const tones = [0x8ea372, 0x7c9262, 0xa2b484, 0x6c8256, 0x97a97b];
-
-    let idx = 0;
-    canopyCenters.forEach(([cx, cy, cz], cIdx) => {
-      for (let k = 0; k < cardsPerCluster; k++) {
-        const ang = ((k + cIdx * 3 + seed) * 2.39996) % (Math.PI * 2);
-        const rad = 0.14 + (k % 3) * 0.24;
-        const s = 0.78 + ((k * 17 + cIdx * 11 + seed) % 7) * 0.075;
-
-        dummy.position.set(
-          cx + Math.cos(ang) * rad,
-          cy + ((k % 4) - 1.5) * 0.2,
-          cz + Math.sin(ang) * rad
-        );
-        dummy.rotation.set(
-          ((k % 3) - 1) * 0.55,
-          ang + k * 0.65,
-          ((k % 2) - 0.5) * 0.45
-        );
-        dummy.scale.set(s, s, s);
-        dummy.updateMatrix();
-        inst.setMatrixAt(idx, dummy.matrix);
-        color.setHex(tones[(k + cIdx) % tones.length]);
-        inst.setColorAt(idx, color);
-        idx++;
-      }
-    });
-
-    inst.instanceMatrix.needsUpdate = true;
-    if (inst.instanceColor) inst.instanceColor.needsUpdate = true;
-    tree.add(inst);
-
-    parent.add(tree);
-  }
-
-  private addBench(parent: THREE.Object3D, x: number, baseY: number, z: number, rotY: number): void {
-    const bench = new THREE.Group();
-    bench.position.set(x, baseY, z);
-    bench.rotation.y = rotY;
-
-    this.addContactShadow(bench, 0, 0, 0, 2.5, 1.0);
-    this.addBox(bench, 0.24, 0.42, 0.54, -0.82, 0.21, 0, this.mats.limestoneDark);
-    this.addBox(bench, 0.24, 0.42, 0.54, 0.82, 0.21, 0, this.mats.limestoneDark);
-    this.addBox(bench, 2.15, 0.09, 0.62, 0, 0.46, 0, this.mats.timber);
-
-    parent.add(bench);
-  }
-
-  private addBollard(parent: THREE.Object3D, x: number, baseY: number, z: number): void {
-    const b = new THREE.Group();
-    b.position.set(x, baseY, z);
-    this.addContactShadow(b, 0, 0, 0, 0.55, 0.55);
-    this.addBox(b, 0.16, 0.72, 0.16, 0, 0.36, 0, this.mats.bronze);
-    this.addBox(b, 0.14, 0.09, 0.14, 0, 0.62, 0, this.mats.warmLightFixture, false, false);
-    this.addBox(b, 0.18, 0.05, 0.18, 0, 0.74, 0, this.mats.bronze);
-    parent.add(b);
-  }
-
-  private buildLandscapingAndSiteFurniture(): void {
-    const site = new THREE.Group();
-    site.name = 'CourtyardLandscaping';
-
-    this.addPlanterBed(site, -8.4, 0.02, 16.0, 8.8, 0.58, 2.2, 14);
-    this.addPlanterBed(site, 19.2, 0.02, 11.4, 2.4, 0.58, 7.6, 12);
-    this.addPlanterBed(site, -16.8, 0.02, 2.5, 2.4, 0.58, 10.5, 16);
-    this.addPlanterBed(site, 4.5, 0.02, -14.2, 11.2, 0.58, 2.2, 16);
-
-    this.addCourtyardTree(site, -11.6, 0.55, 16.0, 1.05, 101);
-    this.addCourtyardTree(site, 19.2, 0.55, 14.4, 1.08, 202);
-    this.addCourtyardTree(site, 19.4, 0.55, 8.2, 0.94, 303);
-    this.addCourtyardTree(site, -16.8, 0.55, 6.2, 1.05, 404);
-    this.addCourtyardTree(site, -16.6, 0.55, -2.5, 0.94, 505);
-    this.addCourtyardTree(site, 9.2, 0.55, -14.2, 1.02, 606);
-
-    this.addBench(site, -4.4, 0.02, 17.8, 0);
-    this.addBench(site, 17.4, 0.02, 12.6, -Math.PI / 2);
-
-    const bollardCoords: Array<[number, number]> = [
-      [-1.4, 15.8],
-      [1.2, 15.8],
-      [11.4, 15.8],
-      [14.2, 15.8],
-      [15.6, 9.2],
-      [15.6, 3.2],
-      [-14.6, 9.6],
-      [-14.6, -4.2],
-    ];
-    for (const [bx, bz] of bollardCoords) {
-      this.addBollard(site, bx, 0.02, bz);
-    }
-
-    this.root.add(site);
-  }
-
-  private buildDistantSkyline(): void {
-    const count = 56;
-    const towerGeo = this.trackGeo(new THREE.BoxGeometry(1, 1, 1));
-    const inst = new THREE.InstancedMesh(towerGeo, this.mats.skylineTower, count);
-    inst.receiveShadow = false;
-    inst.castShadow = false;
-
-    const dummy = new THREE.Object3D();
-    for (let i = 0; i < count; i++) {
-      const angle = (i / count) * Math.PI * 2 + (i % 3) * 0.03;
-      const dist = 90 + (i % 6) * 12;
-      const w = 7 + ((i * 7) % 10);
-      const d = 7 + ((i * 11) % 9);
-      const h = 14 + ((i * 19) % 38);
-
-      dummy.position.set(Math.cos(angle) * dist, h / 2 - 0.1, Math.sin(angle) * dist);
-      dummy.scale.set(w, h, d);
-      dummy.rotation.set(0, (i % 5) * 0.18, 0);
+    for (let i = 0; i < totalCards; i++) {
+      const phi = Math.acos(1 - (2 * (i + 0.5)) / totalCards);
+      const theta = Math.PI * (1 + Math.sqrt(5)) * i;
+      const r = (1.1 + (i % 3) * 0.35) * scale;
+      dummy.position.set(
+        Math.sin(phi) * Math.cos(theta) * r * 1.15,
+        (3.2 + Math.cos(phi) * 0.95) * scale,
+        Math.sin(phi) * Math.sin(theta) * r * 1.15
+      );
+      dummy.rotation.set((i % 5) * 0.22 - 0.4, theta, ((i + 2) % 4) * 0.18 - 0.3);
+      dummy.scale.setScalar(0.85 + (i % 3) * 0.18);
       dummy.updateMatrix();
       inst.setMatrixAt(i, dummy.matrix);
     }
+    inst.instanceMatrix.needsUpdate = true;
+    tree.add(inst);
+    parent.add(tree);
+  }
+
+  private buildLandscapingAndPerimeter(): void {
+    const land = new THREE.Group();
+    land.name = 'LandscapingAndSiteFurniture';
+
+    // Arrival plaza raised architectural planters & mature trees framing the Twin Wings
+    this.addPlanterBed(land, -16.2, 0.02, 18.2, 7.6, 0.55, 2.4, 14);
+    this.addArchitecturalTree(land, -18.2, 0.55, 18.2, 1.15);
+    this.addArchitecturalTree(land, -13.6, 0.55, 18.2, 0.95);
+
+    this.addPlanterBed(land, 16.4, 0.02, 18.2, 7.6, 0.55, 2.4, 14);
+    this.addArchitecturalTree(land, 14.2, 0.55, 18.2, 1.05);
+    this.addArchitecturalTree(land, 18.6, 0.55, 18.2, 1.15);
+
+    this.addArchitecturalTree(land, -23.5, 0.02, 2.0, 1.2);
+    this.addArchitecturalTree(land, 23.2, 0.02, -3.5, 1.15);
+
+    // Subtle warm bronze plaza lighting bollards flanking the arrival walkway
+    for (const bx of [-6.4, -3.2, 4.2, 7.4]) {
+      this.addBox(land, 0.16, 0.88, 0.16, bx, 0.44, 16.5, this.mats.bronze);
+      this.addBox(land, 0.12, 0.12, 0.12, bx, 0.8, 16.5, this.mats.warmLightFixture, false, false);
+    }
+
+    this.root.add(land);
+  }
+
+  private buildDistantSkyline(): void {
+    const towerGeo = this.trackGeo(new THREE.BoxGeometry(1, 1, 1));
+    const specs: Array<[number, number, number, number, number]> = [
+      [-68, -46, 16, 38, 14],
+      [-44, -64, 18, 46, 16],
+      [-12, -74, 22, 34, 16],
+      [24, -70, 18, 52, 16],
+      [58, -52, 20, 40, 16],
+      [74, -14, 16, 36, 18],
+      [72, 26, 18, 30, 16],
+      [-74, -8, 18, 32, 18],
+      [-68, 34, 16, 26, 16],
+      [48, 62, 22, 24, 16],
+      [-46, 66, 20, 22, 16],
+    ];
+    const inst = new THREE.InstancedMesh(towerGeo, this.mats.skylineTower, specs.length);
+    const dummy = new THREE.Object3D();
+    specs.forEach(([x, z, w, h, d], idx) => {
+      dummy.position.set(x, h / 2 - 0.05, z);
+      dummy.scale.set(w, h, d);
+      dummy.updateMatrix();
+      inst.setMatrixAt(idx, dummy.matrix);
+    });
     inst.instanceMatrix.needsUpdate = true;
     this.root.add(inst);
   }
 
   public dispose(): void {
-    for (const g of this.geometries) {
-      g.dispose();
-    }
-    for (const m of this.extraMaterials) {
-      m.dispose();
-    }
+    for (const g of this.geometries) g.dispose();
+    for (const m of this.extraMaterials) m.dispose();
     this.geometries.length = 0;
     this.extraMaterials.length = 0;
     this.interactables.length = 0;
     this.suiteAnchors.clear();
+    this.mountedModelIds.clear();
   }
 }
