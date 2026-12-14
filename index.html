@@ -154,6 +154,18 @@
       transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
       box-shadow: 0 36px 120px rgba(0, 0, 0, 0.92), 0 0 64px rgba(56, 189, 248, 0.14);
     }
+    #resume-viewer {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #resume-viewer.fv-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .resume-page-sheet {
+      box-shadow: 0 32px 110px rgba(0, 0, 0, 0.92), 0 0 64px rgba(245, 158, 11, 0.10);
+    }
     @media (prefers-reduced-motion: reduce) {
       #floating-img, .fade-layer, #bento-overlay { transition: none !important; }
     }
@@ -199,10 +211,10 @@
     </nav>
 
     <div class="pointer-events-auto flex items-center gap-1.5 sm:gap-2 shrink-0">
-      <a href="/assets/Tanmay_Jain_Resume.pdf" target="_blank" rel="noopener noreferrer" class="hidden md:inline-flex items-center gap-1 glass-pill hover:bg-white/10 text-zinc-200 hover:text-white px-3 py-1.5 rounded-full text-xs transition whitespace-nowrap">
+      <button id="nav-resume-btn" type="button" data-open-resume class="hidden md:inline-flex items-center gap-1 glass-pill hover:bg-white/10 text-zinc-200 hover:text-white px-3 py-1.5 rounded-full text-xs transition whitespace-nowrap">
         <span>Resume</span>
         <span class="text-[10px] text-amber-300">PDF</span>
-      </a>
+      </button>
       <button id="open-cmdk-btn" title="Command Palette (Ctrl/Cmd+K)" class="hidden sm:flex glass-pill hover:bg-white/10 text-zinc-300 hover:text-white px-3 py-1.5 rounded-full text-xs items-center gap-1.5 transition whitespace-nowrap">
         <svg class="w-3.5 h-3.5 text-zinc-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
         <span class="hidden lg:inline">Search</span>
@@ -225,7 +237,7 @@
   <section id="desk-hero-overlay" class="fixed left-5 right-5 sm:left-10 sm:right-auto top-20 sm:top-28 z-20 max-w-sm pointer-events-none fade-layer">
     <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full glass-pill text-[11px] text-zinc-300 mb-3">
       <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
-      <span>Systems &amp; AI · 14 Deployed Builds</span>
+      <span>Systems &amp; AI Engineering</span>
     </div>
     <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight text-white leading-[1.1] drop-shadow-[0_4px_24px_rgba(0,0,0,0.65)]">
       An interactive portfolio you can explore.
@@ -241,10 +253,10 @@
       <button id="hero-dive-orbit-btn" class="glass-pill hover:bg-white/10 text-zinc-200 px-3.5 py-2 rounded-full text-xs transition whitespace-nowrap">
         Dive Into 3D Orbit
       </button>
-      <a href="/assets/Tanmay_Jain_Resume.pdf" target="_blank" rel="noopener noreferrer" class="glass-pill hover:bg-white/10 text-amber-300 px-3.5 py-2 rounded-full text-xs inline-flex items-center gap-1.5 transition whitespace-nowrap md:hidden">
+      <button id="hero-resume-btn" type="button" data-open-resume class="glass-pill hover:bg-white/10 text-amber-300 px-3.5 py-2 rounded-full text-xs inline-flex items-center gap-1.5 transition whitespace-nowrap md:hidden">
         <span>Resume PDF</span>
         <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
-      </a>
+      </button>
     </div>
   </section>
 
@@ -343,7 +355,7 @@
             <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-amber-400/10 border border-amber-400/25 text-amber-300 text-[11px] font-medium mb-2">
               <span>Fast Read 2D Index</span>
               <span>·</span>
-              <span>B.Tech CSE · CGPA 9.16 · New Delhi</span>
+              <span>Systems &amp; AI Architecture</span>
             </div>
             <h2 class="text-2xl sm:text-3xl font-semibold text-white tracking-tight">
               Tanmay Jain — Systems &amp; AI Portfolio
@@ -355,10 +367,10 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2 self-start md:self-auto">
-          <a href="/assets/Tanmay_Jain_Resume.pdf" target="_blank" rel="noopener noreferrer" class="lime-cta px-3.5 py-1.5 rounded-full text-xs inline-flex items-center gap-1.5 whitespace-nowrap">
+          <button id="bento-resume-btn" type="button" data-open-resume class="lime-cta px-3.5 py-1.5 rounded-full text-xs inline-flex items-center gap-1.5 whitespace-nowrap">
             <span>Resume PDF</span>
             <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
-          </a>
+          </button>
           <div class="flex items-center gap-1 glass-pill p-1 rounded-full">
             <button data-filter="all" class="bento-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-white/15 text-white whitespace-nowrap">
               All
@@ -496,6 +508,24 @@
     </div>
   </div>
 
+  <!-- BORDERLESS IN-SITE PDF.JS RESUME VIEWER (NO TOP BAR — BACK OR CLICK OUTSIDE) -->
+  <div id="resume-viewer" class="fixed inset-0 z-[75] bg-black/88 backdrop-blur-2xl flex items-center justify-center p-3 sm:p-8" role="dialog" aria-modal="true" aria-label="Resume PDF">
+    <button id="rv-back-btn" type="button" title="Back (Esc)" class="fixed top-4 left-4 sm:top-6 sm:left-6 z-20 glass-pill hover:bg-white/18 text-white px-3.5 py-2 rounded-full text-xs font-medium inline-flex items-center gap-1.5 shadow-2xl transition">
+      <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+      <span>Back</span>
+    </button>
+
+    <div id="rv-stage" class="w-full max-w-[820px] max-h-[90vh] overflow-y-auto custom-scroll flex flex-col items-center gap-4 py-2">
+      <div id="rv-status" class="text-xs font-mono text-zinc-300 glass-pill px-4 py-2 rounded-full">Loading Resume...</div>
+      <div id="rv-pages" class="w-full flex flex-col items-center gap-4"></div>
+    </div>
+
+    <a href="/assets/Tanmay_Jain_Resume.pdf" download="Tanmay_Jain_Resume.pdf" title="Download PDF" class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-20 glass-pill hover:bg-white/18 text-amber-300 hover:text-amber-200 px-3.5 py-2 rounded-full text-xs font-medium inline-flex items-center gap-1.5 shadow-2xl transition">
+      <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      <span>Download</span>
+    </a>
+  </div>
+
   <!-- COMMAND PALETTE (CMD+K) -->
   <div id="cmdk-modal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden items-start justify-center pt-16 sm:pt-24 px-4">
     <div class="glass-card rounded-2xl w-full max-w-xl overflow-hidden shadow-2xl border border-white/15">
@@ -597,7 +627,7 @@
       name: 'Tanmay Jain',
       role: 'Systems & AI Engineer',
       headline: 'Building deterministic, verifiable software from messy real-world inputs.',
-      education: 'B.Tech CSE · CGPA 9.16 · New Delhi (2025–2029)',
+      education: 'Systems & AI Architecture · New Delhi',
       internshipsSummary: '1M1B/IBM & Coding Blocks AI Intern',
       email: 'jainptanmay@gmail.com',
       canonicalUrl: 'https://tanmayjain-dev.vercel.app'
@@ -876,7 +906,7 @@
     const DIRECT_CHANNELS = [
       { label: 'GitHub', handle: 'TanmayJain-dev', desc: 'github.com/TanmayJain-dev', url: 'https://github.com/TanmayJain-dev' },
       { label: 'LinkedIn', handle: 'tanmay-jain-dev', desc: 'Direct message & profile', url: 'https://www.linkedin.com/in/tanmay-jain-dev/' },
-      { label: 'Resume PDF', handle: 'Tanmay_Jain_Resume.pdf', desc: 'View / Download PDF', url: '/assets/Tanmay_Jain_Resume.pdf' }
+      { label: 'Resume PDF', handle: 'Tanmay_Jain_Resume.pdf', desc: 'Open In-Site Viewer', url: '#resume', isResume: true }
     ];
 
     // =========================================================================
@@ -1070,7 +1100,7 @@
       ctx.fillStyle = '#d4d4d8'; ctx.font = '600 24px monospace';
       ctx.fillText('MONOGRAPH  ·  VOL. III', cx, 700);
       ctx.fillStyle = '#a1a1aa'; ctx.font = '600 21px monospace';
-      ctx.fillText('14 DEPLOYED SYSTEMS  ·  NEW DELHI', cx, 756);
+      ctx.fillText('SELECTED WORKS  ·  NEW DELHI', cx, 756);
 
       // High-contrast interactive pill CTA at bottom of cover
       ctx.save();
@@ -1885,7 +1915,7 @@
           y += 58;
         });
         lctx.fillStyle = '#44403c'; lctx.font = '600 20px monospace';
-        lctx.fillText('Systems & AI Engineer · B.Tech CSE · CGPA 9.16', 84, H - 84);
+        lctx.fillText('TANMAY JAIN  ·  SELECTED SYSTEMS & ARCHITECTURE', 84, H - 84);
 
         // MCU-style dramatic opening cover plate on Spread 0 right page
         drawProjectArt(rctx, W, H, PROJECTS[0], 'hero');
@@ -2009,7 +2039,7 @@
           rctx.strokeStyle = 'rgba(251, 191, 36, 0.55)'; rctx.lineWidth = 2;
           rctx.beginPath(); rctx.roundRect(68, 940, W - 136, 250, 22); rctx.fill(); rctx.stroke();
           rctx.fillStyle = '#fbbf24'; rctx.font = '700 20px monospace';
-          rctx.fillText('READY TO EXPLORE ALL 14 IN 3D?', 108, 1006);
+          rctx.fillText('STEP INTO THE 3D ARCHIVE', 108, 1006);
           rctx.fillStyle = '#ffffff'; rctx.font = '800 40px Inter, sans-serif';
           rctx.fillText('Dive Into the Orbital Archive', 108, 1066);
           rctx.fillStyle = '#d6d3d1'; rctx.font = '400 22px Inter, sans-serif';
@@ -2974,7 +3004,7 @@
       const moved = Math.hypot(e.clientX - pointerDownPos.x, e.clientY - pointerDownPos.y);
       state.isDragging = false;
       container.classList.remove('grabbing');
-      if (moved > 8 || state.realm === 'bento' || state.activeModalProjectIdx !== null || state.transition.active) return;
+      if (moved > 8 || state.realm === 'bento' || state.activeModalProjectIdx !== null || state.transition.active || document.getElementById('resume-viewer').classList.contains('fv-open') || fvEl.classList.contains('fv-open')) return;
 
       const rect = container.getBoundingClientRect();
       pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
@@ -3007,7 +3037,7 @@
     });
 
     window.addEventListener('wheel', (e) => {
-      if (state.realm !== 'orbit' || state.activeModalProjectIdx !== null || state.transition.active) return;
+      if (state.realm !== 'orbit' || state.activeModalProjectIdx !== null || state.transition.active || document.getElementById('resume-viewer').classList.contains('fv-open') || fvEl.classList.contains('fv-open')) return;
       state.orbitTargetDepth = Math.max(0, Math.min(1, state.orbitTargetDepth + e.deltaY * 0.0009));
       updateOrbitOverlays();
     }, { passive: true });
@@ -3025,7 +3055,8 @@
       return (
         (state.realm === 'bento' && !state.transition.active) ||
         state.activeModalProjectIdx !== null ||
-        document.getElementById('floating-viewer').classList.contains('fv-open')
+        document.getElementById('floating-viewer').classList.contains('fv-open') ||
+        document.getElementById('resume-viewer').classList.contains('fv-open')
       );
     }
 
@@ -3395,6 +3426,78 @@
       if (e.target === fvEl) closeFloatingViewer();
     });
 
+    // ---- BORDERLESS IN-SITE PDF.JS RESUME VIEWER ----
+    const rvEl = document.getElementById('resume-viewer');
+    const rvStage = document.getElementById('rv-stage');
+    const rvPages = document.getElementById('rv-pages');
+    const rvStatus = document.getElementById('rv-status');
+    let rvPdfProxy = null;
+    let rvRendering = false;
+
+    async function renderResumePages() {
+      if (!rvPdfProxy || rvRendering) return;
+      rvRendering = true;
+      try {
+        const cssWidth = Math.min(820, Math.max(280, window.innerWidth - (window.innerWidth < 640 ? 24 : 84)));
+        const dpr = Math.min(Math.max(window.devicePixelRatio || 1, 2), 3);
+        const frag = document.createDocumentFragment();
+        for (let pageNum = 1; pageNum <= rvPdfProxy.numPages; pageNum++) {
+          const page = await rvPdfProxy.getPage(pageNum);
+          const baseVp = page.getViewport({ scale: 1 });
+          const cssScale = cssWidth / baseVp.width;
+          const renderVp = page.getViewport({ scale: cssScale * dpr });
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.floor(renderVp.width);
+          canvas.height = Math.floor(renderVp.height);
+          canvas.style.width = `${Math.floor(cssWidth)}px`;
+          canvas.style.height = `${Math.floor(cssWidth / (baseVp.width / baseVp.height))}px`;
+          canvas.className = 'resume-page-sheet block rounded-[6px] bg-white cursor-default';
+          canvas.addEventListener('click', (e) => e.stopPropagation());
+          const ctx = canvas.getContext('2d');
+          await page.render({ canvasContext: ctx, viewport: renderVp }).promise;
+          frag.appendChild(canvas);
+        }
+        rvPages.innerHTML = '';
+        rvPages.appendChild(frag);
+        rvStatus.classList.add('hidden');
+      } finally {
+        rvRendering = false;
+      }
+    }
+
+    async function openResumeViewer() {
+      rvEl.classList.add('fv-open');
+      if (rvPdfProxy && rvPages.childElementCount > 0) return;
+      rvStatus.classList.remove('hidden');
+      rvStatus.textContent = 'Loading Resume...';
+      try {
+        if (!rvPdfProxy) {
+          const pdfjs = await import(/* @vite-ignore */ '/pdfjs/pdf.min.mjs');
+          pdfjs.GlobalWorkerOptions.workerSrc = '/pdfjs/pdf.worker.min.mjs';
+          rvPdfProxy = await pdfjs.getDocument({ url: '/assets/Tanmay_Jain_Resume.pdf', cMapPacked: true }).promise;
+        }
+        await renderResumePages();
+      } catch (_) {
+        rvStatus.classList.remove('hidden');
+        rvStatus.innerHTML = '<span>Preview unavailable — </span><a href="/assets/Tanmay_Jain_Resume.pdf" download="Tanmay_Jain_Resume.pdf" class="text-amber-300 underline ml-1">Download PDF</a>';
+      }
+    }
+
+    function closeResumeViewer() {
+      rvEl.classList.remove('fv-open');
+    }
+
+    document.getElementById('rv-back-btn').addEventListener('click', closeResumeViewer);
+    rvEl.addEventListener('click', (e) => {
+      if (e.target === rvEl || e.target === rvStage || e.target === rvPages) closeResumeViewer();
+    });
+    document.querySelectorAll('[data-open-resume]').forEach((el) => {
+      el.addEventListener('click', (e) => {
+        e.preventDefault();
+        openResumeViewer();
+      });
+    });
+
     const SVG_ICONS = {
       arrowRight: '<svg class="w-3.5 h-3.5 shrink-0 inline-block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>',
       arrowUpRight: '<svg class="w-3.5 h-3.5 shrink-0 inline-block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>',
@@ -3574,7 +3677,15 @@
         el.addEventListener('click', () => openFloatingViewer([{ src: el.dataset.floatSrc, label: el.dataset.floatLabel || '' }], 0));
       });
 
-      document.getElementById('contact-socials-list').innerHTML = DIRECT_CHANNELS.map((s) => `
+      document.getElementById('contact-socials-list').innerHTML = DIRECT_CHANNELS.map((s) => s.isResume ? `
+        <button type="button" data-open-resume class="group text-left p-3 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/10 hover:border-amber-400/40 transition flex flex-col justify-between">
+          <div class="flex items-center justify-between w-full">
+            <span class="text-xs font-semibold text-white group-hover:text-amber-300 transition">${s.label}</span>
+            <span class="text-zinc-500 group-hover:text-amber-300">${SVG_ICONS.arrowUpRight}</span>
+          </div>
+          <span class="text-[10px] text-zinc-400 mt-1 truncate">${s.desc}</span>
+        </button>
+      ` : `
         <a href="${s.url}" target="_blank" rel="noopener noreferrer" class="group p-3 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/10 hover:border-amber-400/40 transition flex flex-col justify-between">
           <div class="flex items-center justify-between">
             <span class="text-xs font-semibold text-white group-hover:text-amber-300 transition">${s.label}</span>
@@ -3583,6 +3694,9 @@
           <span class="text-[10px] text-zinc-400 mt-1 truncate">${s.desc}</span>
         </a>
       `).join('');
+      document.getElementById('contact-socials-list').querySelectorAll('[data-open-resume]').forEach((btn) => {
+        btn.addEventListener('click', () => { closeContactModal(); openResumeViewer(); });
+      });
 
       updateMailtoLink();
     }
@@ -3606,7 +3720,7 @@
         { type: 'Realm', label: 'Dive Into 3D Orbit — Concentric Project Tunnel', action: () => { setRealm('orbit'); state.orbitTargetDepth = 0; } },
         { type: 'Realm', label: 'Spatial Gallery — Liquid Ocean Showcase', action: () => { setRealm('orbit', true); state.orbitTargetDepth = 1; updateOrbitOverlays(); } },
         { type: 'Realm', label: 'Fast Read 2D — Bento Index & Proof Gallery', action: () => setRealm('bento') },
-        { type: 'File', label: 'Resume PDF — Tanmay_Jain_Resume.pdf', action: () => window.open('/assets/Tanmay_Jain_Resume.pdf', '_blank', 'noopener,noreferrer') },
+        { type: 'File', label: 'Resume PDF — Tanmay_Jain_Resume.pdf', action: () => openResumeViewer() },
         { type: 'Action', label: "Let's Talk — LinkedIn, Call & Direct Ping", action: () => openContactModal() },
         ...PROJECTS.map((p, idx) => ({ type: p.tier === 'flagship' ? 'Flagship' : 'Lab', label: `${p.title} — ${p.category}`, action: () => openCaseStudy(idx) }))
       ].filter((item) => !q || item.label.toLowerCase().includes(q) || item.type.toLowerCase().includes(q));
@@ -3650,12 +3764,12 @@
           box.innerHTML = `<span class="font-mono text-amber-200">${data.display}</span><a href="${data.tel}" class="lime-cta px-3 py-1 rounded-lg text-[11px] inline-flex items-center gap-1"><span>Call Now</span>${SVG_ICONS.arrowUpRight}</a>`;
           btn.innerHTML = `${SVG_ICONS.check}<span>Phone Revealed</span>`;
         } else {
-          box.innerHTML = `<span class="text-zinc-300">${data.error || 'Number stays protected from bots — check Resume PDF or send Direct Ping below.'}</span><a href="/assets/Tanmay_Jain_Resume.pdf" target="_blank" rel="noopener noreferrer" class="text-amber-300 underline shrink-0 inline-flex items-center gap-1"><span>Resume</span>${SVG_ICONS.arrowUpRight}</a>`;
+          box.innerHTML = `<span class="text-zinc-300">${data.error || 'Number stays protected from bots — check Resume PDF or send Direct Ping below.'}</span><button type="button" onclick="openResumeViewer()" class="text-amber-300 underline shrink-0 inline-flex items-center gap-1"><span>Resume</span>${SVG_ICONS.arrowUpRight}</button>`;
           btn.innerHTML = `${SVG_ICONS.phone}<span>See Resume / Ping Below</span>`;
         }
       } catch (_) {
         box.classList.remove('hidden');
-        box.innerHTML = `<span class="text-zinc-300">Could not reach reveal endpoint — send a Direct Ping or message on LinkedIn.</span><a href="/assets/Tanmay_Jain_Resume.pdf" target="_blank" rel="noopener noreferrer" class="text-amber-300 underline shrink-0 inline-flex items-center gap-1"><span>Resume</span>${SVG_ICONS.arrowUpRight}</a>`;
+        box.innerHTML = `<span class="text-zinc-300">Could not reach reveal endpoint — send a Direct Ping or message on LinkedIn.</span><button type="button" onclick="openResumeViewer()" class="text-amber-300 underline shrink-0 inline-flex items-center gap-1"><span>Resume</span>${SVG_ICONS.arrowUpRight}</button>`;
         btn.innerHTML = `${SVG_ICONS.phone}<span>Click to Reveal Call Number</span>`;
       } finally {
         btn.disabled = false;
@@ -3810,6 +3924,10 @@
 
     window.addEventListener('keydown', (e) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openCmdK(); return; }
+      if (rvEl.classList.contains('fv-open')) {
+        if (e.key === 'Escape') closeResumeViewer();
+        return;
+      }
       if (fvEl.classList.contains('fv-open')) {
         if (e.key === 'Escape') closeFloatingViewer();
         if (e.key === 'ArrowRight') document.getElementById('fv-next-btn').click();
