@@ -3560,7 +3560,9 @@
         if (!res.ok) return;
         const data = await res.json();
         if (data && data.ok) {
-          projectStatusCache.set(p.id, data);
+          if (data.liveUp) {
+            projectStatusCache.set(p.id, data);
+          }
           if (state.activeModalProjectIdx === targetIdx) {
             applyModalActionButtons(p, data);
           }
