@@ -110,11 +110,45 @@ export default async function handler(req, res) {
     );
   }
 
+  // 6. Push alert via ntfy (e.g. ntfy.sh private topic -> instant Android/iOS push)
+  if (process.env.NTFY_TOPIC) {
+    deliveries.push(
+      trySend('ntfy', () =>
+        fetch(`https://ntfy.sh/${encodeURIComponent(process.env.NTFY_TOPIC)}`, {
+          method: 'POST',
+          headers: {
+            Title: `[Portfolio] ${topic} - ${name}`,
+            Priority: 'high',
+          },
+          body: textSummary,
+        })
+      )
+    );
+  }
+
+  // 7. Web3Forms email relay -> Gmail inbox
+  if (process.env.WEB3FORMS_ACCESS_KEY) {
+    deliveries.push(
+      trySend('web3forms', () =>
+        fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            access_key: process.env.WEB3FORMS_ACCESS_KEY,
+            subject: `[Portfolio · ${topic}] ${name}`,
+            from_name: name,
+            message: `Reply via: ${contact}\n\n${message}`,
+          }),
+        })
+      )
+    );
+  }
+
   if (deliveries.length === 0) {
     return res.status(200).json({
       ok: false,
       configured: false,
-      error: 'Instant relay is not connected yet—please message Tanmay directly on LinkedIn or send via Gmail below.',
+      error: 'Direct WhatsApp relay is awaiting your Vercel env keys — send right away via Gmail Web or LinkedIn below.',
     });
   }
 

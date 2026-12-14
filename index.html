@@ -203,9 +203,10 @@
         <span>Resume</span>
         <span class="text-[10px] text-lime-300">PDF</span>
       </a>
-      <button id="open-cmdk-btn" title="Command Palette (Cmd+K)" class="hidden sm:flex glass-pill hover:bg-white/10 text-zinc-300 hover:text-white px-3 py-1.5 rounded-full text-xs items-center gap-1.5 transition whitespace-nowrap">
+      <button id="open-cmdk-btn" title="Command Palette (Ctrl/Cmd+K)" class="hidden sm:flex glass-pill hover:bg-white/10 text-zinc-300 hover:text-white px-3 py-1.5 rounded-full text-xs items-center gap-1.5 transition whitespace-nowrap">
+        <svg class="w-3.5 h-3.5 text-zinc-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
         <span class="hidden lg:inline">Search</span>
-        <kbd class="text-[10px] font-mono bg-white/10 px-1.5 py-0.5 rounded text-zinc-200">⌘K</kbd>
+        <kbd class="text-[10px] font-mono bg-white/10 px-1.5 py-0.5 rounded text-zinc-200 tracking-tight">K</kbd>
       </button>
       <button id="open-contact-btn" class="lime-cta px-2.5 sm:px-4 py-1.5 rounded-full text-[10.5px] sm:text-xs shadow-lg whitespace-nowrap">
         Let's Talk
@@ -235,13 +236,14 @@
     <div class="mt-5 flex flex-wrap items-center gap-2 pointer-events-auto">
       <button id="hero-open-book-btn" class="lime-cta px-4 py-2 rounded-full text-xs flex items-center gap-1.5 shadow-xl whitespace-nowrap">
         <span>Open Monograph</span>
-        <span>→</span>
+        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
       </button>
       <button id="hero-dive-orbit-btn" class="glass-pill hover:bg-white/10 text-zinc-200 px-3.5 py-2 rounded-full text-xs transition whitespace-nowrap">
         Dive Into 3D Orbit
       </button>
-      <a href="/assets/Tanmay_Jain_Resume.pdf" target="_blank" rel="noopener noreferrer" class="glass-pill hover:bg-white/10 text-lime-300 px-3.5 py-2 rounded-full text-xs transition whitespace-nowrap md:hidden">
-        Resume PDF ↗
+      <a href="/assets/Tanmay_Jain_Resume.pdf" target="_blank" rel="noopener noreferrer" class="glass-pill hover:bg-white/10 text-lime-300 px-3.5 py-2 rounded-full text-xs inline-flex items-center gap-1.5 transition whitespace-nowrap md:hidden">
+        <span>Resume PDF</span>
+        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
       </a>
     </div>
   </section>
@@ -249,24 +251,28 @@
   <!-- REALM 1: DESK BOOK BOTTOM CONTROLS -->
   <div id="desk-book-controls" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-20 fade-layer fade-hidden max-w-[94vw]">
     <div class="glass-pill rounded-full px-2.5 py-1.5 flex items-center gap-1.5 sm:gap-2 shadow-2xl overflow-x-auto">
-      <button id="book-prev-btn" class="px-3 py-1.5 rounded-full text-xs text-zinc-200 hover:bg-white/10 transition whitespace-nowrap">
-        ← Prev
+      <button id="book-prev-btn" class="px-3 py-1.5 rounded-full text-xs text-zinc-200 hover:bg-white/10 transition whitespace-nowrap inline-flex items-center gap-1">
+        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        <span>Prev</span>
       </button>
       <span id="book-page-indicator" class="text-[11px] font-mono text-zinc-300 px-2 whitespace-nowrap">
         Spread 1 / 8
       </span>
-      <button id="book-next-btn" class="px-3 py-1.5 rounded-full text-xs text-zinc-200 hover:bg-white/10 transition whitespace-nowrap">
-        Next →
+      <button id="book-next-btn" class="px-3 py-1.5 rounded-full text-xs text-zinc-200 hover:bg-white/10 transition whitespace-nowrap inline-flex items-center gap-1">
+        <span>Next</span>
+        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
       </button>
       <div class="w-px h-4 bg-white/15 mx-0.5"></div>
       <button id="book-inspect-btn" class="lime-cta px-3 py-1.5 rounded-full text-xs whitespace-nowrap hidden">
         Case Study
       </button>
-      <button id="book-float-screen-btn" class="px-3 py-1.5 rounded-full text-xs bg-white/10 hover:bg-white/20 text-lime-300 font-medium transition whitespace-nowrap hidden">
-        Expand ⤢
+      <button id="book-float-screen-btn" class="px-3 py-1.5 rounded-full text-xs bg-white/10 hover:bg-white/20 text-lime-300 font-medium transition whitespace-nowrap hidden items-center gap-1.5">
+        <span>Expand</span>
+        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg>
       </button>
-      <button id="book-to-orbit-btn" class="px-3 py-1.5 rounded-full text-xs bg-blue-600/85 hover:bg-blue-500 text-white font-medium transition whitespace-nowrap">
-        Dive Into Orbit ✦
+      <button id="book-to-orbit-btn" class="px-3 py-1.5 rounded-full text-xs bg-blue-600/85 hover:bg-blue-500 text-white font-medium transition whitespace-nowrap inline-flex items-center gap-1.5">
+        <span>Dive Into Orbit</span>
+        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="M2 12h2"/><path d="M20 12h2"/></svg>
       </button>
       <button id="book-close-btn" class="px-2.5 py-1.5 rounded-full text-xs text-zinc-400 hover:text-white hover:bg-white/10 transition whitespace-nowrap">
         Close
@@ -298,7 +304,7 @@
     <div class="mt-5 pointer-events-auto">
       <button id="orbit-step-in-btn" class="lime-cta px-5 py-2.5 rounded-full text-xs flex items-center gap-2 shadow-2xl">
         <span>Step Into My Work</span>
-        <span>↓</span>
+        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
       </button>
     </div>
   </section>
@@ -316,8 +322,9 @@
       <button id="orbit-gallery-view-btn" class="px-3 py-1 rounded-full text-[11px] font-medium text-zinc-300 hover:text-white transition whitespace-nowrap">
         Spatial Gallery
       </button>
-      <button id="orbit-flow-btn" title="Reverse Tile Flow" class="px-2.5 py-1 rounded-full text-[11px] font-medium text-sky-300 hover:bg-white/10 transition whitespace-nowrap">
-        ⇄ Flow
+      <button id="orbit-flow-btn" title="Reverse Tile Flow" class="px-2.5 py-1 rounded-full text-[11px] font-medium text-sky-300 hover:bg-white/10 transition whitespace-nowrap inline-flex items-center gap-1">
+        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
+        <span>Flow</span>
       </button>
       <div class="hidden sm:flex items-center gap-1.5 px-2">
         <span class="text-[10px] text-zinc-400">Depth</span>
@@ -350,7 +357,7 @@
         <div class="flex flex-wrap items-center gap-2 self-start md:self-auto">
           <a href="/assets/Tanmay_Jain_Resume.pdf" target="_blank" rel="noopener noreferrer" class="lime-cta px-3.5 py-1.5 rounded-full text-xs inline-flex items-center gap-1.5 whitespace-nowrap">
             <span>Resume PDF</span>
-            <span>↗</span>
+            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
           </a>
           <div class="flex items-center gap-1 glass-pill p-1 rounded-full">
             <button data-filter="all" class="bento-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-white/15 text-white whitespace-nowrap">
@@ -400,10 +407,19 @@
         <div class="absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
           <span id="modal-tier-badge" class="px-3 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider glass-pill text-lime-300"></span>
           <div class="flex items-center gap-1.5">
-            <button id="modal-float-btn" title="Expand Fullscreen" class="px-3 py-1.5 rounded-full glass-pill hover:bg-white/20 text-lime-300 text-[11px] font-medium transition">Fullscreen ⤢</button>
-            <button id="modal-prev-project" title="Previous Project" class="w-8 h-8 rounded-full glass-pill hover:bg-white/15 text-white flex items-center justify-center text-sm transition">←</button>
-            <button id="modal-next-project" title="Next Project" class="w-8 h-8 rounded-full glass-pill hover:bg-white/15 text-white flex items-center justify-center text-sm transition">→</button>
-            <button id="modal-close-btn" title="Close (Esc)" class="w-8 h-8 rounded-full glass-pill hover:bg-white/20 text-white flex items-center justify-center text-sm transition">✕</button>
+            <button id="modal-float-btn" title="Expand Fullscreen" class="px-3 py-1.5 rounded-full glass-pill hover:bg-white/20 text-lime-300 text-[11px] font-medium inline-flex items-center gap-1.5 transition">
+              <span>Fullscreen</span>
+              <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg>
+            </button>
+            <button id="modal-prev-project" title="Previous Project" class="w-8 h-8 rounded-full glass-pill hover:bg-white/15 text-white flex items-center justify-center transition">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <button id="modal-next-project" title="Next Project" class="w-8 h-8 rounded-full glass-pill hover:bg-white/15 text-white flex items-center justify-center transition">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+            <button id="modal-close-btn" title="Close (Esc)" class="w-8 h-8 rounded-full glass-pill hover:bg-white/20 text-white flex items-center justify-center transition">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </button>
           </div>
         </div>
 
@@ -448,11 +464,11 @@
           <div class="pt-3 border-t border-white/10 flex flex-col gap-2">
             <a id="modal-live-link" href="#" target="_blank" rel="noopener noreferrer" class="lime-cta w-full py-2.5 px-4 rounded-xl text-xs text-center flex items-center justify-center gap-1.5">
               <span>Launch Live Application</span>
-              <span>↗</span>
+              <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
             </a>
             <a id="modal-github-link" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 rounded-xl text-xs text-center flex items-center justify-center gap-1.5 bg-white/8 hover:bg-white/15 border border-white/15 text-zinc-200 transition">
               <span>Inspect GitHub Repository</span>
-              <span>↗</span>
+              <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
             </a>
           </div>
         </div>
@@ -464,13 +480,19 @@
   <div id="floating-viewer" class="fixed inset-0 z-[70] bg-black/88 backdrop-blur-2xl flex items-center justify-center p-4 sm:p-10">
     <img id="floating-img" src="" alt="" class="max-w-[94vw] max-h-[80vh] w-auto h-auto object-contain rounded-xl select-none cursor-zoom-in" />
 
-    <button id="fv-close-btn" title="Close (Esc)" class="fixed top-5 right-5 w-10 h-10 rounded-full glass-pill hover:bg-white/20 text-white flex items-center justify-center text-base transition">✕</button>
+    <button id="fv-close-btn" title="Close (Esc)" class="fixed top-5 right-5 w-10 h-10 rounded-full glass-pill hover:bg-white/20 text-white flex items-center justify-center transition">
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
 
     <div class="fixed bottom-5 left-1/2 -translate-x-1/2 glass-pill rounded-full px-3.5 py-1.5 flex items-center gap-2.5 max-w-[92vw] shadow-2xl">
-      <button id="fv-prev-btn" class="px-2.5 py-1 rounded-full text-xs text-zinc-200 hover:bg-white/15 transition">←</button>
+      <button id="fv-prev-btn" title="Previous" class="w-7 h-7 rounded-full text-zinc-200 hover:bg-white/15 flex items-center justify-center transition">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
       <span id="fv-caption" class="text-[11px] sm:text-xs text-zinc-100 font-medium truncate max-w-[52vw]"></span>
       <span id="fv-counter" class="text-[10px] font-mono text-lime-300 shrink-0"></span>
-      <button id="fv-next-btn" class="px-2.5 py-1 rounded-full text-xs text-zinc-200 hover:bg-white/15 transition">→</button>
+      <button id="fv-next-btn" title="Next" class="w-7 h-7 rounded-full text-zinc-200 hover:bg-white/15 flex items-center justify-center transition">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
     </div>
   </div>
 
@@ -478,7 +500,7 @@
   <div id="cmdk-modal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden items-start justify-center pt-16 sm:pt-24 px-4">
     <div class="glass-card rounded-2xl w-full max-w-xl overflow-hidden shadow-2xl border border-white/15">
       <div class="flex items-center gap-2.5 px-4 py-3 border-b border-white/10">
-        <span class="text-zinc-400 text-sm">⌘</span>
+        <svg class="w-4 h-4 text-zinc-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
         <input id="cmdk-input" type="text" placeholder="Jump to project, dive into 3D realm, or open Resume PDF..." class="w-full bg-transparent text-sm text-white placeholder-zinc-500 focus:outline-none" />
         <button id="cmdk-close-btn" class="text-[11px] font-mono text-zinc-400 hover:text-white px-2 py-0.5 rounded bg-white/10">ESC</button>
       </div>
@@ -504,7 +526,9 @@
               <p class="text-xs text-zinc-400 mt-0.5">AI / Systems Engineering internships, collaborations, or high-agency builds.</p>
             </div>
           </div>
-          <button id="contact-close-btn" class="w-8 h-8 rounded-full glass-pill hover:bg-white/15 text-zinc-300 hover:text-white flex items-center justify-center text-sm transition shrink-0">✕</button>
+          <button id="contact-close-btn" title="Close" class="w-8 h-8 rounded-full glass-pill hover:bg-white/15 text-zinc-300 hover:text-white flex items-center justify-center transition shrink-0">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
         </div>
 
         <div class="mt-4">
@@ -521,15 +545,16 @@
         <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2">
           <a href="https://www.linkedin.com/in/tanmay-jain-dev/" target="_blank" rel="noopener noreferrer" class="lime-cta py-2.5 px-4 rounded-xl text-xs text-center flex items-center justify-center gap-1.5">
             <span>Message on LinkedIn</span>
-            <span>↗</span>
+            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
           </a>
           <button id="reveal-phone-btn" type="button" class="py-2.5 px-4 rounded-xl text-xs font-medium bg-white/8 hover:bg-white/14 border border-white/15 text-white transition flex items-center justify-center gap-1.5">
+            <svg class="w-3.5 h-3.5 text-lime-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
             <span>Click to Reveal Call Number</span>
           </button>
         </div>
         <div id="phone-reveal-box" class="hidden mt-2 p-2.5 rounded-xl bg-lime-400/10 border border-lime-400/25 flex items-center justify-between gap-2 text-xs"></div>
 
-        <!-- In-App Direct Notification Ping (Hits /api/contact -> WhatsApp / Telegram / Webhook) -->
+        <!-- In-App Direct Notification Ping (Hits /api/contact -> WhatsApp / Telegram / Gmail Web fallback) -->
         <form id="contact-ping-form" class="mt-4 pt-4 border-t border-white/10 space-y-2.5">
           <div class="text-[10px] font-mono uppercase tracking-widest text-zinc-400">2. Send Instant Direct Ping (Stays Here)</div>
           <input id="contact-hp" type="text" autocomplete="off" tabindex="-1" class="hidden" aria-hidden="true" />
@@ -539,14 +564,16 @@
           </div>
           <textarea id="contact-note-input" rows="2" required placeholder="Your message for Tanmay — notifies him directly without leaving this site..." class="w-full bg-white/5 border border-white/12 focus:border-lime-400/60 rounded-xl px-3 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none resize-none"></textarea>
           <div class="flex flex-wrap items-center gap-2">
-            <button id="contact-ping-submit" type="submit" class="flex-1 py-2.5 px-4 rounded-xl text-xs font-semibold bg-blue-600 hover:bg-blue-500 text-white transition">
-              Send Direct Ping →
+            <button id="contact-ping-submit" type="submit" class="flex-1 py-2.5 px-4 rounded-xl text-xs font-semibold bg-blue-600 hover:bg-blue-500 text-white transition inline-flex items-center justify-center gap-1.5">
+              <span>Send Direct Ping</span>
+              <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
             </button>
             <button id="copy-email-btn" type="button" class="px-3.5 py-2.5 rounded-xl text-xs bg-white/8 hover:bg-white/14 border border-white/12 text-zinc-200 transition">
               Copy Email
             </button>
-            <a id="contact-send-mailto" href="mailto:jainptanmay@gmail.com" class="px-3.5 py-2.5 rounded-xl text-xs bg-white/8 hover:bg-white/14 border border-white/12 text-zinc-300 transition">
-              Mail App ↗
+            <a id="contact-send-mailto" href="https://mail.google.com/mail/?view=cm&fs=1&to=jainptanmay@gmail.com" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2.5 rounded-xl text-xs bg-white/8 hover:bg-white/14 border border-white/12 text-zinc-300 transition inline-flex items-center gap-1.5">
+              <span>Gmail Web</span>
+              <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
             </a>
           </div>
           <div id="contact-ping-status" class="text-[11px] text-zinc-400 hidden"></div>
@@ -1022,17 +1049,75 @@
 
     function createPageEdgeTexture() {
       const c = document.createElement('canvas');
-      c.width = 256; c.height = 512;
+      c.width = 512; c.height = 512;
       const ctx = c.getContext('2d');
-      ctx.fillStyle = '#e7e2d7'; ctx.fillRect(0, 0, 256, 512);
-      for (let x = 0; x < 256; x += 3) {
-        const shade = 200 + Math.floor(Math.random() * 40);
-        ctx.fillStyle = `rgb(${shade}, ${shade - 4}, ${shade - 12})`;
-        ctx.fillRect(x, 0, 1.5, 512);
+      const g = ctx.createLinearGradient(0, 0, 512, 0);
+      g.addColorStop(0, '#cfc7b6');
+      g.addColorStop(0.5, '#eae3d3');
+      g.addColorStop(1, '#cfc6b3');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, 512, 512);
+      // Crisp 240-page stacked signature strata
+      for (let x = 0; x < 512; x += 2) {
+        const sigWave = Math.sin(x * 0.28) * 9;
+        const shade = Math.max(155, Math.min(242, Math.floor(214 + sigWave + (Math.random() - 0.5) * 28)));
+        ctx.fillStyle = `rgb(${shade}, ${shade - 5}, ${shade - 15})`;
+        ctx.fillRect(x, 0, 1.2, 512);
       }
       const tex = new THREE.CanvasTexture(c);
       tex.encoding = THREE.sRGBEncoding;
+      tex.anisotropy = isSoftwareGL ? 1 : renderer.capabilities.getMaxAnisotropy();
       return tex;
+    }
+
+    function createPaperFiberMaps() {
+      const S = 1024;
+      const cBump = document.createElement('canvas');
+      const cRough = document.createElement('canvas');
+      cBump.width = cRough.width = S;
+      cBump.height = cRough.height = S;
+      const btx = cBump.getContext('2d');
+      const rtx = cRough.getContext('2d');
+
+      btx.fillStyle = '#808080';
+      btx.fillRect(0, 0, S, S);
+      rtx.fillStyle = '#e5e5e5';
+      rtx.fillRect(0, 0, S, S);
+
+      // Subtle archival laid paper horizontal wire lines + spaced chain ribs
+      for (let y = 0; y < S; y += 4) {
+        btx.fillStyle = y % 8 === 0 ? 'rgba(220,220,220,0.22)' : 'rgba(40,40,40,0.16)';
+        btx.fillRect(0, y, S, 1.2);
+      }
+      for (let x = 0; x < S; x += 84) {
+        btx.fillStyle = 'rgba(45,45,45,0.22)';
+        btx.fillRect(x, 0, 2, S);
+      }
+      // Organic cotton rag pulp micro-fibers & speckled cellulose tooth
+      for (let i = 0; i < 14000; i++) {
+        const x = Math.random() * S;
+        const y = Math.random() * S;
+        const angle = Math.random() * Math.PI * 2;
+        const len = 3 + Math.random() * 11;
+        const light = Math.random() > 0.5;
+        btx.strokeStyle = light ? 'rgba(235,235,235,0.24)' : 'rgba(35,35,35,0.22)';
+        btx.lineWidth = 0.7 + Math.random() * 0.9;
+        btx.beginPath();
+        btx.moveTo(x, y);
+        btx.lineTo(x + Math.cos(angle) * len, y + Math.sin(angle) * len);
+        btx.stroke();
+        const rv = light ? 212 : 246;
+        rtx.fillStyle = `rgba(${rv},${rv},${rv},0.28)`;
+        rtx.fillRect(x, y, 2.2, 2.2);
+      }
+      const bumpMap = new THREE.CanvasTexture(cBump);
+      const roughnessMap = new THREE.CanvasTexture(cRough);
+      [bumpMap, roughnessMap].forEach((t) => {
+        t.wrapS = t.wrapT = THREE.RepeatWrapping;
+        t.repeat.set(1.6, 2.0);
+        t.anisotropy = isSoftwareGL ? 1 : renderer.capabilities.getMaxAnisotropy();
+      });
+      return { bumpMap, roughnessMap };
     }
 
     function createLatteArtTexture() {
@@ -1498,7 +1583,7 @@
       ctx.textAlign = 'left';
       ctx.fillStyle = project.tier === 'flagship' ? '#a3e635' : '#7dd3fc';
       ctx.font = `700 ${Math.floor(w * 0.022)}px monospace`;
-      ctx.fillText(project.tier === 'flagship' ? '★ FLAGSHIP SUITE' : '◆ LAB SYSTEM', pad, h - pad * 2.55);
+      ctx.fillText(project.tier === 'flagship' ? 'FLAGSHIP SUITE' : 'LAB SYSTEM', pad, h - pad * 2.55);
 
       ctx.fillStyle = '#FFFFFF';
       ctx.font = `700 ${Math.floor(w * 0.062)}px Inter, sans-serif`;
@@ -1510,8 +1595,9 @@
       ctx.fillText(cat, pad, h - pad * 0.98);
 
       ctx.fillStyle = project.accent;
+      ctx.fillRect(pad, h - pad * 0.56, 7, 7);
       ctx.font = `600 ${Math.floor(w * 0.021)}px monospace`;
-      ctx.fillText('▸ ' + project.metrics[0], pad, h - pad * 0.38);
+      ctx.fillText(project.metrics[0], pad + 15, h - pad * 0.38);
 
       if (mode === 'orbit-card') {
         ctx.strokeStyle = project.tier === 'flagship' ? 'rgba(163, 230, 53, 0.58)' : 'rgba(96, 165, 250, 0.44)';
@@ -1652,6 +1738,41 @@
       ctx.restore();
     }
 
+    function paintRealisticPaperBase(ctx, W, H, isLeft = true) {
+      const base = ctx.createRadialGradient(W * (isLeft ? 0.45 : 0.55), H * 0.46, W * 0.12, W * 0.5, H * 0.5, W * 0.92);
+      base.addColorStop(0, '#efe8da');
+      base.addColorStop(0.7, '#e7decb');
+      base.addColorStop(1, '#dad0bb');
+      ctx.fillStyle = base;
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.save();
+      ctx.fillStyle = 'rgba(120, 102, 76, 0.022)';
+      for (let y = 0; y < H; y += 6) ctx.fillRect(0, y, W, 1);
+      ctx.fillStyle = 'rgba(110, 92, 68, 0.026)';
+      for (let x = 44; x < W; x += 128) ctx.fillRect(x, 0, 1.5, H);
+
+      for (let i = 0; i < 3600; i++) {
+        const fx = Math.random() * W;
+        const fy = Math.random() * H;
+        const ang = Math.random() * Math.PI * 2;
+        const len = 3 + Math.random() * 10;
+        ctx.strokeStyle = i % 3 === 0 ? 'rgba(255,252,244,0.22)' : `rgba(112, 92, 66, ${0.025 + Math.random() * 0.035})`;
+        ctx.lineWidth = 0.85;
+        ctx.beginPath();
+        ctx.moveTo(fx, fy);
+        ctx.lineTo(fx + Math.cos(ang) * len, fy + Math.sin(ang) * len);
+        ctx.stroke();
+      }
+
+      const edgeGrad = ctx.createLinearGradient(isLeft ? 0 : W, 0, isLeft ? 48 : W - 48, 0);
+      edgeGrad.addColorStop(0, 'rgba(65, 52, 36, 0.14)');
+      edgeGrad.addColorStop(1, 'rgba(65, 52, 36, 0)');
+      ctx.fillStyle = edgeGrad;
+      ctx.fillRect(isLeft ? 0 : W - 48, 0, 48, H);
+      ctx.restore();
+    }
+
     const spreadTextureCache = new Map();
     function getSpreadTextures(spreadIdx) {
       if (spreadTextureCache.has(spreadIdx)) return spreadTextureCache.get(spreadIdx);
@@ -1659,11 +1780,7 @@
       const W = 1024, H = 1280;
       const lc = document.createElement('canvas'); lc.width = W; lc.height = H;
       const lctx = lc.getContext('2d');
-      lctx.fillStyle = '#eae3d6'; lctx.fillRect(0, 0, W, H);
-      for (let i = 0; i < 1200; i++) {
-        lctx.fillStyle = `rgba(110, 96, 78, ${Math.random() * 0.032})`;
-        lctx.fillRect(Math.random() * W, Math.random() * H, 2, 2);
-      }
+      paintRealisticPaperBase(lctx, W, H, true);
 
       const rc = document.createElement('canvas'); rc.width = W; rc.height = H;
       const rctx = rc.getContext('2d');
@@ -1703,7 +1820,7 @@
         [
           ['06', 'The Lab Scrapbook', 'Spread 7'],
           ['07', 'In the Arena & Trophy Wall', 'Spread 8'],
-          ['✦', 'Enter the 3D Orbital Archive', 'Dive In']
+          ['08', 'Enter the 3D Orbital Archive', 'Dive In']
         ].forEach(([num, label, tag]) => {
           lctx.fillStyle = '#b45309'; lctx.font = '700 22px monospace'; lctx.fillText(num, 84, y);
           lctx.fillStyle = '#1c1917'; lctx.font = '700 27px Inter, sans-serif'; lctx.fillText(label, 150, y);
@@ -1730,7 +1847,7 @@
           chapter: `CHAPTER 0${spreadIdx}`,
           kicker: p.category,
           story1: p.problem,
-          story2: p.pipeline.join(' → '),
+          story2: p.pipeline.join(' / '),
           quote: p.metrics[0]
         };
 
@@ -1768,11 +1885,13 @@
         // Quiet Colophon Footer (Outcome + Stack)
         lctx.strokeStyle = 'rgba(28,25,23,0.18)'; lctx.lineWidth = 1.5;
         lctx.beginPath(); lctx.moveTo(84, H - 178); lctx.lineTo(W - 96, H - 178); lctx.stroke();
-        lctx.fillStyle = '#92400e'; lctx.font = '700 20px monospace';
-        lctx.fillText('▸ ' + p.metrics[0], 84, H - 134);
+        lctx.fillStyle = '#92400e'; lctx.fillRect(84, H - 146, 8, 8);
+        lctx.font = '700 20px monospace';
+        lctx.fillText(p.metrics[0], 102, H - 134);
         if (p.metrics[1]) {
+          lctx.fillStyle = '#78716c'; lctx.fillRect(84, H - 114, 7, 7);
           lctx.fillStyle = '#44403c'; lctx.font = '600 18px monospace';
-          lctx.fillText('▸ ' + p.metrics[1], 84, H - 102);
+          lctx.fillText(p.metrics[1], 102, H - 102);
         }
         lctx.fillStyle = '#78716c'; lctx.font = '600 17px monospace';
         lctx.fillText(p.stack.join(' · '), 84, H - 62);
@@ -1786,10 +1905,9 @@
         drawProjectArt(rctx, W, H, p, 'card', redrawRight);
 
       } else if (spreadIdx === 6) {
-        // SPREAD 6: THE LAB SCRAPBOOK (Fun tactile visual gallery — NO boring text list, NO green theme!)
+        // SPREAD 6: THE LAB SCRAPBOOK (Fun tactile visual gallery)
         const redrawSpread6 = () => {
-          // Left Page: Warm Studio Cork/Ivory Gallery Board with 5 tilted real Lab screenshots
-          lctx.fillStyle = '#ece5d8'; lctx.fillRect(0, 0, W, H);
+          paintRealisticPaperBase(lctx, W, H, true);
           lctx.fillStyle = '#92400e'; lctx.font = '700 20px monospace';
           lctx.fillText('06 / THE LAB SCRAPBOOK', 68, 86);
           lctx.fillStyle = '#1c1917'; lctx.font = '800 54px Inter, sans-serif';
@@ -1809,7 +1927,7 @@
             drawPolaroidCard(lctx, img, c.x, c.y, c.w, c.h, c.r, c.p.title, c.p.category, false);
           });
 
-          // Right Page: Deep Warm Charcoal & Champagne Gold Studio Board (NO green!)
+          // Right Page: Deep Warm Charcoal & Champagne Gold Studio Board
           const rbg = rctx.createLinearGradient(0, 0, W, H);
           rbg.addColorStop(0, '#181512'); rbg.addColorStop(1, '#0e0c0a');
           rctx.fillStyle = rbg; rctx.fillRect(0, 0, W, H);
@@ -1829,16 +1947,16 @@
             drawPolaroidCard(rctx, img, c.x, c.y, c.w, c.h, c.r, c.p.title, c.p.category, true);
           });
 
-          // Fun inviting portal callout card at bottom right (warm gold & cobalt, NOT green)
+          // Inviting portal callout card at bottom right
           rctx.fillStyle = 'rgba(251, 191, 36, 0.10)';
           rctx.strokeStyle = 'rgba(251, 191, 36, 0.55)'; rctx.lineWidth = 2;
           rctx.beginPath(); rctx.roundRect(68, 940, W - 136, 250, 22); rctx.fill(); rctx.stroke();
           rctx.fillStyle = '#fbbf24'; rctx.font = '700 20px monospace';
-          rctx.fillText('✦ READY TO EXPLORE ALL 14 IN 3D?', 108, 1006);
+          rctx.fillText('READY TO EXPLORE ALL 14 IN 3D?', 108, 1006);
           rctx.fillStyle = '#ffffff'; rctx.font = '800 40px Inter, sans-serif';
           rctx.fillText('Dive Into the Orbital Archive', 108, 1066);
           rctx.fillStyle = '#d6d3d1'; rctx.font = '400 22px Inter, sans-serif';
-          rctx.fillText('Tap "Dive Into Orbit ✦" below to step inside the 360° gallery.', 108, 1118);
+          rctx.fillText('Select "Dive Into Orbit" below to enter the 360 gallery.', 108, 1118);
 
           const sGradL6 = lctx.createLinearGradient(W - 120, 0, W, 0);
           sGradL6.addColorStop(0, 'rgba(0,0,0,0)'); sGradL6.addColorStop(1, 'rgba(0,0,0,0.34)');
@@ -1853,10 +1971,9 @@
         redrawSpread6();
 
       } else {
-        // SPREAD 7: IN THE ARENA & TROPHY WALL (Candid Stage Photos + Framed Real Certificates — NO boring list, NO green!)
+        // SPREAD 7: IN THE ARENA & TROPHY WALL
         const redrawSpread7 = () => {
-          // Left Page: Warm Editorial Photo-Journal
-          lctx.fillStyle = '#ece5d8'; lctx.fillRect(0, 0, W, H);
+          paintRealisticPaperBase(lctx, W, H, true);
           lctx.fillStyle = '#92400e'; lctx.font = '700 20px monospace';
           lctx.fillText('07 / IN THE ARENA', 68, 86);
           lctx.fillStyle = '#1c1917'; lctx.font = '800 54px Inter, sans-serif';
@@ -1875,7 +1992,7 @@
             drawPolaroidCard(lctx, img, pl.x, pl.y, pl.w, pl.h, pl.r, pl.item.caption, 'LIVE STAGE CAPTURE', false);
           });
 
-          // Warm editorial internship story card at bottom of left page (NOT a bullet list!)
+          // Warm editorial internship story card at bottom of left page
           lctx.fillStyle = '#f8f4ec';
           lctx.strokeStyle = 'rgba(146,64,14,0.28)'; lctx.lineWidth = 2;
           lctx.beginPath(); lctx.roundRect(64, 968, W - 128, 242, 18); lctx.fill(); lctx.stroke();
@@ -1906,7 +2023,7 @@
           });
 
           rctx.fillStyle = '#fbbf24'; rctx.font = '600 19px monospace';
-          rctx.fillText('✦ END OF MONOGRAPH  ·  STEP INTO THE 3D ORBITAL ARCHIVE', 68, H - 56);
+          rctx.fillText('END OF MONOGRAPH  ·  STEP INTO THE 3D ORBITAL ARCHIVE', 68, H - 56);
 
           const sGradL7 = lctx.createLinearGradient(W - 120, 0, W, 0);
           sGradL7.addColorStop(0, 'rgba(0,0,0,0)'); sGradL7.addColorStop(1, 'rgba(0,0,0,0.34)');
@@ -2154,8 +2271,25 @@
     }
 
     const initTex = getSpreadTextures(0);
-    const leftPageMat = new THREE.MeshStandardMaterial({ map: initTex.left, roughness: 0.98, metalness: 0.0, envMapIntensity: 0.06 });
-    const rightPageMat = new THREE.MeshStandardMaterial({ map: initTex.right, roughness: 0.92, metalness: 0.01, envMapIntensity: 0.12 });
+    const paperMaps = createPaperFiberMaps();
+    const leftPageMat = new THREE.MeshStandardMaterial({
+      map: initTex.left,
+      bumpMap: paperMaps.bumpMap,
+      bumpScale: 0.0055,
+      roughnessMap: paperMaps.roughnessMap,
+      roughness: 0.94,
+      metalness: 0.0,
+      envMapIntensity: 0.08
+    });
+    const rightPageMat = new THREE.MeshStandardMaterial({
+      map: initTex.right,
+      bumpMap: paperMaps.bumpMap,
+      bumpScale: 0.0022,
+      roughnessMap: paperMaps.roughnessMap,
+      roughness: 0.90,
+      metalness: 0.01,
+      envMapIntensity: 0.14
+    });
 
     const pageSurfaceY = 0.032 + (PAGE_THICK - 0.02) + 0.006;
     const leftPagePlane = new THREE.Mesh(createCurvedOpenPageGeo(true), leftPageMat);
@@ -2209,8 +2343,22 @@
     }
     backUv.needsUpdate = true;
 
-    const flipFrontMat = new THREE.MeshStandardMaterial({ map: initTex.right, roughness: 0.78, side: THREE.FrontSide });
-    const flipBackMat = new THREE.MeshStandardMaterial({ map: initTex.left, roughness: 0.86, side: THREE.BackSide });
+    const flipFrontMat = new THREE.MeshStandardMaterial({
+      map: initTex.right,
+      bumpMap: paperMaps.bumpMap,
+      bumpScale: 0.003,
+      roughnessMap: paperMaps.roughnessMap,
+      roughness: 0.88,
+      side: THREE.FrontSide
+    });
+    const flipBackMat = new THREE.MeshStandardMaterial({
+      map: initTex.left,
+      bumpMap: paperMaps.bumpMap,
+      bumpScale: 0.005,
+      roughnessMap: paperMaps.roughnessMap,
+      roughness: 0.92,
+      side: THREE.BackSide
+    });
     flipPivot.add(new THREE.Mesh(flipGeoFront, flipFrontMat));
     flipPivot.add(new THREE.Mesh(flipGeoBack, flipBackMat));
 
@@ -2564,9 +2712,11 @@
         inspectBtn.classList.remove('hidden');
         inspectBtn.textContent = `Inspect ${PROJECTS[state.currentSpread - 1].title}`;
         floatBtn.classList.remove('hidden');
+        floatBtn.classList.add('inline-flex');
       } else {
         inspectBtn.classList.add('hidden');
         floatBtn.classList.add('hidden');
+        floatBtn.classList.remove('inline-flex');
       }
     }
 
@@ -3188,6 +3338,15 @@
       if (e.target === fvEl) closeFloatingViewer();
     });
 
+    const SVG_ICONS = {
+      arrowRight: '<svg class="w-3.5 h-3.5 shrink-0 inline-block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>',
+      arrowUpRight: '<svg class="w-3.5 h-3.5 shrink-0 inline-block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>',
+      maximize2: '<svg class="w-3.5 h-3.5 shrink-0 inline-block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg>',
+      chevronRight: '<svg class="w-3 h-3 text-zinc-500 shrink-0 inline-block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>',
+      check: '<svg class="w-3.5 h-3.5 shrink-0 inline-block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>',
+      phone: '<svg class="w-3.5 h-3.5 text-lime-300 shrink-0 inline-block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>'
+    };
+
     function openCaseStudy(idx) {
       state.activeModalProjectIdx = (idx + PROJECTS.length) % PROJECTS.length;
       const p = PROJECTS[state.activeModalProjectIdx];
@@ -3215,17 +3374,17 @@
         });
       });
 
-      document.getElementById('modal-tier-badge').textContent = p.tier === 'flagship' ? '★ Flagship Suite' : 'Engineering Lab System';
+      document.getElementById('modal-tier-badge').textContent = p.tier === 'flagship' ? 'Flagship Suite' : 'Engineering Lab System';
       document.getElementById('modal-title').textContent = p.title;
       document.getElementById('modal-category').textContent = p.category;
       document.getElementById('modal-problem').textContent = p.problem;
       document.getElementById('modal-pipeline').innerHTML = p.pipeline
         .map((step, i) => `<span class="px-2.5 py-1 rounded-lg bg-white/8 border border-white/10 text-[11px] text-zinc-200">${i + 1}. ${step}</span>`)
-        .join('<span class="text-zinc-500 text-xs">→</span>');
+        .join(SVG_ICONS.chevronRight);
       document.getElementById('modal-stack').innerHTML = p.stack
         .map((s) => `<span class="px-2.5 py-1 rounded-full bg-blue-500/10 border border-blue-400/20 text-[11px] font-mono text-blue-200">${s}</span>`).join('');
       document.getElementById('modal-metrics').innerHTML = p.metrics
-        .map((m) => `<li class="flex items-start gap-2"><span class="text-lime-400 mt-0.5">▸</span><span>${m}</span></li>`).join('');
+        .map((m) => `<li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-lime-400 mt-1.5 shrink-0"></span><span>${m}</span></li>`).join('');
 
       const liveBtn = document.getElementById('modal-live-link');
       if (p.liveUrl) { liveBtn.href = p.liveUrl; liveBtn.classList.remove('hidden'); liveBtn.classList.add('flex'); }
@@ -3250,7 +3409,7 @@
             ${heroSrc ? `
               <div class="relative aspect-video w-full overflow-hidden bg-zinc-950 border-b border-white/10">
                 <img src="${heroSrc}" alt="${p.title}" loading="lazy" class="w-full h-full object-cover object-top group-hover:scale-[1.03] transition duration-500" />
-                <button type="button" data-float-proj="${idx}" title="Expand preview" class="bento-float-trigger absolute bottom-2.5 right-2.5 w-7 h-7 rounded-full glass-pill text-xs text-lime-300 hover:bg-white/20 flex items-center justify-center transition">⤢</button>
+                <button type="button" data-float-proj="${idx}" title="Expand preview" class="bento-float-trigger absolute bottom-2.5 right-2.5 w-7 h-7 rounded-full glass-pill text-lime-300 hover:bg-white/20 flex items-center justify-center transition">${SVG_ICONS.maximize2}</button>
               </div>
             ` : ''}
             <div class="p-5 flex-1 flex flex-col justify-between gap-4">
@@ -3265,7 +3424,7 @@
                 <p class="text-xs text-zinc-300/90 mt-2.5 leading-relaxed line-clamp-2">${p.problem}</p>
               </div>
               <div>
-                <div class="text-[11px] font-mono text-lime-300/90 mb-2.5 truncate">▸ ${p.metrics[0]}</div>
+                <div class="text-[11px] font-mono text-lime-300/90 mb-2.5 truncate flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-lime-400 shrink-0"></span><span class="truncate">${p.metrics[0]}</span></div>
                 <div class="flex flex-wrap gap-1">
                   ${p.stack.slice(0, 4).map((s) => `<span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/6 text-zinc-300">${s}</span>`).join('')}
                 </div>
@@ -3284,11 +3443,22 @@
       });
     }
 
+    function buildGmailComposeUrl() {
+      const name = (document.getElementById('contact-name-input')?.value || '').trim();
+      const handle = (document.getElementById('contact-handle-input')?.value || '').trim();
+      const note = (document.getElementById('contact-note-input')?.value || '').trim();
+      const su = `[Portfolio · ${state.contactTopic}]${name ? ' ' + name : ''}`;
+      const bodyLines = [
+        note || `Hi Tanmay,\n\nI explored your portfolio and would love to connect regarding ${state.contactTopic}.`,
+        handle ? `\nReply via: ${handle}` : '',
+        name ? `— ${name}` : ''
+      ].filter(Boolean).join('\n');
+      return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(PROFILE.email)}&su=${encodeURIComponent(su)}&body=${encodeURIComponent(bodyLines)}`;
+    }
+
     function updateMailtoLink() {
-      const note = document.getElementById('contact-note-input').value.trim();
-      const subj = encodeURIComponent(`[Portfolio] ${state.contactTopic}`);
-      const body = encodeURIComponent(note || `Hi Tanmay,\n\nI explored your portfolio and would love to connect regarding ${state.contactTopic}.\n`);
-      document.getElementById('contact-send-mailto').href = `mailto:${PROFILE.email}?subject=${subj}&body=${body}`;
+      const el = document.getElementById('contact-send-mailto');
+      if (el) el.href = buildGmailComposeUrl();
     }
 
     function renderStaticSections() {
@@ -3329,7 +3499,7 @@
             <div class="min-w-0 flex-1">
               <div class="text-xs font-semibold text-white group-hover:text-lime-300 transition truncate">${c.title}</div>
               <div class="text-[11px] text-zinc-400 mt-0.5 truncate">${c.issuer} · ${c.date}</div>
-              ${c.verifyUrl ? `<a href="${c.verifyUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="inline-block mt-1 text-[11px] text-sky-300 hover:underline">Verify ↗</a>` : ''}
+              ${c.verifyUrl ? `<a href="${c.verifyUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="inline-flex items-center gap-1 mt-1 text-[11px] text-sky-300 hover:underline"><span>Verify</span>${SVG_ICONS.arrowUpRight}</a>` : ''}
             </div>
           </div>
         </div>
@@ -3351,7 +3521,7 @@
         <a href="${s.url}" target="_blank" rel="noopener noreferrer" class="group p-3 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/10 hover:border-lime-400/40 transition flex flex-col justify-between">
           <div class="flex items-center justify-between">
             <span class="text-xs font-semibold text-white group-hover:text-lime-300 transition">${s.label}</span>
-            <span class="text-zinc-500 group-hover:text-lime-300 text-xs">↗</span>
+            <span class="text-zinc-500 group-hover:text-lime-300">${SVG_ICONS.arrowUpRight}</span>
           </div>
           <span class="text-[10px] text-zinc-400 mt-1 truncate">${s.desc}</span>
         </a>
@@ -3410,7 +3580,7 @@
       const btn = document.getElementById('reveal-phone-btn');
       const box = document.getElementById('phone-reveal-box');
       btn.disabled = true;
-      btn.textContent = 'Verifying click...';
+      btn.innerHTML = '<span>Verifying click...</span>';
       try {
         const res = await fetch('/api/phone', {
           method: 'POST',
@@ -3420,16 +3590,16 @@
         const data = await res.json();
         box.classList.remove('hidden');
         if (data.ok && data.tel) {
-          box.innerHTML = `<span class="font-mono text-lime-200">${data.display}</span><a href="${data.tel}" class="lime-cta px-3 py-1 rounded-lg text-[11px]">Call Now ↗</a>`;
-          btn.textContent = 'Phone Revealed ✓';
+          box.innerHTML = `<span class="font-mono text-lime-200">${data.display}</span><a href="${data.tel}" class="lime-cta px-3 py-1 rounded-lg text-[11px] inline-flex items-center gap-1"><span>Call Now</span>${SVG_ICONS.arrowUpRight}</a>`;
+          btn.innerHTML = `${SVG_ICONS.check}<span>Phone Revealed</span>`;
         } else {
-          box.innerHTML = `<span class="text-zinc-300">${data.error || 'Number protected — check Resume PDF or send Direct Ping below.'}</span><a href="/assets/Tanmay_Jain_Resume.pdf" target="_blank" rel="noopener noreferrer" class="text-lime-300 underline shrink-0">Resume ↗</a>`;
-          btn.textContent = 'See Resume / Ping ↓';
+          box.innerHTML = `<span class="text-zinc-300">${data.error || 'Number stays protected from bots — check Resume PDF or send Direct Ping below.'}</span><a href="/assets/Tanmay_Jain_Resume.pdf" target="_blank" rel="noopener noreferrer" class="text-lime-300 underline shrink-0 inline-flex items-center gap-1"><span>Resume</span>${SVG_ICONS.arrowUpRight}</a>`;
+          btn.innerHTML = `${SVG_ICONS.phone}<span>See Resume / Ping Below</span>`;
         }
       } catch (_) {
         box.classList.remove('hidden');
-        box.innerHTML = '<span class="text-zinc-300">Could not reach reveal endpoint — send a Direct Ping or message on LinkedIn.</span>';
-        btn.textContent = 'Click to Reveal Call Number';
+        box.innerHTML = `<span class="text-zinc-300">Could not reach reveal endpoint — send a Direct Ping or message on LinkedIn.</span><a href="/assets/Tanmay_Jain_Resume.pdf" target="_blank" rel="noopener noreferrer" class="text-lime-300 underline shrink-0 inline-flex items-center gap-1"><span>Resume</span>${SVG_ICONS.arrowUpRight}</a>`;
+        btn.innerHTML = `${SVG_ICONS.phone}<span>Click to Reveal Call Number</span>`;
       } finally {
         btn.disabled = false;
       }
@@ -3446,7 +3616,7 @@
       const hp = document.getElementById('contact-hp').value;
 
       submitBtn.disabled = true;
-      submitBtn.textContent = 'Sending...';
+      submitBtn.innerHTML = '<span>Sending...</span>';
       statusEl.classList.remove('hidden');
       statusEl.className = 'text-[11px] text-zinc-300';
       statusEl.textContent = 'Dispatching direct alert...';
@@ -3459,20 +3629,43 @@
         });
         const data = await res.json();
         if (data.ok) {
-          statusEl.className = 'text-[11px] text-lime-300';
-          statusEl.textContent = `Delivered directly via ${(data.channels || []).join(', ')} ✓`;
+          statusEl.className = 'text-[11px] text-lime-300 flex items-center gap-1.5';
+          statusEl.innerHTML = `${SVG_ICONS.check}<span>Delivered directly via ${(data.channels || []).join(', ')}</span>`;
           document.getElementById('contact-note-input').value = '';
-          showToast('Ping delivered to Tanmay ✓');
+          updateMailtoLink();
+          showToast('Ping delivered to Tanmay');
         } else {
-          statusEl.className = 'text-[11px] text-amber-300';
-          statusEl.textContent = data.error || 'Relay not connected yet — message Tanmay on LinkedIn above or use Mail App.';
+          const gmailUrl = buildGmailComposeUrl();
+          const noteDraft = `[${state.contactTopic}] Hi Tanmay, ${name || 'Visitor'} (${contact || 'direct'}) here:\n${message}`;
+          statusEl.className = 'text-[11px] text-amber-200 p-2.5 rounded-xl bg-amber-400/10 border border-amber-400/25 space-y-2';
+          statusEl.innerHTML = `
+            <div>${data.error || 'Instant relay is being paired — send right away with 1 click:'}</div>
+            <div class="flex flex-wrap gap-2">
+              <a href="${gmailUrl}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-lime-400 text-zinc-950 font-semibold inline-flex items-center gap-1 hover:bg-lime-300 transition">
+                <span>Send via Pre-filled Gmail</span>${SVG_ICONS.arrowUpRight}
+              </a>
+              <button type="button" id="ping-linkedin-copy-btn" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/15 inline-flex items-center gap-1 transition">
+                <span>Copy Note & Open LinkedIn</span>${SVG_ICONS.arrowUpRight}
+              </button>
+            </div>
+          `;
+          const copyLiBtn = document.getElementById('ping-linkedin-copy-btn');
+          if (copyLiBtn) {
+            copyLiBtn.addEventListener('click', () => {
+              if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(noteDraft).catch(() => fallbackCopy(noteDraft));
+              } else { fallbackCopy(noteDraft); }
+              showToast('Note copied — opening LinkedIn');
+              window.open('https://www.linkedin.com/in/tanmay-jain-dev/', '_blank', 'noopener,noreferrer');
+            });
+          }
         }
       } catch (_) {
-        statusEl.className = 'text-[11px] text-amber-300';
-        statusEl.textContent = 'Network error sending ping — message Tanmay on LinkedIn above.';
+        statusEl.className = 'text-[11px] text-amber-200 p-2.5 rounded-xl bg-amber-400/10 border border-amber-400/25 flex flex-wrap items-center justify-between gap-2';
+        statusEl.innerHTML = `<span>Could not reach alert relay — open pre-filled Gmail or message on LinkedIn:</span><a href="${buildGmailComposeUrl()}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-lime-400 text-zinc-950 font-semibold inline-flex items-center gap-1"><span>Open Gmail</span>${SVG_ICONS.arrowUpRight}</a>`;
       } finally {
         submitBtn.disabled = false;
-        submitBtn.textContent = 'Send Direct Ping →';
+        submitBtn.innerHTML = `<span>Send Direct Ping</span>${SVG_ICONS.arrowRight}`;
       }
     });
 
@@ -3520,6 +3713,8 @@
     document.getElementById('open-contact-btn').addEventListener('click', openContactModal);
     document.getElementById('contact-close-btn').addEventListener('click', closeContactModal);
     document.getElementById('contact-modal').addEventListener('click', (e) => { if (e.target.id === 'contact-modal') closeContactModal(); });
+    document.getElementById('contact-name-input').addEventListener('input', updateMailtoLink);
+    document.getElementById('contact-handle-input').addEventListener('input', updateMailtoLink);
     document.getElementById('contact-note-input').addEventListener('input', updateMailtoLink);
 
     document.querySelectorAll('.topic-chip').forEach((chip) => {
@@ -3582,7 +3777,7 @@
     document.getElementById('orbit-flow-btn').addEventListener('click', () => {
       state.wallFlowDir *= -1;
       state.globePulse = 0.8;
-      showToast(state.wallFlowDir > 0 ? 'Tile Flow: Counter-Drift Standard ⇄' : 'Tile Flow: Counter-Drift Reversed ⇄');
+      showToast(state.wallFlowDir > 0 ? 'Tile Flow: Counter-Drift Standard' : 'Tile Flow: Counter-Drift Reversed');
     });
 
     // Stagger spread pre-warm strictly after first frame settles
