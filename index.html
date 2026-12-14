@@ -3047,7 +3047,7 @@
       } else if (targetRealm === 'orbit') {
         deskGroup.visible = false; orbitGroup.visible = true;
         warmOrbitImages();
-        currentLookAt.set(0, -0.2, -10.5);
+        currentLookAt.set(0, 0, 0);
         scene.background = new THREE.Color('#030714'); scene.fog = new THREE.FogExp2(0x03081a, 0.022);
         deskVig.classList.add('fade-hidden'); orbitVig.classList.remove('fade-hidden');
         deskHero.classList.add('fade-hidden'); deskCtrl.classList.add('fade-hidden'); deskHint.classList.add('fade-hidden');
@@ -3112,16 +3112,12 @@
 
       if (state.orbitTargetDepth < 0.35) {
         if (!state.transition.active) intro.classList.remove('fade-hidden');
-        cue.textContent = state.orbitSurfaceScroll > 0.05
-          ? `Keep scrolling up to surface to Monograph · ${Math.round(state.orbitSurfaceScroll * 100)}%`
-          : 'Scroll down to dive · Scroll up to return to Book · Click any card';
+        cue.textContent = 'Scroll down to dive through the ring · Click any card';
         ringBtn.className = 'px-3 py-1 rounded-full text-[11px] font-medium bg-white/15 text-white transition whitespace-nowrap';
         galBtn.className = 'px-3 py-1 rounded-full text-[11px] font-medium text-zinc-300 hover:text-white transition whitespace-nowrap';
       } else {
         intro.classList.add('fade-hidden');
-        cue.textContent = state.orbitExitScroll > 0.05
-          ? `Keep scrolling down for 2D Index · ${Math.round(state.orbitExitScroll * 100)}%`
-          : 'Hover tile to pause · Drag to spin · Keep scrolling down for 2D Index';
+        cue.textContent = 'Keep scrolling down to orbit 360° · Hover to pause · Click 2D Index anytime';
         ringBtn.className = 'px-3 py-1 rounded-full text-[11px] font-medium text-zinc-300 hover:text-white transition whitespace-nowrap';
         galBtn.className = 'px-3 py-1 rounded-full text-[11px] font-medium bg-blue-600 text-white transition whitespace-nowrap';
       }
@@ -3142,26 +3138,9 @@
         else if (nextScroll < 0.10 && state.bookOpen && state.currentSpread === 0 && !state.flipping) setBookOpen(false, true);
       } else if (state.realm === 'orbit') {
         if (state.orbitTargetDepth >= 0.99 && deltaY > 0) {
-          state.orbitSurfaceScroll = 0;
-          state.orbitExitScroll = Math.min(1, state.orbitExitScroll + Math.min(0.28, deltaY * 0.0014));
-          updateOrbitOverlays();
-          if (state.orbitExitScroll >= 1) {
-            state.orbitExitScroll = 0;
-            setRealm('bento');
-          }
-        } else if (state.orbitTargetDepth <= 0.01 && deltaY < 0) {
-          state.orbitExitScroll = 0;
-          state.orbitSurfaceScroll = Math.min(1, state.orbitSurfaceScroll + Math.min(0.28, Math.abs(deltaY) * 0.0014));
-          updateOrbitOverlays();
-          if (state.orbitSurfaceScroll >= 1) {
-            state.orbitSurfaceScroll = 0;
-            state.deskTargetScroll = 8.0;
-            state.deskScroll = 8.0;
-            setRealm('desk');
-          }
+          // Pure downscroll past Spatial Gallery spins smoothly around the 360° wall (no accidental 2D switch)
+          state.galleryTargetPan -= Math.min(0.32, deltaY * 0.0012);
         } else {
-          state.orbitExitScroll = 0;
-          state.orbitSurfaceScroll = 0;
           state.orbitTargetDepth = Math.max(0, Math.min(1, state.orbitTargetDepth + deltaY * 0.0009));
           updateOrbitOverlays();
         }
@@ -3333,33 +3312,31 @@
             if (!tr.swapped) {
               tr.swapped = true;
               state.realm = 'orbit';
-              state.orbitDepth = 1;
-              state.orbitTargetDepth = 1;
+              state.orbitDepth = 0;
+              state.orbitTargetDepth = 0;
               state.galleryPan = 0;
               state.galleryTargetPan = 0;
               applyRealmDOM('orbit');
-              document.getElementById('orbit-center-overlay').classList.add('fade-hidden');
-              cutsceneHudText.textContent = 'TELEPORTED // SURROUNDED BY ARCHIVE WALL';
+              cutsceneHudText.textContent = 'TELEPORTED // ENTERING ORBITAL TUNNEL';
             }
-            // PHASE 2: Disoriented emergence over the glowing ocean -> look left, then right, then up at the 360 wall of tiles!
+            // PHASE 2: Emerge cleanly at the Tunnel Rings entrance (depth 0) so pure downscroll dives forward!
             const k = (p - 0.42) / 0.58;
             const easeOut = 1 - Math.pow(1 - k, 3);
 
             portalWarpEl.style.opacity = String(Math.max(0, 0.36 * (1 - k * 2.2)));
 
             camera.position.set(
-              Math.sin(k * Math.PI * 1.6) * (1 - k) * 1.4,
-              -1.6 * (1 - easeOut),
-              -4.8
+              Math.sin(k * Math.PI * 1.4) * (1 - k) * 0.9,
+              -1.2 * (1 - easeOut),
+              16.5 - easeOut * 5.3
             );
-            camera.fov = 74 - easeOut * 34;
+            camera.fov = 72 - easeOut * 32;
             camera.updateProjectionMatrix();
 
-            // Disoriented look-around: glance down at the ocean, pan left -> right across the surrounding tile wall, then settle forward
-            const lookX = Math.sin(k * Math.PI * 2.4) * (1 - k) * 6.5;
-            const lookY = -2.6 * Math.pow(1 - k, 2) + 0.25 * easeOut;
-            camera.lookAt(lookX, lookY, -10.5);
-            camera.rotation.z += Math.sin(k * Math.PI * 2.2) * (1 - k) * 0.18;
+            const lookX = Math.sin(k * Math.PI * 1.8) * (1 - k) * 2.4;
+            const lookY = -1.1 * Math.pow(1 - k, 2);
+            camera.lookAt(lookX, lookY, 0);
+            camera.rotation.z += Math.sin(k * Math.PI * 1.8) * (1 - k) * 0.10;
           }
 
           if (p >= 1) {
