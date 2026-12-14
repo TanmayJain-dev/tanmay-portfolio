@@ -171,6 +171,10 @@
     }
 
   </style>
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
   <!-- 3D WebGL Canvas -->
@@ -628,6 +632,80 @@
   <div id="toast" class="fixed bottom-6 right-6 z-50 glass-pill px-4 py-2.5 rounded-xl text-xs text-amber-300 font-medium shadow-xl opacity-0 pointer-events-none transition-opacity duration-300"></div>
 
   <script>
+    // =========================================================================
+    // 0. FIRST-PARTY TELEMETRY, VERCEL ANALYTICS & DYNAMIC GA4 LOADER
+    // =========================================================================
+    const _trackedRecent = new Map();
+    function getTelemetrySessionId() {
+      try {
+        let sid = sessionStorage.getItem('tj_telemetry_sid');
+        if (!sid) {
+          sid = (crypto?.randomUUID ? crypto.randomUUID().replace(/-/g, '').slice(0, 12) : Math.random().toString(36).slice(2, 14));
+          sessionStorage.setItem('tj_telemetry_sid', sid);
+        }
+        return sid;
+      } catch (_) {
+        return 'anon_session';
+      }
+    }
+
+    function trackPortfolioEvent(type, label = '', detail = '') {
+      try {
+        const key = `${type}|${label}|${detail}`;
+        const now = Date.now();
+        if (now - (_trackedRecent.get(key) || 0) < 1500) return;
+        _trackedRecent.set(key, now);
+
+        const payload = JSON.stringify({
+          type,
+          label,
+          detail,
+          sessionId: getTelemetrySessionId(),
+          referrer: document.referrer || '',
+        });
+
+        if (navigator.sendBeacon) {
+          const blob = new Blob([payload], { type: 'application/json' });
+          navigator.sendBeacon('/api/track', blob);
+        } else {
+          fetch('/api/track', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: payload,
+            keepalive: true,
+          }).catch(() => {});
+        }
+
+        if (typeof window.gtag === 'function' && type !== 'pageview') {
+          window.gtag('event', `${type}_${String(label || 'action').replace(/\s+/g, '_')}`, {
+            event_category: type,
+            event_label: detail || label,
+          });
+        }
+        if (typeof window.va === 'function' && type !== 'pageview') {
+          window.va('event', { name: `${type}:${label || 'action'}`, detail: String(detail || '').slice(0, 60) });
+        }
+      } catch (_) {}
+    }
+
+    async function initGoogleAnalytics() {
+      try {
+        const res = await fetch('/api/analytics-config');
+        if (!res.ok) return;
+        const cfg = await res.json();
+        const gaId = (cfg?.gaMeasurementId || '').trim();
+        if (!gaId || !/^G-[A-Z0-9]+$/i.test(gaId)) return;
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { window.dataLayer.push(arguments); };
+        window.gtag('js', new Date());
+        window.gtag('config', gaId, { page_path: window.location.pathname || '/' });
+        const s = document.createElement('script');
+        s.async = true;
+        s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`;
+        document.head.appendChild(s);
+      } catch (_) {}
+    }
+
     // =========================================================================
     // 1. VERIFIED PORTFOLIO DATA (from TanmayJain-dev/tanmay-portfolio)
     // =========================================================================
@@ -2961,6 +3039,7 @@
       if (!state.bookOpen || state.flipping) return;
       const next = exactTarget !== null ? exactTarget : state.currentSpread + dir;
       if (next < 0 || next >= state.totalSpreads || next === state.currentSpread) return;
+      trackPortfolioEvent('spread', `spread ${next + 1}`, dir > 0 ? 'forward' : 'back');
       state.flipping = true; state.flipDir = dir; state.flipProgress = 0; state.targetSpread = next;
       state.deskTargetScroll = 1.0 + next;
       const curTex = getSpreadTextures(state.currentSpread);
@@ -2990,7 +3069,9 @@
     }
 
     function setBookOpen(open, keepScroll = false) {
+      const wasOpen = state.bookOpen;
       state.bookOpen = open;
+      if (open && !wasOpen) trackPortfolioEvent('realm', 'book open', 'monograph');
       const heroEl = document.getElementById('desk-hero-overlay');
       const controlsEl = document.getElementById('desk-book-controls');
       const hintEl = document.getElementById('desk-hint-bar');
@@ -3034,6 +3115,7 @@
       tooltipEl.style.opacity = '0';
 
       if (targetRealm === 'desk') {
+        state._trackedSpatialWall = false;
         deskGroup.visible = true; orbitGroup.visible = false;
         scene.background = new THREE.Color('#090706'); scene.fog = null;
         deskVig.classList.remove('fade-hidden'); orbitVig.classList.add('fade-hidden');
@@ -3045,6 +3127,7 @@
           deskHero.classList.remove('fade-hidden'); deskCtrl.classList.add('fade-hidden'); deskHint.classList.remove('fade-hidden');
         }
       } else if (targetRealm === 'orbit') {
+        trackPortfolioEvent('realm', '3d orbit', 'orbital tunnel');
         deskGroup.visible = false; orbitGroup.visible = true;
         warmOrbitImages();
         currentLookAt.set(0, 0, 0);
@@ -3055,6 +3138,8 @@
         bento.classList.add('bento-closed');
         updateOrbitOverlays();
       } else {
+        trackPortfolioEvent('realm', '2d index', 'bento grid');
+        state._trackedSpatialWall = false;
         hoveredObj = null;
         bento.scrollTop = 0;
         bento.classList.remove('bento-closed');
@@ -3116,6 +3201,10 @@
         ringBtn.className = 'px-3 py-1 rounded-full text-[11px] font-medium bg-white/15 text-white transition whitespace-nowrap';
         galBtn.className = 'px-3 py-1 rounded-full text-[11px] font-medium text-zinc-300 hover:text-white transition whitespace-nowrap';
       } else {
+        if (!state._trackedSpatialWall) {
+          state._trackedSpatialWall = true;
+          trackPortfolioEvent('realm', 'spatial gallery', '360 wall');
+        }
         intro.classList.add('fade-hidden');
         cue.textContent = 'Keep scrolling down to orbit 360° · Hover to pause · Click 2D Index anytime';
         ringBtn.className = 'px-3 py-1 rounded-full text-[11px] font-medium text-zinc-300 hover:text-white transition whitespace-nowrap';
@@ -3610,6 +3699,10 @@
       fvState.items = items;
       fvState.idx = (startIdx + items.length) % items.length;
       fvState.zoomed = false;
+      const activeItem = fvState.items[fvState.idx];
+      const srcStr = String(activeItem?.src || '');
+      const mediaKind = srcStr.includes('/certs/') ? 'cert' : (srcStr.includes('/stage/') || srcStr.includes('/proof/') ? 'stage photo' : 'screen');
+      trackPortfolioEvent('media', mediaKind, activeItem?.label || '');
       renderFloatingFrame();
       fvEl.classList.add('fv-open');
     }
@@ -3701,6 +3794,7 @@
     }
 
     async function openResumeViewer() {
+      trackPortfolioEvent('resume', 'open', 'PDF Viewer');
       rvEl.classList.add('fv-open');
       if (rvPdfProxy && rvPages.childElementCount > 0) return;
       rvStatus.classList.remove('hidden');
@@ -3808,6 +3902,7 @@
     function openCaseStudy(idx) {
       state.activeModalProjectIdx = (idx + PROJECTS.length) % PROJECTS.length;
       const p = PROJECTS[state.activeModalProjectIdx];
+      trackPortfolioEvent('project', p.title, p.category);
       const modal = document.getElementById('case-study-modal');
       modal.classList.remove('hidden'); modal.classList.add('flex');
 
@@ -4032,6 +4127,7 @@
     }
 
     function openContactModal() {
+      trackPortfolioEvent('contact', 'modal open', state.contactTopic);
       const m = document.getElementById('contact-modal');
       m.classList.remove('hidden'); m.classList.add('flex');
       updateWatchFace();
@@ -4056,6 +4152,7 @@
         const data = await res.json();
         box.classList.remove('hidden');
         if (data.ok && data.tel) {
+          trackPortfolioEvent('contact', 'phone reveal', 'verified');
           box.innerHTML = `<span class="font-mono text-amber-200">${data.display}</span><a href="${data.tel}" class="lime-cta px-3 py-1 rounded-lg text-[11px] inline-flex items-center gap-1"><span>Call Now</span>${SVG_ICONS.arrowUpRight}</a>`;
           btn.innerHTML = `${SVG_ICONS.check}<span>Phone Revealed</span>`;
         } else {
@@ -4095,6 +4192,7 @@
         });
         const data = await res.json();
         if (data.ok) {
+          trackPortfolioEvent('contact', 'ping sent', state.contactTopic);
           statusEl.className = 'text-[11px] text-amber-300 flex items-center gap-1.5';
           statusEl.innerHTML = `${SVG_ICONS.check}<span>Delivered directly via ${(data.channels || []).join(', ')}</span>`;
           document.getElementById('contact-note-input').value = '';
@@ -4168,6 +4266,18 @@
     });
 
     document.getElementById('modal-close-btn').addEventListener('click', closeCaseStudy);
+    document.getElementById('modal-live-link').addEventListener('click', () => {
+      const p = PROJECTS[state.activeModalProjectIdx];
+      if (p) trackPortfolioEvent('outbound', 'live app', p.title);
+    });
+    document.getElementById('modal-github-link').addEventListener('click', () => {
+      const p = PROJECTS[state.activeModalProjectIdx];
+      if (p) trackPortfolioEvent('outbound', 'github repo', p.title);
+    });
+    document.addEventListener('click', (e) => {
+      const dl = e.target.closest('a[download="Tanmay_Jain_Resume.pdf"]');
+      if (dl) trackPortfolioEvent('resume', 'download', 'Tanmay_Jain_Resume.pdf');
+    });
     document.getElementById('modal-prev-project').addEventListener('click', () => openCaseStudy(state.activeModalProjectIdx - 1));
     document.getElementById('modal-next-project').addEventListener('click', () => openCaseStudy(state.activeModalProjectIdx + 1));
     document.getElementById('case-study-modal').addEventListener('click', (e) => { if (e.target.id === 'case-study-modal') closeCaseStudy(); });
@@ -4261,6 +4371,8 @@
     updateWatchFace();
     renderBento();
     renderStaticSections();
+    initGoogleAnalytics();
+    trackPortfolioEvent('pageview', 'portfolio', window.location.pathname || '/');
     setTimeout(() => requestAnimationFrame(animate), 30);
   </script>
 </body>

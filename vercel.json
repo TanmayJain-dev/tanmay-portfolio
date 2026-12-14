@@ -1,0 +1,14 @@
+{
+  "crons": [
+    {
+      "path": "/api/daily-digest",
+      "schedule": "30 15 * * *"
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/stats",
+      "destination": "/stats.html"
+    }
+  ]
+}
