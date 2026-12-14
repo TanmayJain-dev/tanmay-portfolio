@@ -1138,7 +1138,15 @@
 
     const screenImgCache = new Map();
     const screenCallbacks = new Map();
-    function getProjectHeroImage(project, onReady) {
+    let orbitImagesWarmed = false;
+    const deferredOrbitLoaders = [];
+    function warmOrbitImages() {
+      if (orbitImagesWarmed) return;
+      orbitImagesWarmed = true;
+      deferredOrbitLoaders.forEach((fn, idx) => setTimeout(fn, idx * 45));
+      deferredOrbitLoaders.length = 0;
+    }
+    function getProjectHeroImage(project, onReady, deferUntilOrbit = false) {
       const src = project && project.screens && project.screens[0] ? project.screens[0].src : null;
       if (!src) return null;
       const cached = screenImgCache.get(src);
@@ -1147,16 +1155,29 @@
         if (onReady) screenCallbacks.get(src)?.push(onReady);
         return null;
       }
-      const entry = { img: new Image(), ready: false };
-      screenImgCache.set(src, entry);
-      screenCallbacks.set(src, onReady ? [onReady] : []);
-      entry.img.onload = () => {
-        entry.ready = true;
-        const cbs = screenCallbacks.get(src) || [];
-        cbs.forEach((fn) => fn());
-        screenCallbacks.set(src, []);
+      const startLoad = () => {
+        if (screenImgCache.has(src)) {
+          const c = screenImgCache.get(src);
+          if (c.ready && onReady) onReady();
+          else if (onReady) screenCallbacks.get(src)?.push(onReady);
+          return;
+        }
+        const entry = { img: new Image(), ready: false };
+        screenImgCache.set(src, entry);
+        screenCallbacks.set(src, onReady ? [onReady] : []);
+        entry.img.onload = () => {
+          entry.ready = true;
+          const cbs = screenCallbacks.get(src) || [];
+          cbs.forEach((fn) => fn());
+          screenCallbacks.set(src, []);
+        };
+        entry.img.src = src;
       };
-      entry.img.src = src;
+      if (deferUntilOrbit && !orbitImagesWarmed) {
+        deferredOrbitLoaders.push(startLoad);
+        return null;
+      }
+      startLoad();
       return null;
     }
 
@@ -1171,7 +1192,7 @@
       ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
     }
 
-    function drawProjectArt(ctx, w, h, project, mode = 'card', onAsyncImageReady = null) {
+    function drawProjectArt(ctx, w, h, project, mode = 'card', onAsyncImageReady = null, deferUntilOrbit = false) {
       ctx.clearRect(0, 0, w, h);
       ctx.save();
       if (mode === 'orbit-card') {
@@ -1182,7 +1203,7 @@
       grad.addColorStop(0, '#050814'); grad.addColorStop(0.5, '#0b1429'); grad.addColorStop(1, '#04060d');
       ctx.fillStyle = grad; ctx.fillRect(0, 0, w, h);
 
-      const heroImg = getProjectHeroImage(project, onAsyncImageReady);
+      const heroImg = getProjectHeroImage(project, onAsyncImageReady, deferUntilOrbit);
       if (heroImg && mode !== 'hero') {
         // Draw crisp real 4K screenshot filling upper stage + bottom legibility vignette
         const imgH = mode === 'orbit-card' ? h * 0.66 : h * 0.62;
@@ -1520,9 +1541,13 @@
     camera.position.set(0.15, 5.35, 4.35);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    const glCtx = renderer.getContext();
+    const dbgExt = glCtx ? glCtx.getExtension('WEBGL_debug_renderer_info') : null;
+    const glVendorStr = (glCtx && dbgExt) ? String(glCtx.getParameter(dbgExt.UNMASKED_RENDERER_WEBGL) || '') : '';
+    const isSoftwareGL = /SwiftShader|llvmpipe|Software Rasterizer|Subzero/i.test(glVendorStr);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isSoftwareGL ? 1 : 1.5));
     renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.enabled = !isSoftwareGL;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.18;
@@ -1970,7 +1995,7 @@
       drawProjectArt(ctx, 768, 480, project, 'orbit-card', () => {
         drawProjectArt(ctx, 768, 480, project, 'orbit-card');
         tex.needsUpdate = true;
-      });
+      }, true);
       cardTextureCache.set(project.id, tex);
       return tex;
     }
@@ -2174,6 +2199,7 @@
         }
       } else if (targetRealm === 'orbit') {
         deskGroup.visible = false; orbitGroup.visible = true;
+        warmOrbitImages();
         currentLookAt.set(0, -0.2, -10.5);
         scene.background = new THREE.Color('#030714'); scene.fog = new THREE.FogExp2(0x03081a, 0.022);
         deskVig.classList.add('fade-hidden'); orbitVig.classList.remove('fade-hidden');
@@ -2339,8 +2365,11 @@
       );
     }
 
-    function animate() {
+    let lastFrameTime = 0;
+    function animate(now = 0) {
       requestAnimationFrame(animate);
+      if (isSoftwareGL && now - lastFrameTime < 55) return;
+      lastFrameTime = now;
       const dt = Math.min(clock.getDelta(), 0.05);
       if (isCanvasCovered()) return;
       const t = clock.getElapsedTime();
@@ -3079,17 +3108,17 @@
       showToast(state.wallFlowDir > 0 ? 'Tile Flow: Counter-Drift Standard ⇄' : 'Tile Flow: Counter-Drift Reversed ⇄');
     });
 
-    // Gentle staggered spread pre-warm so initial boot stays snappy on low-RAM hardware
+    // Stagger spread pre-warm strictly after first frame settles
     for (let sIdx = 1; sIdx < state.totalSpreads; sIdx++) {
       setTimeout(() => {
-        if (state.realm === 'desk') getSpreadTextures(sIdx);
-      }, 900 + sIdx * 350);
+        if (state.realm === 'desk' && state.bookOpen) getSpreadTextures(sIdx);
+      }, 1500 + sIdx * 450);
     }
 
     updateWatchFace();
     renderBento();
     renderStaticSections();
-    animate();
+    setTimeout(() => requestAnimationFrame(animate), 30);
   </script>
 </body>
 </html>
