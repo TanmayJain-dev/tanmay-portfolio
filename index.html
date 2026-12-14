@@ -9,7 +9,7 @@
   <style>
     :root {
       --bg-obsidian: #09090B;
-      --accent-lime: #84CC16;
+      --accent-gold: #F59E0B;
       --accent-cobalt: #2563EB;
     }
     * { box-sizing: border-box; }
@@ -79,15 +79,15 @@
       border: 1px solid rgba(255, 255, 255, 0.12);
     }
     .lime-cta {
-      background: #84CC16;
+      background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%);
       color: #09090B;
       font-weight: 600;
       transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
     }
     .lime-cta:hover {
-      background: #9AE62E;
+      background: linear-gradient(135deg, #fbbf24 0%, #fde68a 100%);
       transform: translateY(-1px);
-      box-shadow: 0 8px 26px rgba(132, 204, 22, 0.34);
+      box-shadow: 0 8px 26px rgba(245, 158, 11, 0.36);
     }
     .realm-btn {
       transition: all 0.22s ease;
@@ -134,9 +134,9 @@
       transition: opacity 0.15s ease;
     }
     .topic-chip.selected {
-      background: rgba(132, 204, 22, 0.18);
-      border-color: rgba(132, 204, 22, 0.6);
-      color: #bef264;
+      background: rgba(245, 158, 11, 0.16);
+      border-color: rgba(251, 191, 36, 0.58);
+      color: #fef3c7;
     }
 
     /* Borderless Floating Image Stage */
@@ -179,7 +179,7 @@
   <!-- Top Navigation Bar -->
   <header class="fixed top-0 left-0 right-0 z-40 px-2.5 sm:px-6 py-3 sm:py-4 flex items-center justify-between gap-1.5 sm:gap-2 pointer-events-none">
     <button id="brand-home-btn" class="pointer-events-auto flex items-center gap-2 sm:gap-2.5 group text-left shrink-0">
-      <img src="/assets/photos/portrait_studio.webp" alt="Tanmay Jain" class="w-7 h-7 sm:w-9 sm:h-9 rounded-full object-cover border border-lime-400/50 shadow-lg ring-2 ring-black/60 shrink-0" />
+      <img src="/assets/photos/portrait_studio.webp" alt="Tanmay Jain" class="w-7 h-7 sm:w-9 sm:h-9 rounded-full object-cover border border-amber-400/50 shadow-lg ring-2 ring-black/60 shrink-0" />
       <div class="hidden sm:block leading-tight">
         <div class="text-sm font-semibold tracking-tight text-white">Tanmay Jain</div>
         <div class="text-[11px] text-zinc-400">Systems &amp; AI Engineer</div>
@@ -201,7 +201,7 @@
     <div class="pointer-events-auto flex items-center gap-1.5 sm:gap-2 shrink-0">
       <a href="/assets/Tanmay_Jain_Resume.pdf" target="_blank" rel="noopener noreferrer" class="hidden md:inline-flex items-center gap-1 glass-pill hover:bg-white/10 text-zinc-200 hover:text-white px-3 py-1.5 rounded-full text-xs transition whitespace-nowrap">
         <span>Resume</span>
-        <span class="text-[10px] text-lime-300">PDF</span>
+        <span class="text-[10px] text-amber-300">PDF</span>
       </a>
       <button id="open-cmdk-btn" title="Command Palette (Ctrl/Cmd+K)" class="hidden sm:flex glass-pill hover:bg-white/10 text-zinc-300 hover:text-white px-3 py-1.5 rounded-full text-xs items-center gap-1.5 transition whitespace-nowrap">
         <svg class="w-3.5 h-3.5 text-zinc-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
@@ -216,7 +216,7 @@
 
   <!-- Floating Hover Tooltip -->
   <div id="hover-tooltip" class="opacity-0 glass-pill px-3.5 py-1.5 rounded-full shadow-2xl flex items-center gap-2">
-    <span id="tooltip-dot" class="w-2 h-2 rounded-full bg-lime-400"></span>
+    <span id="tooltip-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
     <span id="tooltip-title" class="text-xs font-semibold text-white whitespace-nowrap"></span>
     <span id="tooltip-sub" class="text-[11px] text-zinc-400 whitespace-nowrap hidden sm:inline"></span>
   </div>
@@ -224,7 +224,7 @@
   <!-- REALM 1: DESK HERO OVERLAY -->
   <section id="desk-hero-overlay" class="fixed left-5 right-5 sm:left-10 sm:right-auto top-20 sm:top-28 z-20 max-w-sm pointer-events-none fade-layer">
     <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full glass-pill text-[11px] text-zinc-300 mb-3">
-      <span class="w-1.5 h-1.5 rounded-full bg-lime-400"></span>
+      <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
       <span>MAIT (GGSIPU) · Systems &amp; AI</span>
     </div>
     <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight text-white leading-[1.1] drop-shadow-[0_4px_24px_rgba(0,0,0,0.65)]">
@@ -241,7 +241,7 @@
       <button id="hero-dive-orbit-btn" class="glass-pill hover:bg-white/10 text-zinc-200 px-3.5 py-2 rounded-full text-xs transition whitespace-nowrap">
         Dive Into 3D Orbit
       </button>
-      <a href="/assets/Tanmay_Jain_Resume.pdf" target="_blank" rel="noopener noreferrer" class="glass-pill hover:bg-white/10 text-lime-300 px-3.5 py-2 rounded-full text-xs inline-flex items-center gap-1.5 transition whitespace-nowrap md:hidden">
+      <a href="/assets/Tanmay_Jain_Resume.pdf" target="_blank" rel="noopener noreferrer" class="glass-pill hover:bg-white/10 text-amber-300 px-3.5 py-2 rounded-full text-xs inline-flex items-center gap-1.5 transition whitespace-nowrap md:hidden">
         <span>Resume PDF</span>
         <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
       </a>
@@ -266,7 +266,7 @@
       <button id="book-inspect-btn" class="lime-cta px-3 py-1.5 rounded-full text-xs whitespace-nowrap hidden">
         Case Study
       </button>
-      <button id="book-float-screen-btn" class="px-3 py-1.5 rounded-full text-xs bg-white/10 hover:bg-white/20 text-lime-300 font-medium transition whitespace-nowrap hidden items-center gap-1.5">
+      <button id="book-float-screen-btn" class="px-3 py-1.5 rounded-full text-xs bg-white/10 hover:bg-white/20 text-amber-300 font-medium transition whitespace-nowrap hidden items-center gap-1.5">
         <span>Expand</span>
         <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg>
       </button>
@@ -328,7 +328,7 @@
       </button>
       <div class="hidden sm:flex items-center gap-1.5 px-2">
         <span class="text-[10px] text-zinc-400">Depth</span>
-        <input id="orbit-depth-slider" type="range" min="0" max="100" value="0" class="w-20 accent-lime-400 cursor-pointer" />
+        <input id="orbit-depth-slider" type="range" min="0" max="100" value="0" class="w-20 accent-amber-400 cursor-pointer" />
       </div>
     </div>
   </div>
@@ -338,9 +338,9 @@
     <div class="max-w-6xl mx-auto">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-white/10">
         <div class="flex items-start gap-4">
-          <img src="/assets/photos/portrait_studio.webp" alt="Tanmay Jain" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border border-lime-400/40 shadow-xl shrink-0 cursor-zoom-in" data-float-src="/assets/photos/portrait_studio.webp" data-float-label="Tanmay Jain — Systems & AI Engineer" />
+          <img src="/assets/photos/portrait_studio.webp" alt="Tanmay Jain" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border border-amber-400/40 shadow-xl shrink-0 cursor-zoom-in" data-float-src="/assets/photos/portrait_studio.webp" data-float-label="Tanmay Jain — Systems & AI Engineer" />
           <div>
-            <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-lime-400/10 border border-lime-400/25 text-lime-300 text-[11px] font-medium mb-2">
+            <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-amber-400/10 border border-amber-400/25 text-amber-300 text-[11px] font-medium mb-2">
               <span>Fast Read 2D Index</span>
               <span>·</span>
               <span>CGPA 9.16 · MAIT (GGSIPU)</span>
@@ -405,9 +405,9 @@
         <div class="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-black/55 to-transparent"></div>
 
         <div class="absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
-          <span id="modal-tier-badge" class="px-3 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider glass-pill text-lime-300"></span>
+          <span id="modal-tier-badge" class="px-3 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider glass-pill text-amber-300"></span>
           <div class="flex items-center gap-1.5">
-            <button id="modal-float-btn" title="Expand Fullscreen" class="px-3 py-1.5 rounded-full glass-pill hover:bg-white/20 text-lime-300 text-[11px] font-medium inline-flex items-center gap-1.5 transition">
+            <button id="modal-float-btn" title="Expand Fullscreen" class="px-3 py-1.5 rounded-full glass-pill hover:bg-white/20 text-amber-300 text-[11px] font-medium inline-flex items-center gap-1.5 transition">
               <span>Fullscreen</span>
               <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg>
             </button>
@@ -457,7 +457,7 @@
 
         <div class="md:col-span-5 flex flex-col justify-between gap-5 bg-white/[0.03] border border-white/10 rounded-2xl p-4 sm:p-5">
           <div>
-            <h4 class="text-[11px] uppercase tracking-widest text-lime-400 font-semibold mb-3">Verified Proof &amp; Metrics</h4>
+            <h4 class="text-[11px] uppercase tracking-widest text-amber-400 font-semibold mb-3">Verified Proof &amp; Metrics</h4>
             <ul id="modal-metrics" class="space-y-2.5 text-xs text-zinc-200"></ul>
           </div>
 
@@ -489,7 +489,7 @@
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
       </button>
       <span id="fv-caption" class="text-[11px] sm:text-xs text-zinc-100 font-medium truncate max-w-[52vw]"></span>
-      <span id="fv-counter" class="text-[10px] font-mono text-lime-300 shrink-0"></span>
+      <span id="fv-counter" class="text-[10px] font-mono text-amber-300 shrink-0"></span>
       <button id="fv-next-btn" title="Next" class="w-7 h-7 rounded-full text-zinc-200 hover:bg-white/15 flex items-center justify-center transition">
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
       </button>
@@ -511,15 +511,15 @@
   <!-- DIRECT CONTACT MODAL (LinkedIn DM + In-App Ping + Click-Gated Call) -->
   <div id="contact-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden items-center justify-center p-4 overflow-y-auto">
     <div class="glass-card rounded-3xl w-full max-w-lg overflow-hidden shadow-2xl border border-white/15 relative my-auto">
-      <div class="h-1.5 w-full bg-gradient-to-r from-lime-400 via-emerald-400 to-sky-400"></div>
+      <div class="h-1.5 w-full bg-gradient-to-r from-amber-400 via-yellow-300 to-orange-400"></div>
 
       <div class="p-5 sm:p-7">
         <div class="flex items-start justify-between gap-3">
           <div class="flex items-start gap-3.5">
-            <img src="/assets/photos/portrait_studio.webp" alt="Tanmay Jain" class="w-12 h-12 rounded-2xl object-cover border border-lime-400/50 shadow-lg shrink-0 mt-0.5" />
+            <img src="/assets/photos/portrait_studio.webp" alt="Tanmay Jain" class="w-12 h-12 rounded-2xl object-cover border border-amber-400/50 shadow-lg shrink-0 mt-0.5" />
             <div>
-              <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-lime-400/10 border border-lime-400/30 text-[10px] font-mono uppercase tracking-wider text-lime-300">
-                <span class="w-1.5 h-1.5 rounded-full bg-lime-400 animate-pulse"></span>
+              <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-amber-400/10 border border-amber-400/30 text-[10px] font-mono uppercase tracking-wider text-amber-300">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
                 <span>Available · New Delhi (<span id="contact-ist-clock">--:-- IST</span>)</span>
               </div>
               <h3 class="text-2xl font-semibold text-white tracking-tight mt-2">Start a Conversation</h3>
@@ -534,10 +534,10 @@
         <div class="mt-4">
           <div class="text-[10px] font-mono uppercase tracking-widest text-zinc-400 mb-2">1. Pick a Topic</div>
           <div id="contact-topic-chips" class="flex flex-wrap gap-1.5">
-            <button data-topic="AI / Systems Internship" class="topic-chip selected px-3 py-1 rounded-full text-xs bg-white/5 border border-white/12 text-zinc-300 hover:border-lime-400/50 transition">Internship / Role</button>
-            <button data-topic="Systems & AI Collaboration" class="topic-chip px-3 py-1 rounded-full text-xs bg-white/5 border border-white/12 text-zinc-300 hover:border-lime-400/50 transition">Build Together</button>
-            <button data-topic="Hackathon / Technical Talk" class="topic-chip px-3 py-1 rounded-full text-xs bg-white/5 border border-white/12 text-zinc-300 hover:border-lime-400/50 transition">Hackathon / Talk</button>
-            <button data-topic="Quick Hello" class="topic-chip px-3 py-1 rounded-full text-xs bg-white/5 border border-white/12 text-zinc-300 hover:border-lime-400/50 transition">Say Hello</button>
+            <button data-topic="AI / Systems Internship" class="topic-chip selected px-3 py-1 rounded-full text-xs bg-white/5 border border-white/12 text-zinc-300 hover:border-amber-400/50 transition">Internship / Role</button>
+            <button data-topic="Systems & AI Collaboration" class="topic-chip px-3 py-1 rounded-full text-xs bg-white/5 border border-white/12 text-zinc-300 hover:border-amber-400/50 transition">Build Together</button>
+            <button data-topic="Hackathon / Technical Talk" class="topic-chip px-3 py-1 rounded-full text-xs bg-white/5 border border-white/12 text-zinc-300 hover:border-amber-400/50 transition">Hackathon / Talk</button>
+            <button data-topic="Quick Hello" class="topic-chip px-3 py-1 rounded-full text-xs bg-white/5 border border-white/12 text-zinc-300 hover:border-amber-400/50 transition">Say Hello</button>
           </div>
         </div>
 
@@ -548,21 +548,21 @@
             <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
           </a>
           <button id="reveal-phone-btn" type="button" class="py-2.5 px-4 rounded-xl text-xs font-medium bg-white/8 hover:bg-white/14 border border-white/15 text-white transition flex items-center justify-center gap-1.5">
-            <svg class="w-3.5 h-3.5 text-lime-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <svg class="w-3.5 h-3.5 text-amber-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
             <span>Click to Reveal Call Number</span>
           </button>
         </div>
-        <div id="phone-reveal-box" class="hidden mt-2 p-2.5 rounded-xl bg-lime-400/10 border border-lime-400/25 flex items-center justify-between gap-2 text-xs"></div>
+        <div id="phone-reveal-box" class="hidden mt-2 p-2.5 rounded-xl bg-amber-400/10 border border-amber-400/25 flex items-center justify-between gap-2 text-xs"></div>
 
         <!-- In-App Direct Notification Ping (Hits /api/contact -> WhatsApp / Telegram / Gmail Web fallback) -->
         <form id="contact-ping-form" class="mt-4 pt-4 border-t border-white/10 space-y-2.5">
           <div class="text-[10px] font-mono uppercase tracking-widest text-zinc-400">2. Send Instant Direct Ping (Stays Here)</div>
           <input id="contact-hp" type="text" autocomplete="off" tabindex="-1" class="hidden" aria-hidden="true" />
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <input id="contact-name-input" type="text" required placeholder="Your Name" class="bg-white/5 border border-white/12 focus:border-lime-400/60 rounded-xl px-3 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none" />
-            <input id="contact-handle-input" type="text" required placeholder="Your Email / WhatsApp / LinkedIn" class="bg-white/5 border border-white/12 focus:border-lime-400/60 rounded-xl px-3 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none" />
+            <input id="contact-name-input" type="text" required placeholder="Your Name" class="bg-white/5 border border-white/12 focus:border-amber-400/60 rounded-xl px-3 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none" />
+            <input id="contact-handle-input" type="text" required placeholder="Your Email / WhatsApp / LinkedIn" class="bg-white/5 border border-white/12 focus:border-amber-400/60 rounded-xl px-3 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none" />
           </div>
-          <textarea id="contact-note-input" rows="2" required placeholder="Your message for Tanmay — notifies him directly without leaving this site..." class="w-full bg-white/5 border border-white/12 focus:border-lime-400/60 rounded-xl px-3 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none resize-none"></textarea>
+          <textarea id="contact-note-input" rows="2" required placeholder="Your message for Tanmay — notifies him directly without leaving this site..." class="w-full bg-white/5 border border-white/12 focus:border-amber-400/60 rounded-xl px-3 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none resize-none"></textarea>
           <div class="flex flex-wrap items-center gap-2">
             <button id="contact-ping-submit" type="submit" class="w-full sm:w-auto sm:flex-1 py-2.5 px-4 rounded-xl text-xs font-semibold bg-blue-600 hover:bg-blue-500 text-white transition inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
               <span>Send Direct Ping</span>
@@ -587,7 +587,7 @@
   </div>
 
   <!-- Toast -->
-  <div id="toast" class="fixed bottom-6 right-6 z-50 glass-pill px-4 py-2.5 rounded-xl text-xs text-lime-300 font-medium shadow-xl opacity-0 pointer-events-none transition-opacity duration-300"></div>
+  <div id="toast" class="fixed bottom-6 right-6 z-50 glass-pill px-4 py-2.5 rounded-xl text-xs text-amber-300 font-medium shadow-xl opacity-0 pointer-events-none transition-opacity duration-300"></div>
 
   <script>
     // =========================================================================
@@ -1004,46 +1004,87 @@
       const btx = cBump.getContext('2d');
 
       const bg = ctx.createLinearGradient(0, 0, W, H);
-      bg.addColorStop(0, '#1e1d20'); bg.addColorStop(0.5, '#161619'); bg.addColorStop(1, '#101013');
+      bg.addColorStop(0, '#161519'); bg.addColorStop(0.5, '#0f0f13'); bg.addColorStop(1, '#09090c');
       ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
       btx.fillStyle = '#808080'; btx.fillRect(0, 0, W, H);
 
+      // Fine cross-woven collector's buckram linen texture
       for (let y = 0; y < H; y += 4) {
-        ctx.fillStyle = 'rgba(255,255,255,0.018)'; ctx.fillRect(0, y, W, 1);
-        btx.fillStyle = 'rgba(200,200,200,0.22)'; btx.fillRect(0, y, W, 1);
+        ctx.fillStyle = 'rgba(255,255,255,0.022)'; ctx.fillRect(0, y, W, 1);
+        btx.fillStyle = 'rgba(210,210,210,0.24)'; btx.fillRect(0, y, W, 1);
+      }
+      for (let x = 0; x < W; x += 6) {
+        ctx.fillStyle = 'rgba(255,255,255,0.012)'; ctx.fillRect(x, 0, 1, H);
       }
 
-      const hingeGrad = ctx.createLinearGradient(68, 0, 102, 0);
-      hingeGrad.addColorStop(0, 'rgba(0,0,0,0.55)');
-      hingeGrad.addColorStop(0.5, 'rgba(255,255,255,0.06)');
+      // Deep realistic leather spine hinge groove + subtle warm foil highlight
+      const hingeGrad = ctx.createLinearGradient(58, 0, 114, 0);
+      hingeGrad.addColorStop(0, 'rgba(0,0,0,0.75)');
+      hingeGrad.addColorStop(0.45, 'rgba(255,255,255,0.09)');
+      hingeGrad.addColorStop(0.7, 'rgba(0,0,0,0.45)');
       hingeGrad.addColorStop(1, 'rgba(0,0,0,0)');
-      ctx.fillStyle = hingeGrad; ctx.fillRect(68, 0, 34, H);
-      btx.fillStyle = '#252525'; btx.fillRect(74, 0, 14, H);
+      ctx.fillStyle = hingeGrad; ctx.fillRect(58, 0, 56, H);
+      btx.fillStyle = '#202020'; btx.fillRect(72, 0, 16, H);
 
-      ctx.strokeStyle = 'rgba(255,255,255,0.14)'; ctx.lineWidth = 2;
-      ctx.strokeRect(128, 72, W - 196, H - 144);
+      // Collector's Edition double gold-foil inset border + corner accents
+      ctx.strokeStyle = 'rgba(251, 191, 36, 0.42)'; ctx.lineWidth = 2.5;
+      ctx.strokeRect(126, 66, W - 190, H - 132);
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.16)'; ctx.lineWidth = 1.5;
+      ctx.strokeRect(142, 82, W - 222, H - 164);
       btx.strokeStyle = '#303030'; btx.lineWidth = 4;
-      btx.strokeRect(128, 72, W - 196, H - 144);
+      btx.strokeRect(126, 66, W - 190, H - 132);
 
-      const cx = (128 + (W - 68)) / 2;
+      const cx = (126 + (W - 64)) / 2;
       ctx.textAlign = 'center';
-      ctx.strokeStyle = '#a3e635'; ctx.lineWidth = 3;
-      ctx.strokeRect(cx - 54, 430, 108, 108);
-      ctx.fillStyle = '#a3e635'; ctx.font = '700 46px Inter, sans-serif';
-      ctx.fillText('TJ', cx, 500);
-      ctx.fillStyle = '#f4f4f5'; ctx.font = '600 38px Inter, sans-serif';
-      ctx.fillText('TANMAY JAIN', cx, 616);
-      ctx.fillStyle = '#a1a1aa'; ctx.font = '500 18px monospace';
-      ctx.fillText('SYSTEMS & AI ARCHITECTURE MONOGRAPH', cx, 660);
-      ctx.fillStyle = 'rgba(255,255,255,0.35)'; ctx.font = '400 16px monospace';
-      ctx.fillText('VOL. III  ·  14 DEPLOYED SYSTEMS  ·  2026', cx, 704);
-      ctx.fillStyle = 'rgba(163, 230, 53, 0.85)'; ctx.font = '600 17px monospace';
-      ctx.fillText('CLICK TO OPEN MONOGRAPH', cx, H - 135);
+
+      // Top edition header
+      ctx.fillStyle = '#fbbf24'; ctx.font = '700 22px monospace';
+      ctx.fillText('COLLECTOR EDITION  ·  2026', cx, 168);
+
+      // Bold debossed monogram crest
+      ctx.save();
+      ctx.fillStyle = 'rgba(251, 191, 36, 0.10)';
+      ctx.fillRect(cx - 72, 310, 144, 144);
+      ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 4;
+      ctx.strokeRect(cx - 72, 310, 144, 144);
+      ctx.strokeStyle = 'rgba(251, 191, 36, 0.45)'; ctx.lineWidth = 1.5;
+      ctx.strokeRect(cx - 82, 300, 164, 164);
+      ctx.shadowColor = 'rgba(0,0,0,0.85)'; ctx.shadowBlur = 10; ctx.shadowOffsetY = 4;
+      ctx.fillStyle = '#fef3c7'; ctx.font = '800 68px Inter, sans-serif';
+      ctx.fillText('TJ', cx, 406);
+      ctx.restore();
+
+      // Razor-sharp high-contrast cover title & subtitle
+      ctx.save();
+      ctx.shadowColor = 'rgba(0,0,0,0.9)'; ctx.shadowBlur = 14; ctx.shadowOffsetY = 4;
+      ctx.fillStyle = '#FFFFFF'; ctx.font = '800 66px Inter, sans-serif';
+      ctx.fillText('TANMAY JAIN', cx, 562);
+      ctx.restore();
+
+      // Gold accent rule
+      ctx.fillStyle = '#fbbf24';
+      ctx.fillRect(cx - 64, 594, 128, 3.5);
+
+      ctx.fillStyle = '#f4f4f5'; ctx.font = '700 28px Inter, sans-serif';
+      ctx.fillText('SYSTEMS & AI ARCHITECTURE', cx, 654);
+      ctx.fillStyle = '#d4d4d8'; ctx.font = '600 24px monospace';
+      ctx.fillText('MONOGRAPH  ·  VOL. III', cx, 700);
+      ctx.fillStyle = '#a1a1aa'; ctx.font = '600 21px monospace';
+      ctx.fillText('14 DEPLOYED SYSTEMS  ·  NEW DELHI', cx, 756);
+
+      // High-contrast interactive pill CTA at bottom of cover
+      ctx.save();
+      ctx.fillStyle = 'rgba(245, 158, 11, 0.18)';
+      ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.roundRect(cx - 210, H - 188, 420, 62, 31); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#fef3c7'; ctx.font = '700 23px monospace';
+      ctx.fillText('OPEN MONOGRAPH  ▸', cx, H - 149);
+      ctx.restore();
 
       const map = new THREE.CanvasTexture(cCol);
       const bumpMap = new THREE.CanvasTexture(cBump);
       map.encoding = THREE.sRGBEncoding;
-      map.anisotropy = 8;
+      map.anisotropy = isSoftwareGL ? 1 : renderer.capabilities.getMaxAnisotropy();
       return { map, bumpMap };
     }
 
@@ -1152,9 +1193,9 @@
       const bg = ctx.createLinearGradient(0, 0, 768, 450);
       bg.addColorStop(0, '#16161b'); bg.addColorStop(1, '#0b0b0e');
       ctx.fillStyle = bg; ctx.fillRect(0, 0, 768, 450);
-      ctx.strokeStyle = 'rgba(163, 230, 53, 0.55)'; ctx.lineWidth = 3;
+      ctx.strokeStyle = 'rgba(251, 191, 36, 0.58)'; ctx.lineWidth = 3;
       ctx.strokeRect(20, 20, 728, 410);
-      ctx.fillStyle = '#a3e635'; ctx.font = '700 24px monospace';
+      ctx.fillStyle = '#fbbf24'; ctx.font = '700 24px monospace';
       ctx.fillText('TJ // DIRECT CHANNEL', 54, 92);
       ctx.fillStyle = '#FFFFFF'; ctx.font = '700 54px Inter, sans-serif';
       ctx.fillText('Tanmay Jain', 54, 214);
@@ -1301,7 +1342,9 @@
       const sy = maxY * Math.max(0, Math.min(1, panY));
       ctx.save();
       ctx.globalAlpha = alpha;
+      ctx.filter = 'contrast(1.16) brightness(0.86) saturate(1.08)';
       ctx.drawImage(img, sx, sy, sw, sh, 0, 0, w, h);
+      ctx.filter = 'none';
       ctx.restore();
     }
 
@@ -1360,11 +1403,11 @@
       topVig.addColorStop(1, 'rgba(5, 6, 10, 0)');
       ctx.fillStyle = topVig; ctx.fillRect(0, 0, w, 150);
 
-      const botVig = ctx.createLinearGradient(0, h - 250, 0, h);
+      const botVig = ctx.createLinearGradient(0, h - 290, 0, h);
       botVig.addColorStop(0, 'rgba(5, 6, 10, 0)');
-      botVig.addColorStop(0.55, 'rgba(5, 6, 10, 0.68)');
-      botVig.addColorStop(1, 'rgba(5, 6, 10, 0.92)');
-      ctx.fillStyle = botVig; ctx.fillRect(0, h - 250, w, 250);
+      botVig.addColorStop(0.45, 'rgba(5, 6, 10, 0.78)');
+      botVig.addColorStop(1, 'rgba(5, 6, 10, 0.96)');
+      ctx.fillStyle = botVig; ctx.fillRect(0, h - 290, w, 290);
       ctx.restore();
 
       // 4. Authentic In-UI Living Micro-Activity (strictly native to each app — ZERO random bottom widgets!)
@@ -1581,7 +1624,7 @@
 
       const pad = Math.floor(w * 0.055);
       ctx.textAlign = 'left';
-      ctx.fillStyle = project.tier === 'flagship' ? '#a3e635' : '#7dd3fc';
+      ctx.fillStyle = project.tier === 'flagship' ? '#fbbf24' : '#7dd3fc';
       ctx.font = `700 ${Math.floor(w * 0.022)}px monospace`;
       ctx.fillText(project.tier === 'flagship' ? 'FLAGSHIP SUITE' : 'LAB SYSTEM', pad, h - pad * 2.55);
 
@@ -1600,7 +1643,7 @@
       ctx.fillText(project.metrics[0], pad + 15, h - pad * 0.38);
 
       if (mode === 'orbit-card') {
-        ctx.strokeStyle = project.tier === 'flagship' ? 'rgba(163, 230, 53, 0.58)' : 'rgba(96, 165, 250, 0.44)';
+        ctx.strokeStyle = project.tier === 'flagship' ? 'rgba(251, 191, 36, 0.62)' : 'rgba(96, 165, 250, 0.44)';
         ctx.lineWidth = 4;
         ctx.beginPath(); ctx.roundRect(6, 6, w - 12, h - 12, 24); ctx.stroke();
       } else {
@@ -1724,25 +1767,39 @@
       ctx.fillStyle = '#111114';
       ctx.fillRect(-cw / 2 + pad, -ch / 2 + pad, cw - pad * 2, imgH);
       if (img && img.naturalWidth) {
+        ctx.filter = 'contrast(1.18) brightness(0.88) saturate(1.06)';
         drawCoverImage(ctx, img, -cw / 2 + pad, -ch / 2 + pad, cw - pad * 2, imgH, false);
+        ctx.filter = 'none';
       }
+      // Subtle crisp inner frame border so light-theme UIs & white certificates never bleed into the card
+      ctx.strokeStyle = darkTheme ? 'rgba(255,255,255,0.16)' : 'rgba(28,25,23,0.22)';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(-cw / 2 + pad, -ch / 2 + pad, cw - pad * 2, imgH);
       ctx.restore();
 
-      // Crisp title & caption below photo
-      ctx.fillStyle = darkTheme ? '#fafaf9' : '#1c1917';
-      ctx.font = '700 20px Inter, sans-serif';
-      ctx.fillText(title.slice(0, 26), -cw / 2 + pad + 4, ch / 2 - 30);
-      ctx.fillStyle = darkTheme ? '#d6d3d1' : '#57534e';
-      ctx.font = '500 14px monospace';
-      ctx.fillText(sub.slice(0, 34), -cw / 2 + pad + 4, ch / 2 - 10);
+      // High-contrast title & caption below photo (auto-fit so words never clip awkwardly)
+      const maxTw = cw - pad * 2 - 8;
+      ctx.fillStyle = darkTheme ? '#FFFFFF' : '#09090b';
+      let tFont = title.length > 24 ? 19 : 21;
+      ctx.font = `800 ${tFont}px Inter, sans-serif`;
+      let dispT = title;
+      while (dispT.length > 10 && ctx.measureText(dispT).width > maxTw) dispT = dispT.slice(0, -1);
+      if (dispT.length < title.length) dispT = dispT.trimEnd() + '…';
+      ctx.fillText(dispT, -cw / 2 + pad + 4, ch / 2 - 31);
+      ctx.fillStyle = darkTheme ? '#e7e5e4' : '#292524';
+      ctx.font = '700 14px monospace';
+      let dispS = sub;
+      while (dispS.length > 10 && ctx.measureText(dispS).width > maxTw) dispS = dispS.slice(0, -1);
+      if (dispS.length < sub.length) dispS = dispS.trimEnd() + '…';
+      ctx.fillText(dispS, -cw / 2 + pad + 4, ch / 2 - 10);
       ctx.restore();
     }
 
     function paintRealisticPaperBase(ctx, W, H, isLeft = true) {
       const base = ctx.createRadialGradient(W * (isLeft ? 0.45 : 0.55), H * 0.46, W * 0.12, W * 0.5, H * 0.5, W * 0.92);
-      base.addColorStop(0, '#efe8da');
-      base.addColorStop(0.7, '#e7decb');
-      base.addColorStop(1, '#dad0bb');
+      base.addColorStop(0, '#e3d9c6');
+      base.addColorStop(0.7, '#d9ceb8');
+      base.addColorStop(1, '#cbbda4');
       ctx.fillStyle = base;
       ctx.fillRect(0, 0, W, H);
 
@@ -1851,49 +1908,49 @@
           quote: p.metrics[0]
         };
 
-        // Editorial Story-Book Left Page
-        lctx.fillStyle = '#92400e'; lctx.font = '700 21px monospace';
+        // Editorial Story-Book Left Page (High-Contrast Archival Ink)
+        lctx.fillStyle = '#7c2d12'; lctx.font = '800 22px monospace';
         lctx.fillText(`${ch.chapter}  ·  ${p.title.toUpperCase()}`, 84, 108);
-        lctx.fillStyle = '#1c1917'; lctx.font = '800 66px Inter, sans-serif';
+        lctx.fillStyle = '#09090b'; lctx.font = '800 68px Inter, sans-serif';
         lctx.fillText(p.title, 84, 194);
-        lctx.fillStyle = '#57534e'; lctx.font = 'italic 600 27px Georgia, serif';
-        let y = wrapText(lctx, ch.kicker, 84, 248, W - 168, 36, 2);
+        lctx.fillStyle = '#292524'; lctx.font = 'italic 700 28px Georgia, serif';
+        let y = wrapText(lctx, ch.kicker, 84, 248, W - 168, 38, 2);
 
         // Warm editorial divider rule
-        lctx.fillStyle = p.accent || '#b45309';
-        lctx.fillRect(84, y + 12, 86, 4);
-        lctx.fillStyle = 'rgba(28,25,23,0.16)';
-        lctx.fillRect(178, y + 13, W - 274, 2);
+        lctx.fillStyle = p.accent || '#9a3412';
+        lctx.fillRect(84, y + 12, 92, 5);
+        lctx.fillStyle = 'rgba(9,9,11,0.28)';
+        lctx.fillRect(184, y + 14, W - 280, 2);
         y += 66;
 
-        // Story Paragraph 1
-        lctx.fillStyle = '#1c1917'; lctx.font = '400 27px Georgia, serif';
-        y = wrapText(lctx, ch.story1, 84, y, W - 168, 42, 6);
+        // Story Paragraph 1 (crisp dark ink, readable weight)
+        lctx.fillStyle = '#09090b'; lctx.font = '500 28px Inter, Georgia, sans-serif';
+        y = wrapText(lctx, ch.story1, 84, y, W - 168, 43, 6);
         y += 28;
 
         // Story Paragraph 2
-        lctx.fillStyle = '#292524'; lctx.font = '400 27px Georgia, serif';
-        y = wrapText(lctx, ch.story2, 84, y, W - 168, 42, 6);
+        lctx.fillStyle = '#18181b'; lctx.font = '500 28px Inter, Georgia, sans-serif';
+        y = wrapText(lctx, ch.story2, 84, y, W - 168, 43, 6);
         y += 38;
 
         // Pull-Quote Block
-        lctx.fillStyle = p.accent || '#b45309';
-        lctx.fillRect(84, y - 24, 6, 102);
-        lctx.fillStyle = '#1c1917'; lctx.font = 'italic 600 25px Georgia, serif';
-        y = wrapText(lctx, ch.quote, 114, y + 4, W - 204, 36, 3);
+        lctx.fillStyle = p.accent || '#9a3412';
+        lctx.fillRect(84, y - 24, 7, 106);
+        lctx.fillStyle = '#09090b'; lctx.font = 'italic 700 26px Georgia, serif';
+        y = wrapText(lctx, ch.quote, 114, y + 4, W - 204, 37, 3);
 
-        // Quiet Colophon Footer (Outcome + Stack)
-        lctx.strokeStyle = 'rgba(28,25,23,0.18)'; lctx.lineWidth = 1.5;
+        // High-Contrast Colophon Footer (Outcome + Stack)
+        lctx.strokeStyle = 'rgba(9,9,11,0.28)'; lctx.lineWidth = 2;
         lctx.beginPath(); lctx.moveTo(84, H - 178); lctx.lineTo(W - 96, H - 178); lctx.stroke();
-        lctx.fillStyle = '#92400e'; lctx.fillRect(84, H - 146, 8, 8);
-        lctx.font = '700 20px monospace';
-        lctx.fillText(p.metrics[0], 102, H - 134);
+        lctx.fillStyle = '#7c2d12'; lctx.fillRect(84, H - 146, 9, 9);
+        lctx.font = '800 21px monospace';
+        lctx.fillText(p.metrics[0], 104, H - 134);
         if (p.metrics[1]) {
-          lctx.fillStyle = '#78716c'; lctx.fillRect(84, H - 114, 7, 7);
-          lctx.fillStyle = '#44403c'; lctx.font = '600 18px monospace';
-          lctx.fillText(p.metrics[1], 102, H - 102);
+          lctx.fillStyle = '#292524'; lctx.fillRect(84, H - 114, 8, 8);
+          lctx.fillStyle = '#18181b'; lctx.font = '700 19px monospace';
+          lctx.fillText(p.metrics[1], 104, H - 102);
         }
-        lctx.fillStyle = '#78716c'; lctx.font = '600 17px monospace';
+        lctx.fillStyle = '#27272a'; lctx.font = '700 18px monospace';
         lctx.fillText(p.stack.join(' · '), 84, H - 62);
 
         // Preload ALL screens for this flagship so the MCU-style living cinema reel crossfades smoothly
@@ -1912,7 +1969,7 @@
           lctx.fillText('06 / THE LAB SCRAPBOOK', 68, 86);
           lctx.fillStyle = '#1c1917'; lctx.font = '800 54px Inter, sans-serif';
           lctx.fillText('Nine More Worlds.', 68, 152);
-          lctx.fillStyle = '#57534e'; lctx.font = 'italic 500 22px Georgia, serif';
+          lctx.fillStyle = '#1c1917'; lctx.font = 'italic 700 23px Georgia, serif';
           lctx.fillText('Quick experiments, civic tools, and late-night builds.', 68, 192);
 
           const leftCards = [
@@ -1978,7 +2035,7 @@
           lctx.fillText('07 / IN THE ARENA', 68, 86);
           lctx.fillStyle = '#1c1917'; lctx.font = '800 54px Inter, sans-serif';
           lctx.fillText('Off the Screen.', 68, 152);
-          lctx.fillStyle = '#57534e'; lctx.font = 'italic 500 22px Georgia, serif';
+          lctx.fillStyle = '#1c1917'; lctx.font = 'italic 700 23px Georgia, serif';
           lctx.fillText('Hackathon finals, live demos, and shipping in the real world.', 68, 192);
 
           const photoLayout = [
@@ -2000,7 +2057,7 @@
           lctx.fillText('FIELD EXPERIENCE · 2026', 96, 1014);
           lctx.fillStyle = '#1c1917'; lctx.font = '700 26px Inter, sans-serif';
           lctx.fillText('AI Engineer Intern @ Coding Blocks  ·  1M1B & IBM SkillsBuild', 96, 1058);
-          lctx.fillStyle = '#44403c'; lctx.font = '400 22px Georgia, serif';
+          lctx.fillStyle = '#09090b'; lctx.font = '500 23px Inter, sans-serif';
           wrapText(lctx, 'Built and shipped real production AI tools under tight memory budgets — from EcoSort AI on Render to applied GenAI pipelines.', 96, 1104, W - 192, 33, 3);
 
           // Right Page: Deep Warm Obsidian & Gold Museum Wall of Real Framed Certificates
@@ -2089,8 +2146,8 @@
       };
       drawHand((h / 12) * Math.PI * 2 - Math.PI / 2, 122, 11, '#ffffff');
       drawHand((m / 60) * Math.PI * 2 - Math.PI / 2, 174, 7, '#e4e4e7');
-      drawHand((s / 60) * Math.PI * 2 - Math.PI / 2, 192, 3.5, '#84CC16');
-      ctx.fillStyle = '#84CC16'; ctx.beginPath(); ctx.arc(256, 256, 12, 0, Math.PI * 2); ctx.fill();
+      drawHand((s / 60) * Math.PI * 2 - Math.PI / 2, 192, 3.5, '#f59e0b');
+      ctx.fillStyle = '#fbbf24'; ctx.beginPath(); ctx.arc(256, 256, 12, 0, Math.PI * 2); ctx.fill();
       watchTexture.needsUpdate = true;
 
       // Also update live IST clock inside Contact Modal
@@ -2124,7 +2181,7 @@
     renderer.shadowMap.enabled = !isSoftwareGL;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.18;
+    renderer.toneMappingExposure = 0.98;
     renderer.outputEncoding = THREE.sRGBEncoding;
     container.appendChild(renderer.domElement);
 
@@ -2162,14 +2219,14 @@
     const deskAmbient = new THREE.AmbientLight(0xffe6cc, 0.34);
     deskGroup.add(deskAmbient);
 
-    const deskSpot = new THREE.SpotLight(0xffd7a1, 3.2, 26, Math.PI / 3.0, 0.72, 1.05);
+    const deskSpot = new THREE.SpotLight(0xffd7a1, 1.95, 26, Math.PI / 2.8, 0.78, 1.05);
     deskSpot.position.set(0.4, 8.6, 1.9);
     deskSpot.castShadow = true;
     deskSpot.shadow.mapSize.set(1024, 1024);
     deskSpot.shadow.bias = -0.0004;
     deskGroup.add(deskSpot);
 
-    const deskWarmBounce = new THREE.PointLight(0xffa952, 0.55, 16);
+    const deskWarmBounce = new THREE.PointLight(0xffa952, 0.42, 16);
     deskWarmBounce.position.set(3.2, 2.4, 2.0);
     deskGroup.add(deskWarmBounce);
 
@@ -2275,20 +2332,20 @@
     const leftPageMat = new THREE.MeshStandardMaterial({
       map: initTex.left,
       bumpMap: paperMaps.bumpMap,
-      bumpScale: 0.0055,
+      bumpScale: 0.0042,
       roughnessMap: paperMaps.roughnessMap,
-      roughness: 0.94,
+      roughness: 0.97,
       metalness: 0.0,
-      envMapIntensity: 0.08
+      envMapIntensity: 0.03
     });
     const rightPageMat = new THREE.MeshStandardMaterial({
       map: initTex.right,
       bumpMap: paperMaps.bumpMap,
-      bumpScale: 0.0022,
+      bumpScale: 0.0018,
       roughnessMap: paperMaps.roughnessMap,
-      roughness: 0.90,
-      metalness: 0.01,
-      envMapIntensity: 0.14
+      roughness: 0.94,
+      metalness: 0.0,
+      envMapIntensity: 0.05
     });
 
     const pageSurfaceY = 0.032 + (PAGE_THICK - 0.02) + 0.006;
@@ -2314,8 +2371,8 @@
       [
         coverMatDark, coverMatDark,
         new THREE.MeshStandardMaterial({
-          map: buckramMaps.map, bumpMap: buckramMaps.bumpMap, bumpScale: 0.012,
-          roughness: 0.58, metalness: 0.18, envMapIntensity: 0.9
+          map: buckramMaps.map, bumpMap: buckramMaps.bumpMap, bumpScale: 0.014,
+          roughness: 0.76, metalness: 0.10, envMapIntensity: 0.32
         }),
         coverMatDark, coverMatDark, coverMatDark
       ]
@@ -2563,13 +2620,13 @@
 
     const globeInnerCore = new THREE.Mesh(
       new THREE.SphereGeometry(0.34, 32, 24),
-      new THREE.MeshBasicMaterial({ color: 0xa3e635, transparent: true, opacity: 0.85 })
+      new THREE.MeshBasicMaterial({ color: 0xfbbf24, transparent: true, opacity: 0.85 })
     );
     controlGlobeGroup.add(globeInnerCore);
 
     const gyroOuter = new THREE.Mesh(new THREE.TorusGeometry(1.26, 0.02, 16, 96), new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.88 }));
     controlGlobeGroup.add(gyroOuter);
-    const gyroInner = new THREE.Mesh(new THREE.TorusGeometry(1.02, 0.016, 16, 96), new THREE.MeshBasicMaterial({ color: 0xa3e635, transparent: true, opacity: 0.88 }));
+    const gyroInner = new THREE.Mesh(new THREE.TorusGeometry(1.02, 0.016, 16, 96), new THREE.MeshBasicMaterial({ color: 0xf59e0b, transparent: true, opacity: 0.88 }));
     controlGlobeGroup.add(gyroInner);
     const gyroMeridian = new THREE.Mesh(new THREE.TorusGeometry(0.86, 0.012, 16, 96), new THREE.MeshBasicMaterial({ color: 0xe0f2fe, transparent: true, opacity: 0.65 }));
     controlGlobeGroup.add(gyroMeridian);
@@ -3344,7 +3401,7 @@
       maximize2: '<svg class="w-3.5 h-3.5 shrink-0 inline-block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg>',
       chevronRight: '<svg class="w-3 h-3 text-zinc-500 shrink-0 inline-block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>',
       check: '<svg class="w-3.5 h-3.5 shrink-0 inline-block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>',
-      phone: '<svg class="w-3.5 h-3.5 text-lime-300 shrink-0 inline-block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>'
+      phone: '<svg class="w-3.5 h-3.5 text-amber-300 shrink-0 inline-block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>'
     };
 
     function openCaseStudy(idx) {
@@ -3362,7 +3419,7 @@
 
       const strip = document.getElementById('modal-gallery-strip');
       strip.innerHTML = screens.map((s, sIdx) => `
-        <button type="button" data-screen-idx="${sIdx}" class="modal-screen-thumb group relative shrink-0 w-44 sm:w-52 rounded-xl overflow-hidden border border-white/15 hover:border-lime-400/70 transition text-left bg-zinc-900">
+        <button type="button" data-screen-idx="${sIdx}" class="modal-screen-thumb group relative shrink-0 w-44 sm:w-52 rounded-xl overflow-hidden border border-white/15 hover:border-amber-400/70 transition text-left bg-zinc-900">
           <img src="${s.src}" alt="${s.label}" class="w-full h-24 sm:h-28 object-cover object-top group-hover:scale-105 transition duration-300" loading="lazy" />
           <div class="px-2.5 py-1.5 text-[10px] font-mono text-zinc-300 truncate bg-black/75">${s.label}</div>
         </button>
@@ -3384,7 +3441,7 @@
       document.getElementById('modal-stack').innerHTML = p.stack
         .map((s) => `<span class="px-2.5 py-1 rounded-full bg-blue-500/10 border border-blue-400/20 text-[11px] font-mono text-blue-200">${s}</span>`).join('');
       document.getElementById('modal-metrics').innerHTML = p.metrics
-        .map((m) => `<li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-lime-400 mt-1.5 shrink-0"></span><span>${m}</span></li>`).join('');
+        .map((m) => `<li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-400 mt-1.5 shrink-0"></span><span>${m}</span></li>`).join('');
 
       const liveBtn = document.getElementById('modal-live-link');
       if (p.liveUrl) { liveBtn.href = p.liveUrl; liveBtn.classList.remove('hidden'); liveBtn.classList.add('flex'); }
@@ -3405,26 +3462,26 @@
         const idx = PROJECTS.findIndex((x) => x.id === p.id);
         const heroSrc = p.screens?.[0]?.src || '';
         return `
-          <article data-proj-idx="${idx}" class="bento-card cursor-pointer glass-card hover:border-lime-400/45 rounded-2xl overflow-hidden flex flex-col justify-between transition group">
+          <article data-proj-idx="${idx}" class="bento-card cursor-pointer glass-card hover:border-amber-400/45 rounded-2xl overflow-hidden flex flex-col justify-between transition group">
             ${heroSrc ? `
               <div class="relative aspect-video w-full overflow-hidden bg-zinc-950 border-b border-white/10">
                 <img src="${heroSrc}" alt="${p.title}" loading="lazy" class="w-full h-full object-cover object-top group-hover:scale-[1.03] transition duration-500" />
-                <button type="button" data-float-proj="${idx}" title="Expand preview" class="bento-float-trigger absolute bottom-2.5 right-2.5 w-7 h-7 rounded-full glass-pill text-lime-300 hover:bg-white/20 flex items-center justify-center transition">${SVG_ICONS.maximize2}</button>
+                <button type="button" data-float-proj="${idx}" title="Expand preview" class="bento-float-trigger absolute bottom-2.5 right-2.5 w-7 h-7 rounded-full glass-pill text-amber-300 hover:bg-white/20 flex items-center justify-center transition">${SVG_ICONS.maximize2}</button>
               </div>
             ` : ''}
             <div class="p-5 flex-1 flex flex-col justify-between gap-4">
               <div>
                 <div class="flex items-center justify-between gap-2 mb-2">
-                  <span class="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full ${p.tier === 'flagship' ? 'bg-lime-400/15 text-lime-300' : 'bg-blue-500/15 text-blue-300'}">
+                  <span class="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full ${p.tier === 'flagship' ? 'bg-amber-400/15 text-amber-300' : 'bg-blue-500/15 text-blue-300'}">
                     ${p.tier === 'flagship' ? 'Flagship' : 'Lab System'}
                   </span>
                 </div>
-                <h3 class="text-lg font-semibold text-white group-hover:text-lime-300 transition">${p.title}</h3>
+                <h3 class="text-lg font-semibold text-white group-hover:text-amber-300 transition">${p.title}</h3>
                 <p class="text-xs text-zinc-400 mt-1">${p.category}</p>
                 <p class="text-xs text-zinc-300/90 mt-2.5 leading-relaxed line-clamp-2">${p.problem}</p>
               </div>
               <div>
-                <div class="text-[11px] font-mono text-lime-300/90 mb-2.5 truncate flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-lime-400 shrink-0"></span><span class="truncate">${p.metrics[0]}</span></div>
+                <div class="text-[11px] font-mono text-amber-300/90 mb-2.5 truncate flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0"></span><span class="truncate">${p.metrics[0]}</span></div>
                 <div class="flex flex-wrap gap-1">
                   ${p.stack.slice(0, 4).map((s) => `<span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/6 text-zinc-300">${s}</span>`).join('')}
                 </div>
@@ -3465,12 +3522,12 @@
       // Proof Photos Strip
       const proofEl = document.getElementById('bento-proof-photos');
       proofEl.innerHTML = PROOF_PHOTOS.map((ph, i) => `
-        <button type="button" data-proof-idx="${i}" class="proof-photo-btn group glass-card rounded-2xl overflow-hidden text-left hover:border-lime-400/50 transition">
+        <button type="button" data-proof-idx="${i}" class="proof-photo-btn group glass-card rounded-2xl overflow-hidden text-left hover:border-amber-400/50 transition">
           <div class="aspect-[4/3] w-full overflow-hidden bg-zinc-900">
             <img src="${ph.src}" alt="${ph.title}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
           </div>
           <div class="p-3">
-            <div class="text-xs font-semibold text-white truncate group-hover:text-lime-300 transition">${ph.title}</div>
+            <div class="text-xs font-semibold text-white truncate group-hover:text-amber-300 transition">${ph.title}</div>
             <div class="text-[10px] text-zinc-400 mt-0.5 truncate">${ph.sub}</div>
           </div>
         </button>
@@ -3482,22 +3539,22 @@
       });
 
       document.getElementById('bento-experience-list').innerHTML = EXPERIENCES.map((e) => `
-        <div class="border-l-2 border-lime-400/50 pl-4">
+        <div class="border-l-2 border-amber-400/50 pl-4">
           <div class="flex flex-wrap items-center justify-between gap-1">
             <h4 class="text-sm font-semibold text-white">${e.role}</h4>
             <span class="text-[11px] font-mono text-zinc-400">${e.period}</span>
           </div>
-          <div class="text-xs text-lime-300/90 mt-0.5">${e.organization}</div>
+          <div class="text-xs text-amber-300/90 mt-0.5">${e.organization}</div>
           <ul class="mt-2 space-y-1 text-xs text-zinc-300">${e.highlights.map((h) => `<li>• ${h}</li>`).join('')}</ul>
         </div>
       `).join('');
 
       document.getElementById('bento-certs-list').innerHTML = CERTIFICATES.map((c, idx) => `
-        <div data-cert-idx="${idx}" class="cert-card cursor-pointer p-3 rounded-xl bg-white/[0.03] border border-white/10 hover:border-lime-400/45 hover:bg-white/[0.06] transition flex flex-col justify-between gap-2 group">
+        <div data-cert-idx="${idx}" class="cert-card cursor-pointer p-3 rounded-xl bg-white/[0.03] border border-white/10 hover:border-amber-400/45 hover:bg-white/[0.06] transition flex flex-col justify-between gap-2 group">
           <div class="flex items-start gap-3">
             ${c.image ? `<img src="${c.image}" alt="${c.title}" class="w-14 h-10 rounded-lg object-cover border border-white/15 shrink-0" loading="lazy" />` : ''}
             <div class="min-w-0 flex-1">
-              <div class="text-xs font-semibold text-white group-hover:text-lime-300 transition truncate">${c.title}</div>
+              <div class="text-xs font-semibold text-white group-hover:text-amber-300 transition truncate">${c.title}</div>
               <div class="text-[11px] text-zinc-400 mt-0.5 truncate">${c.issuer} · ${c.date}</div>
               ${c.verifyUrl ? `<a href="${c.verifyUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="inline-flex items-center gap-1 mt-1 text-[11px] text-sky-300 hover:underline"><span>Verify</span>${SVG_ICONS.arrowUpRight}</a>` : ''}
             </div>
@@ -3518,10 +3575,10 @@
       });
 
       document.getElementById('contact-socials-list').innerHTML = DIRECT_CHANNELS.map((s) => `
-        <a href="${s.url}" target="_blank" rel="noopener noreferrer" class="group p-3 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/10 hover:border-lime-400/40 transition flex flex-col justify-between">
+        <a href="${s.url}" target="_blank" rel="noopener noreferrer" class="group p-3 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/10 hover:border-amber-400/40 transition flex flex-col justify-between">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold text-white group-hover:text-lime-300 transition">${s.label}</span>
-            <span class="text-zinc-500 group-hover:text-lime-300">${SVG_ICONS.arrowUpRight}</span>
+            <span class="text-xs font-semibold text-white group-hover:text-amber-300 transition">${s.label}</span>
+            <span class="text-zinc-500 group-hover:text-amber-300">${SVG_ICONS.arrowUpRight}</span>
           </div>
           <span class="text-[10px] text-zinc-400 mt-1 truncate">${s.desc}</span>
         </a>
@@ -3590,15 +3647,15 @@
         const data = await res.json();
         box.classList.remove('hidden');
         if (data.ok && data.tel) {
-          box.innerHTML = `<span class="font-mono text-lime-200">${data.display}</span><a href="${data.tel}" class="lime-cta px-3 py-1 rounded-lg text-[11px] inline-flex items-center gap-1"><span>Call Now</span>${SVG_ICONS.arrowUpRight}</a>`;
+          box.innerHTML = `<span class="font-mono text-amber-200">${data.display}</span><a href="${data.tel}" class="lime-cta px-3 py-1 rounded-lg text-[11px] inline-flex items-center gap-1"><span>Call Now</span>${SVG_ICONS.arrowUpRight}</a>`;
           btn.innerHTML = `${SVG_ICONS.check}<span>Phone Revealed</span>`;
         } else {
-          box.innerHTML = `<span class="text-zinc-300">${data.error || 'Number stays protected from bots — check Resume PDF or send Direct Ping below.'}</span><a href="/assets/Tanmay_Jain_Resume.pdf" target="_blank" rel="noopener noreferrer" class="text-lime-300 underline shrink-0 inline-flex items-center gap-1"><span>Resume</span>${SVG_ICONS.arrowUpRight}</a>`;
+          box.innerHTML = `<span class="text-zinc-300">${data.error || 'Number stays protected from bots — check Resume PDF or send Direct Ping below.'}</span><a href="/assets/Tanmay_Jain_Resume.pdf" target="_blank" rel="noopener noreferrer" class="text-amber-300 underline shrink-0 inline-flex items-center gap-1"><span>Resume</span>${SVG_ICONS.arrowUpRight}</a>`;
           btn.innerHTML = `${SVG_ICONS.phone}<span>See Resume / Ping Below</span>`;
         }
       } catch (_) {
         box.classList.remove('hidden');
-        box.innerHTML = `<span class="text-zinc-300">Could not reach reveal endpoint — send a Direct Ping or message on LinkedIn.</span><a href="/assets/Tanmay_Jain_Resume.pdf" target="_blank" rel="noopener noreferrer" class="text-lime-300 underline shrink-0 inline-flex items-center gap-1"><span>Resume</span>${SVG_ICONS.arrowUpRight}</a>`;
+        box.innerHTML = `<span class="text-zinc-300">Could not reach reveal endpoint — send a Direct Ping or message on LinkedIn.</span><a href="/assets/Tanmay_Jain_Resume.pdf" target="_blank" rel="noopener noreferrer" class="text-amber-300 underline shrink-0 inline-flex items-center gap-1"><span>Resume</span>${SVG_ICONS.arrowUpRight}</a>`;
         btn.innerHTML = `${SVG_ICONS.phone}<span>Click to Reveal Call Number</span>`;
       } finally {
         btn.disabled = false;
@@ -3629,7 +3686,7 @@
         });
         const data = await res.json();
         if (data.ok) {
-          statusEl.className = 'text-[11px] text-lime-300 flex items-center gap-1.5';
+          statusEl.className = 'text-[11px] text-amber-300 flex items-center gap-1.5';
           statusEl.innerHTML = `${SVG_ICONS.check}<span>Delivered directly via ${(data.channels || []).join(', ')}</span>`;
           document.getElementById('contact-note-input').value = '';
           updateMailtoLink();
@@ -3641,7 +3698,7 @@
           statusEl.innerHTML = `
             <div>${data.error || 'Instant relay is being paired — send right away with 1 click:'}</div>
             <div class="flex flex-wrap gap-2">
-              <a href="${gmailUrl}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-lime-400 text-zinc-950 font-semibold inline-flex items-center gap-1 hover:bg-lime-300 transition">
+              <a href="${gmailUrl}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-amber-400 text-zinc-950 font-semibold inline-flex items-center gap-1 hover:bg-amber-300 transition">
                 <span>Send via Pre-filled Gmail</span>${SVG_ICONS.arrowUpRight}
               </a>
               <button type="button" id="ping-linkedin-copy-btn" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/15 inline-flex items-center gap-1 transition">
@@ -3662,7 +3719,7 @@
         }
       } catch (_) {
         statusEl.className = 'text-[11px] text-amber-200 p-2.5 rounded-xl bg-amber-400/10 border border-amber-400/25 flex flex-wrap items-center justify-between gap-2';
-        statusEl.innerHTML = `<span>Could not reach alert relay — open pre-filled Gmail or message on LinkedIn:</span><a href="${buildGmailComposeUrl()}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-lime-400 text-zinc-950 font-semibold inline-flex items-center gap-1"><span>Open Gmail</span>${SVG_ICONS.arrowUpRight}</a>`;
+        statusEl.innerHTML = `<span>Could not reach alert relay — open pre-filled Gmail or message on LinkedIn:</span><a href="${buildGmailComposeUrl()}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-amber-400 text-zinc-950 font-semibold inline-flex items-center gap-1"><span>Open Gmail</span>${SVG_ICONS.arrowUpRight}</a>`;
       } finally {
         submitBtn.disabled = false;
         submitBtn.innerHTML = `<span>Send Direct Ping</span>${SVG_ICONS.arrowRight}`;
