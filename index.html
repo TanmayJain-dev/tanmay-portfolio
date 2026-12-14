@@ -224,7 +224,7 @@
   <section id="desk-hero-overlay" class="fixed left-5 right-5 sm:left-10 sm:right-auto top-20 sm:top-28 z-20 max-w-sm pointer-events-none fade-layer">
     <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full glass-pill text-[11px] text-zinc-300 mb-3">
       <span class="w-1.5 h-1.5 rounded-full bg-lime-400"></span>
-      <span>MAIT (GGSIPU) · 14 Deployed Systems</span>
+      <span>MAIT (GGSIPU) · Systems &amp; AI</span>
     </div>
     <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight text-white leading-[1.1] drop-shadow-[0_4px_24px_rgba(0,0,0,0.65)]">
       An interactive portfolio you can explore.
@@ -263,7 +263,7 @@
         Case Study
       </button>
       <button id="book-float-screen-btn" class="px-3 py-1.5 rounded-full text-xs bg-white/10 hover:bg-white/20 text-lime-300 font-medium transition whitespace-nowrap hidden">
-        4K View ⤢
+        Expand ⤢
       </button>
       <button id="book-to-orbit-btn" class="px-3 py-1.5 rounded-full text-xs bg-blue-600/85 hover:bg-blue-500 text-white font-medium transition whitespace-nowrap">
         Dive Into Orbit ✦
@@ -286,7 +286,7 @@
   <!-- REALM 2: ORBITAL CENTER INTRO -->
   <section id="orbit-center-overlay" class="fixed inset-0 z-20 flex flex-col items-center justify-center text-center px-6 pointer-events-none fade-layer fade-hidden">
     <div class="text-[11px] uppercase tracking-[0.24em] text-sky-300/90 font-medium mb-2">
-      14 Unique Systems · 3 R&amp;D Slots
+      Flagships &amp; Engineering Lab
     </div>
     <h2 class="text-3xl sm:text-5xl font-semibold tracking-tight text-white leading-tight drop-shadow-[0_8px_36px_rgba(37,99,235,0.65)]">
       I'm Tanmay.<br />
@@ -354,13 +354,13 @@
           </a>
           <div class="flex items-center gap-1 glass-pill p-1 rounded-full">
             <button data-filter="all" class="bento-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-white/15 text-white whitespace-nowrap">
-              All (14)
+              All
             </button>
             <button data-filter="flagship" class="bento-filter-btn px-3 py-1.5 rounded-full text-xs font-medium text-zinc-400 hover:text-white whitespace-nowrap">
-              Flagships (5)
+              Flagships
             </button>
             <button data-filter="lab" class="bento-filter-btn px-3 py-1.5 rounded-full text-xs font-medium text-zinc-400 hover:text-white whitespace-nowrap">
-              Lab Systems (9)
+              Lab Systems
             </button>
           </div>
         </div>
@@ -371,7 +371,7 @@
       <!-- Verified Stage & Competition Proof Photos -->
       <section class="mt-10">
         <div class="flex items-center justify-between gap-2 mb-3">
-          <h3 class="text-xs font-mono uppercase tracking-widest text-zinc-400">Proven Stage &amp; Hackathon Moments (Click any photo to float)</h3>
+          <h3 class="text-xs font-mono uppercase tracking-widest text-zinc-400">Stage &amp; Hackathon Moments</h3>
         </div>
         <div id="bento-proof-photos" class="grid grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
       </section>
@@ -392,14 +392,15 @@
   <!-- CASE STUDY DRAWER / MODAL -->
   <div id="case-study-modal" class="fixed inset-0 z-50 bg-black/82 backdrop-blur-md hidden items-center justify-center p-3 sm:p-6">
     <div class="glass-card rounded-2xl sm:rounded-3xl w-full max-w-5xl max-h-[92vh] overflow-y-auto custom-scroll shadow-2xl border border-white/15 relative">
-      <div class="relative h-64 sm:h-96 w-full overflow-hidden bg-zinc-950 group">
-        <img id="modal-hero-img" src="" alt="" class="w-full h-full object-cover object-top transition duration-500 group-hover:scale-[1.02] cursor-zoom-in" />
-        <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0a0b10] via-[#0a0b10]/30 to-black/35"></div>
+      <div class="relative aspect-video max-h-[54vh] w-full overflow-hidden bg-[#06080f] group">
+        <img id="modal-hero-img" src="" alt="" class="w-full h-full object-contain transition duration-500 group-hover:scale-[1.015] cursor-zoom-in" />
+        <div class="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#0a0b10] via-[#0a0b10]/65 to-transparent"></div>
+        <div class="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-black/55 to-transparent"></div>
 
         <div class="absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
           <span id="modal-tier-badge" class="px-3 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider glass-pill text-lime-300"></span>
           <div class="flex items-center gap-1.5">
-            <button id="modal-float-btn" title="Float Fullscreen Borderless" class="px-3 py-1.5 rounded-full glass-pill hover:bg-white/20 text-lime-300 text-[11px] font-medium transition">Float 4K ⤢</button>
+            <button id="modal-float-btn" title="Expand Fullscreen" class="px-3 py-1.5 rounded-full glass-pill hover:bg-white/20 text-lime-300 text-[11px] font-medium transition">Fullscreen ⤢</button>
             <button id="modal-prev-project" title="Previous Project" class="w-8 h-8 rounded-full glass-pill hover:bg-white/15 text-white flex items-center justify-center text-sm transition">←</button>
             <button id="modal-next-project" title="Next Project" class="w-8 h-8 rounded-full glass-pill hover:bg-white/15 text-white flex items-center justify-center text-sm transition">→</button>
             <button id="modal-close-btn" title="Close (Esc)" class="w-8 h-8 rounded-full glass-pill hover:bg-white/20 text-white flex items-center justify-center text-sm transition">✕</button>
@@ -411,14 +412,13 @@
             <h3 id="modal-title" class="text-2xl sm:text-4xl font-semibold text-white tracking-tight"></h3>
             <p id="modal-category" class="text-xs sm:text-sm text-sky-200/90 mt-1"></p>
           </div>
-          <span id="modal-wing-badge" class="text-[11px] font-mono text-zinc-300 glass-pill px-2.5 py-1 rounded-full self-start sm:self-auto"></span>
         </div>
       </div>
 
       <!-- Interactive Unique Screenshot Strip (Click any view to float framelessly) -->
       <div id="modal-gallery-wrap" class="px-5 sm:px-7 pt-4">
         <div class="flex items-center justify-between mb-2">
-          <span class="text-[10px] font-mono uppercase tracking-widest text-zinc-400">4K Views — Click any frame to float borderlessly</span>
+          <span class="text-[10px] font-mono uppercase tracking-widest text-zinc-400">Interface Views — Click any frame to expand</span>
         </div>
         <div id="modal-gallery-strip" class="flex gap-3 overflow-x-auto custom-scroll pb-2"></div>
       </div>
@@ -578,7 +578,7 @@
 
     const PROJECTS = [
       {
-        id: 'aegis', tier: 'flagship', wingLabel: 'North Wing',
+        id: 'aegis', tier: 'flagship',
         title: 'Aegis Command',
         category: 'Tactical Computer Vision & SIGINT Fusion',
         accent: '#ef4444', accent2: '#f59e0b', artStyle: 'radar',
@@ -595,7 +595,7 @@
         ]
       },
       {
-        id: 'brinelock', tier: 'flagship', wingLabel: 'North Wing',
+        id: 'brinelock', tier: 'flagship',
         title: 'BrineLock',
         category: 'Runtime Security & Rollback Gateway for AI Agents',
         accent: '#84cc16', accent2: '#10b981', artStyle: 'tunnel',
@@ -612,7 +612,7 @@
         ]
       },
       {
-        id: 'topos', tier: 'flagship', wingLabel: 'East Wing',
+        id: 'topos', tier: 'flagship',
         title: 'Topos AI',
         category: 'Sovereign Industrial P&ID & LOTO Engineering Workbench',
         accent: '#38bdf8', accent2: '#1d4ed8', artStyle: 'blueprint',
@@ -629,7 +629,7 @@
         ]
       },
       {
-        id: 'campusiq', tier: 'flagship', wingLabel: 'South Wing',
+        id: 'campusiq', tier: 'flagship',
         title: 'CampusIQ',
         category: 'GGSIPU Student Academic OS',
         accent: '#f59e0b', accent2: '#eab308', artStyle: 'grid',
@@ -646,7 +646,7 @@
         ]
       },
       {
-        id: 'koshpramaan', tier: 'flagship', wingLabel: 'West Wing',
+        id: 'koshpramaan', tier: 'flagship',
         title: 'KoshPramaan',
         category: 'AICTE Security Deposit & Living FDR Verification Portal',
         accent: '#d97706', accent2: '#fbbf24', artStyle: 'seal',
@@ -662,7 +662,7 @@
         ]
       },
       {
-        id: 'vendorshield', tier: 'lab', wingLabel: 'North Wing',
+        id: 'vendorshield', tier: 'lab',
         title: 'VendorShield AI',
         category: 'Automated Vendor Compliance & GSTIN Verification',
         accent: '#fb923c', accent2: '#ea580c', artStyle: 'ledger',
@@ -678,7 +678,7 @@
         ]
       },
       {
-        id: 'drainnet', tier: 'lab', wingLabel: 'North Wing',
+        id: 'drainnet', tier: 'lab',
         title: 'DrainNet',
         category: 'Urban Flood Readiness & Ward 14 Live Drain Telemetry',
         accent: '#06b6d4', accent2: '#0284c7', artStyle: 'waves',
@@ -693,7 +693,7 @@
         ]
       },
       {
-        id: 'satquery', tier: 'lab', wingLabel: 'East Wing',
+        id: 'satquery', tier: 'lab',
         title: 'SatQuery AI',
         category: 'SAR + Optical Remote Sensing Inspector',
         accent: '#60a5fa', accent2: '#2563eb', artStyle: 'orbit',
@@ -704,12 +704,11 @@
         liveUrl: 'https://satquery-engine.vercel.app',
         githubUrl: 'https://github.com/TanmayJain-dev/satquery-ai',
         screens: [
-          { src: '/assets/screens/lab/satquery_dark.webp', label: 'Sentinel-1A C-SAR River Corridor Analysis (Dark)' },
-          { src: '/assets/screens/lab/satquery_light.webp', label: 'Ingestion Studio (Light)' }
+          { src: '/assets/screens/lab/satquery_dark.webp', label: 'Sentinel-1A C-SAR River Corridor Analysis (Dark)' }
         ]
       },
       {
-        id: 'agora', tier: 'lab', wingLabel: 'East Wing',
+        id: 'agora', tier: 'lab',
         title: 'Agora AI',
         category: 'Serverless Gemini Dialectic & Fallacy Detection',
         accent: '#e2e8f0', accent2: '#94a3b8', artStyle: 'columns',
@@ -720,13 +719,13 @@
         liveUrl: 'https://agora-dialectic.vercel.app',
         githubUrl: 'https://github.com/TanmayJain-dev/Agora-AI_Debate_Assistant',
         screens: [
+          { src: '/assets/screens/lab/agora_debate_live.webp', label: 'Live Proposition & Rebuttal Arena' },
           { src: '/assets/screens/lab/agora_ink_dark.webp', label: 'Dialectical Broadsheet (Ink Dark)' },
-          { src: '/assets/screens/lab/agora_setup.webp', label: 'Editorial Bench Setup (Cream)' },
-          { src: '/assets/screens/lab/agora_debate_live.webp', label: 'Live Proposition & Rebuttal Arena' }
+          { src: '/assets/screens/lab/agora_setup.webp', label: 'Editorial Bench Setup (Cream)' }
         ]
       },
       {
-        id: 'arxiv-intel', tier: 'lab', wingLabel: 'East Wing',
+        id: 'arxiv-intel', tier: 'lab',
         title: 'ArXiv Paper Intelligence',
         category: '15,000-Paper FAISS Semantic Search & NLP RAG',
         accent: '#34d399', accent2: '#059669', artStyle: 'nodes',
@@ -741,7 +740,7 @@
         ]
       },
       {
-        id: 'calcmethods', tier: 'lab', wingLabel: 'South Wing',
+        id: 'calcmethods', tier: 'lab',
         title: 'CalcMethods Visual',
         category: '60fps Numerical Methods Studio + Solved IPU PYQs',
         accent: '#22d3ee', accent2: '#0891b2', artStyle: 'curve',
@@ -757,7 +756,7 @@
         ]
       },
       {
-        id: 'ecosort', tier: 'lab', wingLabel: 'South Wing',
+        id: 'ecosort', tier: 'lab',
         title: 'EcoSort AI',
         category: '1M1B & IBM SkillsBuild UN SDG Waste Engine',
         accent: '#4ade80', accent2: '#16a34a', artStyle: 'leaf',
@@ -772,7 +771,7 @@
         ]
       },
       {
-        id: 'equiwatch', tier: 'lab', wingLabel: 'West Wing',
+        id: 'equiwatch', tier: 'lab',
         title: 'EquiWatch',
         category: 'Blinder-Oaxaca Workplace Equity Audit',
         accent: '#f43f5e', accent2: '#be123c', artStyle: 'bars',
@@ -788,7 +787,7 @@
         ]
       },
       {
-        id: 'case-closed', tier: 'lab', wingLabel: 'West Wing',
+        id: 'case-closed', tier: 'lab',
         title: 'Case Closed',
         category: 'C++17 OOP Deterministic Mystery Engine + Web Edition',
         accent: '#f59e0b', accent2: '#52525b', artStyle: 'nodes',
@@ -848,9 +847,9 @@
     ];
 
     const DIRECT_CHANNELS = [
-      { label: 'GitHub', handle: 'TanmayJain-dev', desc: '14+ open-source repos', url: 'https://github.com/TanmayJain-dev' },
+      { label: 'GitHub', handle: 'TanmayJain-dev', desc: 'github.com/TanmayJain-dev', url: 'https://github.com/TanmayJain-dev' },
       { label: 'LinkedIn', handle: 'tanmay-jain-dev', desc: 'Direct message & profile', url: 'https://www.linkedin.com/in/tanmay-jain-dev/' },
-      { label: 'Resume PDF', handle: 'Tanmay_Jain_Resume.pdf', desc: '1-page Typst dossier', url: '/assets/Tanmay_Jain_Resume.pdf' }
+      { label: 'Resume PDF', handle: 'Tanmay_Jain_Resume.pdf', desc: 'View / Download PDF', url: '/assets/Tanmay_Jain_Resume.pdf' }
     ];
 
     // =========================================================================
@@ -1057,7 +1056,7 @@
       ctx.beginPath(); ctx.moveTo(0, -118); ctx.lineTo(0, 102); ctx.stroke();
       ctx.restore();
       const tex = new THREE.CanvasTexture(c);
-      tex.encoding = THREE.sRGBEncoding; tex.anisotropy = 8;
+      tex.encoding = THREE.sRGBEncoding; tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
       return tex;
     }
 
@@ -1079,7 +1078,7 @@
       ctx.fillStyle = '#71717a'; ctx.font = '400 22px Inter, sans-serif';
       ctx.fillText('Systems & AI Engineer · New Delhi', 54, 364);
       const tex = new THREE.CanvasTexture(c);
-      tex.encoding = THREE.sRGBEncoding; tex.anisotropy = 8;
+      tex.encoding = THREE.sRGBEncoding; tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
       return tex;
     }
 
@@ -1132,7 +1131,7 @@
 
       const tex = new THREE.CanvasTexture(c);
       tex.encoding = THREE.sRGBEncoding;
-      tex.anisotropy = 8;
+      tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
       return tex;
     }
 
@@ -1152,14 +1151,14 @@
       const cached = screenImgCache.get(src);
       if (cached) {
         if (cached.ready) return cached.img;
-        if (onReady) screenCallbacks.get(src)?.push(onReady);
+        if (onReady) { const arr = screenCallbacks.get(src); if (arr && !arr.includes(onReady)) arr.push(onReady); }
         return null;
       }
       const startLoad = () => {
         if (screenImgCache.has(src)) {
           const c = screenImgCache.get(src);
           if (c.ready && onReady) onReady();
-          else if (onReady) screenCallbacks.get(src)?.push(onReady);
+          else if (onReady) { const arr = screenCallbacks.get(src); if (arr && !arr.includes(onReady)) arr.push(onReady); }
           return;
         }
         const entry = { img: new Image(), ready: false };
@@ -1192,6 +1191,257 @@
       ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
     }
 
+    // =========================================================================
+    // MCU-STYLE LIVING CINEMA MONOGRAPH RIGHT-PAGE ENGINE (100% Full-Bleed Real UI)
+    // =========================================================================
+    function drawPanCover(ctx, img, w, h, zoom, panX, panY, alpha = 1) {
+      if (!img || !img.naturalWidth) return;
+      const iw = img.naturalWidth, ih = img.naturalHeight;
+      const targetRatio = w / h;
+      const imgRatio = iw / ih;
+      // Base cover crop, then zoom in slightly so we can pan smoothly across the full real UI
+      let baseW, baseH;
+      if (imgRatio > targetRatio) {
+        baseH = ih;
+        baseW = ih * targetRatio;
+      } else {
+        baseW = iw;
+        baseH = iw / targetRatio;
+      }
+      const sw = baseW / zoom;
+      const sh = baseH / zoom;
+      const maxX = Math.max(0, iw - sw);
+      const maxY = Math.max(0, ih - sh);
+      const sx = maxX * Math.max(0, Math.min(1, panX));
+      const sy = maxY * Math.max(0, Math.min(1, panY));
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.drawImage(img, sx, sy, sw, sh, 0, 0, w, h);
+      ctx.restore();
+    }
+
+    function drawLiveMonographRight(ctx, w, h, project, heroImg, t) {
+      // Collect all ready real screens for this project so the page plays like a real MCU flipbook-to-cinema reel
+      const screens = (project.screens || []).map((_, idx) => getProjectScreenByIdx(project, idx, null, false)).filter(Boolean);
+      const activeImgs = screens.length > 0 ? screens : (heroImg ? [heroImg] : []);
+
+      // 1. Deep cinema base
+      ctx.fillStyle = '#09090b';
+      ctx.fillRect(0, 0, w, h);
+
+      // 2. Full-bleed 100% page living footage: smooth Ken Burns pan + crossfade across real project screens
+      const sceneDur = 4.6;
+      const fadeDur = 0.85;
+      const count = activeImgs.length;
+      const rawScene = count > 1 ? (t / sceneDur) % count : 0;
+      const idxA = Math.floor(rawScene) % Math.max(1, count);
+      const idxB = (idxA + 1) % Math.max(1, count);
+      const localT = (rawScene - Math.floor(rawScene)) * sceneDur;
+      const fadeProg = count > 1 && localT > (sceneDur - fadeDur)
+        ? (localT - (sceneDur - fadeDur)) / fadeDur
+        : 0;
+      const smoothFade = fadeProg * fadeProg * (3 - 2 * fadeProg);
+
+      if (count > 0) {
+        // Scene A smooth camera glide across the full width of the real desktop UI
+        const pA = Math.min(1, localT / sceneDur);
+        const dirA = idxA % 2 === 0 ? 1 : -1;
+        const panXA = dirA === 1 ? 0.12 + pA * 0.76 : 0.88 - pA * 0.76;
+        const panYA = 0.35 + Math.sin(pA * Math.PI) * 0.18;
+        const zoomA = 1.04 + pA * 0.14;
+        drawPanCover(ctx, activeImgs[idxA], w, h, zoomA, panXA, panYA, 1);
+
+        if (smoothFade > 0.005 && activeImgs[idxB]) {
+          const dirB = idxB % 2 === 0 ? 1 : -1;
+          const panXB = dirB === 1 ? 0.12 : 0.88;
+          drawPanCover(ctx, activeImgs[idxB], w, h, 1.04, panXB, 0.35, smoothFade);
+        }
+      }
+
+      // 3. MCU Flipbook-to-Cinema Paper & Glossy Ink Sheen (unifies live footage with printed book page)
+      ctx.save();
+      // Subtle diagonal studio specular sweep moving gently across the page like an MCU title card
+      const sweepX = ((t * 145) % (w + 900)) - 450;
+      const sheen = ctx.createLinearGradient(sweepX, 0, sweepX + 340, h * 0.75);
+      sheen.addColorStop(0, 'rgba(255,255,255,0)');
+      sheen.addColorStop(0.5, 'rgba(255,250,240,0.09)');
+      sheen.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = sheen;
+      ctx.fillRect(0, 0, w, h);
+
+      // Subtle cinema vignette around edges so real UI pops with rich contrast
+      const topVig = ctx.createLinearGradient(0, 0, 0, 150);
+      topVig.addColorStop(0, 'rgba(5, 6, 10, 0.56)');
+      topVig.addColorStop(1, 'rgba(5, 6, 10, 0)');
+      ctx.fillStyle = topVig; ctx.fillRect(0, 0, w, 150);
+
+      const botVig = ctx.createLinearGradient(0, h - 250, 0, h);
+      botVig.addColorStop(0, 'rgba(5, 6, 10, 0)');
+      botVig.addColorStop(0.55, 'rgba(5, 6, 10, 0.68)');
+      botVig.addColorStop(1, 'rgba(5, 6, 10, 0.92)');
+      ctx.fillStyle = botVig; ctx.fillRect(0, h - 250, w, 250);
+      ctx.restore();
+
+      // 4. Authentic In-UI Living Micro-Activity (strictly native to each app — ZERO random bottom widgets!)
+      ctx.save();
+      if (project.id === 'aegis') {
+        // Real-time YOLOv8 optical target-lock reticles gliding smoothly over the live UAV feed
+        const targets = [
+          { x: w * 0.24 + Math.sin(t * 0.85) * 42, y: h * 0.42 + Math.cos(t * 0.7) * 22, bw: 158, bh: 96, tag: 'CONVOY-01', conf: (0.93 + Math.sin(t * 2.1) * 0.02).toFixed(2), col: '#a3e635' },
+          { x: w * 0.58 + Math.cos(t * 0.72) * 38, y: h * 0.34 + Math.sin(t * 0.95) * 26, bw: 142, bh: 88, tag: 'VEHICLE-04', conf: (0.88 + Math.cos(t * 1.9) * 0.02).toFixed(2), col: '#f59e0b' },
+          { x: w * 0.42 + Math.sin(t * 1.05 + 1.2) * 30, y: h * 0.58 + Math.cos(t * 0.85) * 18, bw: 124, bh: 74, tag: 'PERSONNEL', conf: (0.91 + Math.sin(t * 2.7) * 0.02).toFixed(2), col: '#38bdf8' }
+        ];
+        targets.forEach((tg) => {
+          const c = 18;
+          ctx.strokeStyle = tg.col; ctx.lineWidth = 3;
+          // Corner bracket reticles (authentic military optics HUD)
+          ctx.beginPath();
+          ctx.moveTo(tg.x, tg.y + c); ctx.lineTo(tg.x, tg.y); ctx.lineTo(tg.x + c, tg.y);
+          ctx.moveTo(tg.x + tg.bw - c, tg.y); ctx.lineTo(tg.x + tg.bw, tg.y); ctx.lineTo(tg.x + tg.bw, tg.y + c);
+          ctx.moveTo(tg.x, tg.y + tg.bh - c); ctx.lineTo(tg.x, tg.y + tg.bh); ctx.lineTo(tg.x + c, tg.y + tg.bh);
+          ctx.moveTo(tg.x + tg.bw - c, tg.y + tg.bh); ctx.lineTo(tg.x + tg.bw, tg.y + tg.bh); ctx.lineTo(tg.x + tg.bw, tg.y + tg.bh - c);
+          ctx.stroke();
+          // Subtle inner lock dot
+          ctx.fillStyle = tg.col;
+          ctx.beginPath(); ctx.arc(tg.x + tg.bw / 2, tg.y + tg.bh / 2, 3, 0, Math.PI * 2); ctx.fill();
+          // Compact detection chip
+          const lbl = `${tg.tag} · ${tg.conf}`;
+          ctx.font = '700 14px monospace';
+          const lw = ctx.measureText(lbl).width + 16;
+          ctx.fillStyle = 'rgba(7, 10, 16, 0.84)';
+          ctx.fillRect(tg.x, tg.y - 26, lw, 22);
+          ctx.fillStyle = tg.col;
+          ctx.fillText(lbl, tg.x + 8, tg.y - 10);
+        });
+        // Subtle optical scanline
+        const scanY = (t * 95) % (h - 140);
+        const scanG = ctx.createLinearGradient(0, scanY - 22, 0, scanY + 4);
+        scanG.addColorStop(0, 'rgba(163,230,53,0)');
+        scanG.addColorStop(1, 'rgba(163,230,53,0.16)');
+        ctx.fillStyle = scanG; ctx.fillRect(0, scanY - 22, w, 26);
+
+        // Live UAV timecode top-left
+        const sec = Math.floor(t) % 60, ms = Math.floor((t % 1) * 10);
+        const blink = Math.sin(t * 5) > 0;
+        ctx.fillStyle = 'rgba(7, 10, 16, 0.78)';
+        ctx.beginPath(); ctx.roundRect(36, 30, 316, 38, 19); ctx.fill();
+        ctx.fillStyle = blink ? '#ef4444' : 'rgba(239,68,68,0.3)';
+        ctx.beginPath(); ctx.arc(58, 49, 6, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#f8fafc'; ctx.font = '700 15px monospace';
+        ctx.fillText(`REC · 00:14:${String(sec).padStart(2,'0')}.${ms} · 40 TRACKS`, 74, 54);
+
+      } else if (project.id === 'topos') {
+        // Authentic CAD drafting crosshair & node inspection loupe gliding over the real P&ID schematic
+        const cx = w * 0.5 + Math.sin(t * 0.68) * (w * 0.24);
+        const cy = h * 0.48 + Math.cos(t * 0.54) * (h * 0.16);
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.35)'; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(cx, 0); ctx.lineTo(cx, h); ctx.moveTo(0, cy); ctx.lineTo(w, cy); ctx.stroke();
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.arc(cx, cy, 42, 0, Math.PI * 2); ctx.stroke();
+        ctx.fillStyle = 'rgba(7, 14, 28, 0.86)';
+        ctx.beginPath(); ctx.roundRect(cx + 52, cy - 22, 232, 34, 8); ctx.fill();
+        ctx.strokeStyle = 'rgba(56,189,248,0.6)'; ctx.lineWidth = 1.5; ctx.stroke();
+        ctx.fillStyle = '#7dd3fc'; ctx.font = '700 14px monospace';
+        const nodes = ['VALVE XV-22 · 0.96', 'PUMP P-104B · 0.98', 'REACTOR R-301 · 0.94'];
+        ctx.fillText(nodes[Math.floor(t / 2.2) % nodes.length], cx + 64, cy);
+
+      } else if (project.id === 'brinelock') {
+        // Subtle live cursor gliding over the real BrineLock UI + quiet gate status pill
+        const cx = w * 0.48 + Math.sin(t * 0.78) * 190;
+        const cy = h * 0.52 + Math.cos(t * 0.62) * 140;
+        const clickPulse = Math.max(0, Math.sin(t * 2.4));
+        if (clickPulse > 0.7) {
+          ctx.strokeStyle = `rgba(163, 230, 53, ${(1 - (clickPulse - 0.7) / 0.3).toFixed(2)})`;
+          ctx.lineWidth = 2.5;
+          ctx.beginPath(); ctx.arc(cx, cy, 12 + (clickPulse - 0.7) * 90, 0, Math.PI * 2); ctx.stroke();
+        }
+        ctx.fillStyle = '#ffffff'; ctx.strokeStyle = '#09090b'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + 18, cy + 12); ctx.lineTo(cx + 9, cy + 14); ctx.lineTo(cx + 5, cy + 23); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = 'rgba(7, 10, 16, 0.82)';
+        ctx.beginPath(); ctx.roundRect(36, 30, 290, 38, 19); ctx.fill();
+        ctx.fillStyle = '#a3e635'; ctx.beginPath(); ctx.arc(58, 49, 5.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#f8fafc'; ctx.font = '700 14px monospace';
+        ctx.fillText(`O-CAP GATE · ${(0.31 + Math.sin(t * 2) * 0.05).toFixed(2)}ms · OK`, 74, 54);
+
+      } else if (project.id === 'campusiq') {
+        // Subtle live pointer gliding smoothly over real CampusIQ dashboard & notice cards
+        const cx = w * 0.52 + Math.cos(t * 0.65) * 200;
+        const cy = h * 0.46 + Math.sin(t * 0.82) * 150;
+        ctx.strokeStyle = 'rgba(245, 158, 11, 0.42)'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(cx, cy, 20 + Math.sin(t * 3) * 4, 0, Math.PI * 2); ctx.stroke();
+        ctx.fillStyle = '#ffffff'; ctx.strokeStyle = '#09090b'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + 18, cy + 12); ctx.lineTo(cx + 9, cy + 14); ctx.lineTo(cx + 5, cy + 23); ctx.closePath(); ctx.fill(); ctx.stroke();
+
+      } else {
+        // KoshPramaan: subtle cryptographic verification highlight band gliding down the real FDR table
+        const rowY = 180 + ((t * 78) % (h - 420));
+        const band = ctx.createLinearGradient(0, rowY - 26, 0, rowY + 26);
+        band.addColorStop(0, 'rgba(245, 158, 11, 0)');
+        band.addColorStop(0.5, 'rgba(245, 158, 11, 0.16)');
+        band.addColorStop(1, 'rgba(245, 158, 11, 0)');
+        ctx.fillStyle = band; ctx.fillRect(0, rowY - 26, w, 52);
+        ctx.fillStyle = 'rgba(7, 10, 16, 0.82)';
+        ctx.beginPath(); ctx.roundRect(36, 30, 272, 38, 19); ctx.fill();
+        ctx.fillStyle = '#fbbf24'; ctx.beginPath(); ctx.arc(58, 49, 5.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#f8fafc'; ctx.font = '700 14px monospace';
+        ctx.fillText('SHA-256 CUSTODY · VERIFIED', 74, 54);
+      }
+      ctx.restore();
+
+      // 5. Minimal Cinema Film-Reel Footer & Progress Scrubber (unobtrusive, lets real UI own the page)
+      ctx.save();
+      const pad = 44;
+      const footY = h - 92;
+      ctx.fillStyle = '#FFFFFF'; ctx.font = '800 38px Inter, sans-serif';
+      ctx.fillText(project.title, pad, footY);
+      const sceneLabel = (project.screens?.[idxA]?.label || project.category).slice(0, 52);
+      ctx.fillStyle = 'rgba(226, 232, 240, 0.84)'; ctx.font = '500 18px Inter, sans-serif';
+      ctx.fillText(sceneLabel, pad, footY + 30);
+
+      // Right-aligned live reel indicator (e.g. "01 / 03")
+      ctx.textAlign = 'right';
+      ctx.fillStyle = 'rgba(255,255,255,0.75)'; ctx.font = '700 16px monospace';
+      ctx.fillText(`0${idxA + 1} / 0${Math.max(1, count)}`, w - pad, footY + 30);
+      ctx.textAlign = 'left';
+
+      // Crisp 3px cinema scrubber bar along bottom
+      const barY = h - 34;
+      const barW = w - pad * 2;
+      ctx.fillStyle = 'rgba(255,255,255,0.18)';
+      ctx.fillRect(pad, barY, barW, 3.5);
+      const totalProg = count > 1 ? ((idxA + (localT / sceneDur)) / count) : ((t % 6) / 6);
+      ctx.fillStyle = project.accent || '#f59e0b';
+      ctx.fillRect(pad, barY, barW * totalProg, 3.5);
+      ctx.restore();
+
+      // Subtle inner spine shadow so the living cinema sits physically inside the book crease
+      const sGrad = ctx.createLinearGradient(0, 0, 110, 0);
+      sGrad.addColorStop(0, 'rgba(0,0,0,0.48)'); sGrad.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = sGrad; ctx.fillRect(0, 0, 110, h);
+    }
+
+    function getProjectScreenByIdx(project, screenIdx, onReady, deferUntilOrbit = false) {
+      const src = project.screens?.[screenIdx]?.src;
+      if (!src) return null;
+      const cached = screenImgCache.get(src);
+      if (cached) {
+        if (cached.ready) return cached.img;
+        if (onReady) { const arr = screenCallbacks.get(src); if (arr && !arr.includes(onReady)) arr.push(onReady); }
+        return null;
+      }
+      const entry = { img: new Image(), ready: false };
+      screenImgCache.set(src, entry);
+      screenCallbacks.set(src, onReady ? [onReady] : []);
+      entry.img.onload = () => {
+        entry.ready = true;
+        const cbs = screenCallbacks.get(src) || [];
+        cbs.forEach((fn) => fn());
+        screenCallbacks.set(src, []);
+      };
+      entry.img.src = src;
+      return null;
+    }
+
     function drawProjectArt(ctx, w, h, project, mode = 'card', onAsyncImageReady = null, deferUntilOrbit = false) {
       ctx.clearRect(0, 0, w, h);
       ctx.save();
@@ -1200,24 +1450,28 @@
       }
 
       const grad = ctx.createLinearGradient(0, 0, w, h);
-      grad.addColorStop(0, '#050814'); grad.addColorStop(0.5, '#0b1429'); grad.addColorStop(1, '#04060d');
+      grad.addColorStop(0, '#070b15'); grad.addColorStop(0.5, '#0c1324'); grad.addColorStop(1, '#050810');
       ctx.fillStyle = grad; ctx.fillRect(0, 0, w, h);
 
       const heroImg = getProjectHeroImage(project, onAsyncImageReady, deferUntilOrbit);
       if (heroImg && mode !== 'hero') {
-        // Draw crisp real 4K screenshot filling upper stage + bottom legibility vignette
-        const imgH = mode === 'orbit-card' ? h * 0.66 : h * 0.62;
-        ctx.save();
-        const padX = mode === 'orbit-card' ? 16 : 42;
-        const topY = mode === 'orbit-card' ? 16 : 46;
-        ctx.beginPath(); ctx.roundRect(padX, topY, w - padX * 2, imgH, 16); ctx.clip();
-        drawCoverImage(ctx, heroImg, padX, topY, w - padX * 2, imgH, true);
-        ctx.restore();
-        const fade = ctx.createLinearGradient(0, topY + imgH * 0.45, 0, h);
-        fade.addColorStop(0, 'rgba(5, 8, 20, 0)');
-        fade.addColorStop(0.45, 'rgba(5, 8, 20, 0.88)');
-        fade.addColorStop(1, 'rgba(5, 8, 20, 0.98)');
-        ctx.fillStyle = fade; ctx.fillRect(0, 0, w, h);
+        if (mode === 'orbit-card') {
+          // Full-bleed crisp 16:10 real screenshot filling the 3D tile cleanly
+          ctx.save();
+          ctx.beginPath(); ctx.roundRect(6, 6, w - 12, h - 12, 24); ctx.clip();
+          drawCoverImage(ctx, heroImg, 6, 6, w - 12, h - 12, true);
+          const fade = ctx.createLinearGradient(0, h * 0.48, 0, h);
+          fade.addColorStop(0, 'rgba(5, 8, 20, 0)');
+          fade.addColorStop(0.45, 'rgba(5, 8, 20, 0.78)');
+          fade.addColorStop(1, 'rgba(5, 8, 20, 0.96)');
+          ctx.fillStyle = fade; ctx.fillRect(0, 0, w, h);
+          ctx.restore();
+        } else {
+          // Seamless full-bleed kinetic monograph page (drawn live every frame by drawLiveMonographRight)
+          drawLiveMonographRight(ctx, w, h, project, heroImg, performance.now() * 0.001);
+          ctx.restore();
+          return;
+        }
       } else {
         const rg1 = ctx.createRadialGradient(w * 0.72, h * 0.34, w * 0.02, w * 0.72, h * 0.34, w * 0.62);
         rg1.addColorStop(0, project.accent + '66'); rg1.addColorStop(0.45, project.accent2 + '26'); rg1.addColorStop(1, 'transparent');
@@ -1296,6 +1550,108 @@
     };
     portraitImg.src = PORTRAIT_SRC;
 
+    const STORY_CHAPTERS = {
+      aegis: {
+        chapter: 'CHAPTER 01',
+        kicker: 'Six thousand teams. One chaotic UAV feed.',
+        story1: 'In a live tactical room, operators drown in raw drone video and messy radio intercepts. Standard AI models guess when smoke or clutter hits the lens — and in high-stakes decisions, a confident hallucination is worse than silence.',
+        story2: 'Aegis Command was built to stay calm under fire: real-time YOLOv8 tracking fused with FAISS SIGINT retrieval and a deterministic fallback that refuses to fabricate what the camera cannot prove.',
+        quote: '“When an operator has three seconds to decide, an AI that guesses is worse than no AI at all.”'
+      },
+      brinelock: {
+        chapter: 'CHAPTER 02',
+        kicker: 'What if your coding agent goes rogue?',
+        story1: 'Autonomous AI agents are astonishingly fast — right up until one reads your .env file, pushes secrets, or drops a local database table while you grab coffee. Prompts alone are not a security boundary.',
+        story2: 'BrineLock sits between the agent and your machine: an Ed25519 capability gate running in under 0.4 milliseconds, isolating secrets and sandboxing writes with SQLite Copy-on-Write so any mistake undoes in one click.',
+        quote: '“Give AI agents real leverage — without handing them the keys to burn down your repo.”'
+      },
+      topos: {
+        chapter: 'CHAPTER 03',
+        kicker: 'Reading forty-year-old blueprints without guessing.',
+        story1: 'Industrial refineries and plants still run on decades-old Piping & Instrumentation Diagrams trapped in flat scans. Ask a generic vision model to trace a valve isolation path and it quietly invents pipes that do not exist.',
+        story2: 'Topos AI turns static CAD sheets into a verified NetworkX topology graph governed by strict Lockout-Tagout rules — automatically quarantining anything below 0.90 confidence for human review.',
+        quote: '“In industrial safety, 90% certainty is not an answer — it is a quarantine trigger.”'
+      },
+      campusiq: {
+        chapter: 'CHAPTER 04',
+        kicker: 'Born out of one too many broken college portals.',
+        story1: 'Every semester at GGSIPU meant hunting through dead PDF links for past papers, guessing whether skipping one lecture would drop you below 75%, and missing university circulars buried three clicks deep.',
+        story2: 'CampusIQ pulled the entire student workflow into one fast OS: 793+ indexed study materials, a safe-bunk attendance solver, an ExamWeb SGPA simulator, and an autonomous Notice Radar that watches for updates 24/7.',
+        quote: '“The best engineering projects start when you get tired of a broken workflow and fix it for everyone.”'
+      },
+      koshpramaan: {
+        chapter: 'CHAPTER 05',
+        kicker: 'Stopping forged Fixed Deposits before they clear.',
+        story1: 'Technical universities submit scanned Fixed Deposit Receipts to satisfy AICTE statutory norms — but a static PDF proves nothing if the deposit is forged or quietly liquidated the very next week.',
+        story2: 'KoshPramaan replaces paper trust with living cryptographic custody: strict Maker–Checker segregation, live bank attestation, and a SHA-256 tamper-evident ledger that surfaces decay in real time.',
+        quote: '“A scanned receipt is a snapshot of the past; a cryptographic ledger is proof of the present.”'
+      }
+    };
+
+    const STAGE_SCRAPBOOK = [
+      { src: '/assets/photos/dev2hack_award.webp', caption: 'Top 5 / 180+ · Dev2Hack @ Microsoft' },
+      { src: '/assets/photos/dev2hack_mic.webp', caption: 'Pitching live on stage' },
+      { src: '/assets/photos/maitron_podium.webp', caption: 'MAITRON Podium Finish' },
+      { src: '/assets/photos/maitron_team.webp', caption: 'Building with the team' }
+    ];
+
+    const miscImgCache = new Map();
+    function getMiscImg(src, onReady) {
+      if (!src) return null;
+      const c = miscImgCache.get(src);
+      if (c) {
+        if (c.ready) return c.img;
+        if (onReady && !c.cbs.includes(onReady)) c.cbs.push(onReady);
+        return null;
+      }
+      const entry = { img: new Image(), ready: false, cbs: onReady ? [onReady] : [] };
+      miscImgCache.set(src, entry);
+      entry.img.onload = () => {
+        entry.ready = true;
+        entry.cbs.forEach((fn) => fn());
+        entry.cbs = [];
+      };
+      entry.img.src = src;
+      return null;
+    }
+
+    function drawPolaroidCard(ctx, img, x, y, cw, ch, rotDeg, title, sub, darkTheme = false) {
+      ctx.save();
+      ctx.translate(x + cw / 2, y + ch / 2);
+      ctx.rotate((rotDeg * Math.PI) / 180);
+      // Soft physical drop shadow
+      ctx.shadowColor = darkTheme ? 'rgba(0,0,0,0.58)' : 'rgba(28,25,23,0.22)';
+      ctx.shadowBlur = 18;
+      ctx.shadowOffsetY = 8;
+      // Card frame
+      ctx.fillStyle = darkTheme ? '#221f1c' : '#faf7f2';
+      ctx.beginPath(); ctx.roundRect(-cw / 2, -ch / 2, cw, ch, 12); ctx.fill();
+      ctx.shadowColor = 'transparent';
+      ctx.strokeStyle = darkTheme ? 'rgba(251,191,36,0.28)' : 'rgba(28,25,23,0.14)';
+      ctx.lineWidth = 1.8; ctx.stroke();
+
+      // Inner photo area
+      const pad = 12;
+      const imgH = ch - 68;
+      ctx.save();
+      ctx.beginPath(); ctx.roundRect(-cw / 2 + pad, -ch / 2 + pad, cw - pad * 2, imgH, 8); ctx.clip();
+      ctx.fillStyle = '#111114';
+      ctx.fillRect(-cw / 2 + pad, -ch / 2 + pad, cw - pad * 2, imgH);
+      if (img && img.naturalWidth) {
+        drawCoverImage(ctx, img, -cw / 2 + pad, -ch / 2 + pad, cw - pad * 2, imgH, false);
+      }
+      ctx.restore();
+
+      // Crisp title & caption below photo
+      ctx.fillStyle = darkTheme ? '#fafaf9' : '#1c1917';
+      ctx.font = '700 20px Inter, sans-serif';
+      ctx.fillText(title.slice(0, 26), -cw / 2 + pad + 4, ch / 2 - 30);
+      ctx.fillStyle = darkTheme ? '#d6d3d1' : '#57534e';
+      ctx.font = '500 14px monospace';
+      ctx.fillText(sub.slice(0, 34), -cw / 2 + pad + 4, ch / 2 - 10);
+      ctx.restore();
+    }
+
     const spreadTextureCache = new Map();
     function getSpreadTextures(spreadIdx) {
       if (spreadTextureCache.has(spreadIdx)) return spreadTextureCache.get(spreadIdx);
@@ -1303,9 +1659,9 @@
       const W = 1024, H = 1280;
       const lc = document.createElement('canvas'); lc.width = W; lc.height = H;
       const lctx = lc.getContext('2d');
-      lctx.fillStyle = '#f6f3ec'; lctx.fillRect(0, 0, W, H);
+      lctx.fillStyle = '#eae3d6'; lctx.fillRect(0, 0, W, H);
       for (let i = 0; i < 1200; i++) {
-        lctx.fillStyle = `rgba(120, 108, 92, ${Math.random() * 0.03})`;
+        lctx.fillStyle = `rgba(110, 96, 78, ${Math.random() * 0.032})`;
         lctx.fillRect(Math.random() * W, Math.random() * H, 2, 2);
       }
 
@@ -1313,156 +1669,256 @@
       const rctx = rc.getContext('2d');
 
       if (spreadIdx === 0) {
-        lctx.fillStyle = '#3f3f46'; lctx.font = '600 22px monospace';
-        lctx.fillText('TANMAY JAIN · MONOGRAPH VOL. III', 84, 104);
-        lctx.fillStyle = '#09090b'; lctx.font = '700 68px Inter, sans-serif';
-        lctx.fillText('Contents', 84, 198);
+        lctx.fillStyle = '#78716c'; lctx.font = '700 21px monospace';
+        lctx.fillText('TANMAY JAIN · COLLECTOR MONOGRAPH', 84, 104);
+        lctx.fillStyle = '#1c1917'; lctx.font = '800 68px Inter, sans-serif';
+        lctx.fillText('Chapters', 84, 198);
         if (portraitReady) {
           lctx.save();
-          lctx.beginPath();
-          lctx.arc(W - 154, 146, 62, 0, Math.PI * 2);
-          lctx.closePath();
-          lctx.clip();
+          lctx.beginPath(); lctx.arc(W - 154, 146, 62, 0, Math.PI * 2); lctx.closePath(); lctx.clip();
           lctx.drawImage(portraitImg, W - 216, 84, 124, 124);
           lctx.restore();
-          lctx.strokeStyle = '#65a30d';
-          lctx.lineWidth = 4;
-          lctx.beginPath();
-          lctx.arc(W - 154, 146, 62, 0, Math.PI * 2);
-          lctx.stroke();
+          lctx.strokeStyle = '#b45309'; lctx.lineWidth = 3.5;
+          lctx.beginPath(); lctx.arc(W - 154, 146, 62, 0, Math.PI * 2); lctx.stroke();
         }
-        lctx.strokeStyle = 'rgba(0,0,0,0.16)'; lctx.lineWidth = 2;
+        lctx.strokeStyle = 'rgba(28,25,23,0.18)'; lctx.lineWidth = 2;
         lctx.beginPath(); lctx.moveTo(84, 236); lctx.lineTo(W - 96, 236); lctx.stroke();
 
-        lctx.fillStyle = '#65a30d'; lctx.font = '700 20px monospace';
-        lctx.fillText('FLAGSHIP SUITES', 84, 290);
-        let y = 344;
+        lctx.fillStyle = '#b45309'; lctx.font = '700 20px monospace';
+        lctx.fillText('FIVE FLAGSHIP STORIES', 84, 290);
+        let y = 348;
         PROJECTS.slice(0, 5).forEach((p, idx) => {
-          lctx.fillStyle = '#3f3f46'; lctx.font = '600 22px monospace'; lctx.fillText('0' + (idx + 1), 84, y);
-          lctx.fillStyle = '#09090b'; lctx.font = '600 29px Inter, sans-serif'; lctx.fillText(p.title, 150, y);
-          lctx.fillStyle = '#3f3f46'; lctx.font = '500 20px Inter, sans-serif'; lctx.fillText(p.wingLabel, W - 230, y);
+          lctx.fillStyle = '#78716c'; lctx.font = '700 23px monospace'; lctx.fillText('0' + (idx + 1), 84, y);
+          lctx.fillStyle = '#1c1917'; lctx.font = '700 30px Inter, sans-serif'; lctx.fillText(p.title, 150, y);
+          lctx.fillStyle = '#57534e'; lctx.font = '600 19px monospace'; lctx.fillText('Spread ' + (idx + 2), W - 210, y);
           y += 66;
         });
 
-        lctx.strokeStyle = 'rgba(0,0,0,0.14)';
+        lctx.strokeStyle = 'rgba(28,25,23,0.18)';
         lctx.beginPath(); lctx.moveTo(84, y + 10); lctx.lineTo(W - 96, y + 10); lctx.stroke();
         y += 58;
-        lctx.fillStyle = '#65a30d'; lctx.font = '700 20px monospace';
-        lctx.fillText('ARCHIVE & CREDENTIALS', 84, y);
+        lctx.fillStyle = '#b45309'; lctx.font = '700 20px monospace';
+        lctx.fillText('GALLERY & FINALE', 84, y);
         y += 54;
         [
-          ['06', 'Engineering Lab Index (9 Systems)', 'Spread 7'],
-          ['07', 'Internships & 6 Verified Honors', 'Spread 8'],
-          ['✦', '3D Orbital Archive Portal', 'Dive In']
+          ['06', 'The Lab Scrapbook', 'Spread 7'],
+          ['07', 'In the Arena & Trophy Wall', 'Spread 8'],
+          ['✦', 'Enter the 3D Orbital Archive', 'Dive In']
         ].forEach(([num, label, tag]) => {
-          lctx.fillStyle = '#4d7c0f'; lctx.font = '700 22px monospace'; lctx.fillText(num, 84, y);
-          lctx.fillStyle = '#09090b'; lctx.font = '600 26px Inter, sans-serif'; lctx.fillText(label, 150, y);
-          lctx.fillStyle = '#3f3f46'; lctx.font = '500 19px monospace'; lctx.fillText(tag, W - 230, y);
+          lctx.fillStyle = '#b45309'; lctx.font = '700 22px monospace'; lctx.fillText(num, 84, y);
+          lctx.fillStyle = '#1c1917'; lctx.font = '700 27px Inter, sans-serif'; lctx.fillText(label, 150, y);
+          lctx.fillStyle = '#57534e'; lctx.font = '600 19px monospace'; lctx.fillText(tag, W - 210, y);
           y += 58;
         });
-        lctx.fillStyle = '#3f3f46'; lctx.font = '500 20px monospace';
+        lctx.fillStyle = '#44403c'; lctx.font = '600 20px monospace';
         lctx.fillText('B.Tech CSE · MAIT (GGSIPU) · CGPA 9.16', 84, H - 84);
 
+        // MCU-style dramatic opening cover plate on Spread 0 right page
         drawProjectArt(rctx, W, H, PROJECTS[0], 'hero');
-        rctx.fillStyle = '#a3e635'; rctx.font = '600 24px monospace';
-        rctx.fillText('SYSTEMS & AI ENGINEERING', 84, 136);
-        rctx.fillStyle = '#FFFFFF'; rctx.font = '700 88px Inter, sans-serif';
+        rctx.fillStyle = '#fbbf24'; rctx.font = '700 22px monospace';
+        rctx.fillText('SYSTEMS & AI MONOGRAPH', 84, 136);
+        rctx.fillStyle = '#FFFFFF'; rctx.font = '800 88px Inter, sans-serif';
         rctx.fillText('Build with', 84, H - 295);
-        rctx.fillStyle = '#a3e635';
+        rctx.fillStyle = '#fbbf24';
         rctx.fillText('Precision.', 84, H - 196);
-        rctx.fillStyle = 'rgba(255,255,255,0.82)'; rctx.font = '400 28px Inter, sans-serif';
+        rctx.fillStyle = 'rgba(255,255,255,0.84)'; rctx.font = '400 27px Inter, sans-serif';
         wrapText(rctx, PROFILE.headline, 84, H - 146, W - 168, 36, 3);
 
       } else if (spreadIdx >= 1 && spreadIdx <= 5) {
         const p = PROJECTS[spreadIdx - 1];
-        lctx.fillStyle = '#4d7c0f'; lctx.font = '700 22px monospace';
-        lctx.fillText(`0${spreadIdx} / FLAGSHIP · ${p.wingLabel.toUpperCase()}`, 84, 108);
-        lctx.fillStyle = '#09090b'; lctx.font = '700 62px Inter, sans-serif';
-        lctx.fillText(p.title, 84, 192);
-        lctx.fillStyle = '#3f3f46'; lctx.font = '500 27px Inter, sans-serif';
-        let y = wrapText(lctx, p.category, 84, 248, W - 168, 36, 2);
-        lctx.strokeStyle = 'rgba(0,0,0,0.16)'; lctx.lineWidth = 2;
-        lctx.beginPath(); lctx.moveTo(84, y + 14); lctx.lineTo(W - 96, y + 14); lctx.stroke();
-        y += 60;
-        lctx.fillStyle = '#3f3f46'; lctx.font = '700 19px monospace'; lctx.fillText('THE PROBLEM', 84, y);
-        y += 38;
-        lctx.fillStyle = '#18181b'; lctx.font = '400 26px Inter, sans-serif';
-        y = wrapText(lctx, p.problem, 84, y, W - 168, 38, 5);
+        const ch = STORY_CHAPTERS[p.id] || {
+          chapter: `CHAPTER 0${spreadIdx}`,
+          kicker: p.category,
+          story1: p.problem,
+          story2: p.pipeline.join(' → '),
+          quote: p.metrics[0]
+        };
+
+        // Editorial Story-Book Left Page
+        lctx.fillStyle = '#92400e'; lctx.font = '700 21px monospace';
+        lctx.fillText(`${ch.chapter}  ·  ${p.title.toUpperCase()}`, 84, 108);
+        lctx.fillStyle = '#1c1917'; lctx.font = '800 66px Inter, sans-serif';
+        lctx.fillText(p.title, 84, 194);
+        lctx.fillStyle = '#57534e'; lctx.font = 'italic 600 27px Georgia, serif';
+        let y = wrapText(lctx, ch.kicker, 84, 248, W - 168, 36, 2);
+
+        // Warm editorial divider rule
+        lctx.fillStyle = p.accent || '#b45309';
+        lctx.fillRect(84, y + 12, 86, 4);
+        lctx.fillStyle = 'rgba(28,25,23,0.16)';
+        lctx.fillRect(178, y + 13, W - 274, 2);
+        y += 66;
+
+        // Story Paragraph 1
+        lctx.fillStyle = '#1c1917'; lctx.font = '400 27px Georgia, serif';
+        y = wrapText(lctx, ch.story1, 84, y, W - 168, 42, 6);
         y += 28;
-        lctx.fillStyle = '#3f3f46'; lctx.font = '700 19px monospace'; lctx.fillText('DETERMINISTIC PIPELINE', 84, y);
-        y += 42;
-        p.pipeline.forEach((step, idx) => {
-          lctx.fillStyle = '#09090b'; lctx.font = '600 24px Inter, sans-serif';
-          lctx.fillText(`${idx + 1}.  ${step}`, 84, y); y += 42;
-        });
-        y += 22;
-        lctx.fillStyle = '#3f3f46'; lctx.font = '700 19px monospace'; lctx.fillText('VERIFIED PROOF', 84, y);
+
+        // Story Paragraph 2
+        lctx.fillStyle = '#292524'; lctx.font = '400 27px Georgia, serif';
+        y = wrapText(lctx, ch.story2, 84, y, W - 168, 42, 6);
         y += 38;
-        p.metrics.forEach((m) => {
-          lctx.fillStyle = '#365314'; lctx.font = '600 22px monospace';
-          y = wrapText(lctx, '▸ ' + m, 84, y, W - 168, 32, 2); y += 8;
-        });
-        lctx.fillStyle = '#3f3f46'; lctx.font = '500 19px monospace';
-        lctx.fillText(p.stack.join(' · '), 84, H - 72);
-        drawProjectArt(rctx, W, H, p, 'card', () => {
-          drawProjectArt(rctx, W, H, p, 'card');
-          const sGradR2 = rctx.createLinearGradient(0, 0, 110, 0);
-          sGradR2.addColorStop(0, 'rgba(0,0,0,0.42)'); sGradR2.addColorStop(1, 'rgba(0,0,0,0)');
-          rctx.fillStyle = sGradR2; rctx.fillRect(0, 0, 110, H);
+
+        // Pull-Quote Block
+        lctx.fillStyle = p.accent || '#b45309';
+        lctx.fillRect(84, y - 24, 6, 102);
+        lctx.fillStyle = '#1c1917'; lctx.font = 'italic 600 25px Georgia, serif';
+        y = wrapText(lctx, ch.quote, 114, y + 4, W - 204, 36, 3);
+
+        // Quiet Colophon Footer (Outcome + Stack)
+        lctx.strokeStyle = 'rgba(28,25,23,0.18)'; lctx.lineWidth = 1.5;
+        lctx.beginPath(); lctx.moveTo(84, H - 178); lctx.lineTo(W - 96, H - 178); lctx.stroke();
+        lctx.fillStyle = '#92400e'; lctx.font = '700 20px monospace';
+        lctx.fillText('▸ ' + p.metrics[0], 84, H - 134);
+        if (p.metrics[1]) {
+          lctx.fillStyle = '#44403c'; lctx.font = '600 18px monospace';
+          lctx.fillText('▸ ' + p.metrics[1], 84, H - 102);
+        }
+        lctx.fillStyle = '#78716c'; lctx.font = '600 17px monospace';
+        lctx.fillText(p.stack.join(' · '), 84, H - 62);
+
+        // Preload ALL screens for this flagship so the MCU-style living cinema reel crossfades smoothly
+        const redrawRight = () => {
+          drawProjectArt(rctx, W, H, p, 'card', redrawRight);
           rightTex.needsUpdate = true;
-        });
+        };
+        (p.screens || []).forEach((_, sIdx) => getProjectScreenByIdx(p, sIdx, redrawRight, false));
+        drawProjectArt(rctx, W, H, p, 'card', redrawRight);
 
       } else if (spreadIdx === 6) {
-        lctx.fillStyle = '#4d7c0f'; lctx.font = '700 22px monospace';
-        lctx.fillText('06 / ENGINEERING LAB ARCHIVE', 84, 108);
-        lctx.fillStyle = '#09090b'; lctx.font = '700 58px Inter, sans-serif';
-        lctx.fillText('Lab Systems (06–14)', 84, 186);
-        let y = 266;
-        PROJECTS.slice(5, 10).forEach((p, idx) => {
-          lctx.fillStyle = '#09090b'; lctx.font = '700 29px Inter, sans-serif'; lctx.fillText(`${idx + 6}. ${p.title}`, 84, y);
-          lctx.fillStyle = '#3f3f46'; lctx.font = '400 22px Inter, sans-serif'; lctx.fillText(p.category.slice(0, 48), 84, y + 34);
-          lctx.fillStyle = '#4d7c0f'; lctx.font = '600 19px monospace'; lctx.fillText('▸ ' + p.metrics[0], 84, y + 68);
-          y += 168;
-        });
-        rctx.fillStyle = '#0a0c12'; rctx.fillRect(0, 0, W, H);
-        rctx.fillStyle = '#a3e635'; rctx.font = '700 22px monospace'; rctx.fillText('CONTINUED · SYSTEMS 11–14', 84, 108);
-        let ry = 200;
-        PROJECTS.slice(10, 14).forEach((p, idx) => {
-          rctx.fillStyle = 'rgba(255,255,255,0.05)';
-          rctx.beginPath(); rctx.roundRect(74, ry - 42, W - 148, 178, 20); rctx.fill();
-          rctx.strokeStyle = 'rgba(255,255,255,0.12)'; rctx.lineWidth = 2; rctx.stroke();
-          rctx.fillStyle = '#FFFFFF'; rctx.font = '700 31px Inter, sans-serif'; rctx.fillText(`${idx + 11}. ${p.title}`, 106, ry + 10);
-          rctx.fillStyle = '#a1a1aa'; rctx.font = '400 22px Inter, sans-serif'; rctx.fillText(p.category.slice(0, 46), 106, ry + 50);
-          rctx.fillStyle = '#a3e635'; rctx.font = '600 19px monospace'; rctx.fillText('▸ ' + p.metrics[0], 106, ry + 94);
-          ry += 220;
-        });
-        rctx.fillStyle = '#7dd3fc'; rctx.font = '600 22px monospace';
-        rctx.fillText('CLICK "DIVE INTO ORBIT ✦" TO ENTER 3D ARCHIVE', 84, H - 84);
-      } else {
-        lctx.fillStyle = '#4d7c0f'; lctx.font = '700 22px monospace'; lctx.fillText('07 / EXPERIENCE', 84, 108);
-        lctx.fillStyle = '#09090b'; lctx.font = '700 58px Inter, sans-serif'; lctx.fillText('Internships', 84, 186);
-        let y = 280;
-        EXPERIENCES.forEach((exp) => {
-          lctx.fillStyle = '#09090b'; lctx.font = '700 32px Inter, sans-serif'; lctx.fillText(exp.role, 84, y);
-          lctx.fillStyle = '#4d7c0f'; lctx.font = '600 23px monospace'; lctx.fillText(`${exp.organization} · ${exp.period}`, 84, y + 42);
-          let hy = y + 92;
-          exp.highlights.forEach((hl) => {
-            lctx.fillStyle = '#27272a'; lctx.font = '400 24px Inter, sans-serif';
-            hy = wrapText(lctx, '• ' + hl, 84, hy, W - 168, 36, 4); hy += 14;
+        // SPREAD 6: THE LAB SCRAPBOOK (Fun tactile visual gallery — NO boring text list, NO green theme!)
+        const redrawSpread6 = () => {
+          // Left Page: Warm Studio Cork/Ivory Gallery Board with 5 tilted real Lab screenshots
+          lctx.fillStyle = '#ece5d8'; lctx.fillRect(0, 0, W, H);
+          lctx.fillStyle = '#92400e'; lctx.font = '700 20px monospace';
+          lctx.fillText('06 / THE LAB SCRAPBOOK', 68, 86);
+          lctx.fillStyle = '#1c1917'; lctx.font = '800 54px Inter, sans-serif';
+          lctx.fillText('Nine More Worlds.', 68, 152);
+          lctx.fillStyle = '#57534e'; lctx.font = 'italic 500 22px Georgia, serif';
+          lctx.fillText('Quick experiments, civic tools, and late-night builds.', 68, 192);
+
+          const leftCards = [
+            { p: PROJECTS[5], x: 56,  y: 230, w: 430, h: 300, r: -1.8 },
+            { p: PROJECTS[6], x: 520, y: 242, w: 430, h: 300, r: 1.6 },
+            { p: PROJECTS[7], x: 64,  y: 562, w: 430, h: 300, r: 1.4 },
+            { p: PROJECTS[8], x: 516, y: 574, w: 430, h: 300, r: -1.5 },
+            { p: PROJECTS[9], x: 256, y: 904, w: 496, h: 312, r: 0.7 }
+          ];
+          leftCards.forEach((c) => {
+            const img = getProjectHeroImage(c.p, redrawSpread6, false);
+            drawPolaroidCard(lctx, img, c.x, c.y, c.w, c.h, c.r, c.p.title, c.p.category, false);
           });
-          y = hy + 48;
-        });
-        rctx.fillStyle = '#0a0c12'; rctx.fillRect(0, 0, W, H);
-        rctx.fillStyle = '#a3e635'; rctx.font = '700 22px monospace'; rctx.fillText('VERIFIED HONORS & CREDENTIALS', 84, 108);
-        rctx.fillStyle = '#FFFFFF'; rctx.font = '700 54px Inter, sans-serif'; rctx.fillText('6 Certificates', 84, 182);
-        let cy = 272;
-        CERTIFICATES.forEach((c) => {
-          rctx.fillStyle = 'rgba(255,255,255,0.05)';
-          rctx.beginPath(); rctx.roundRect(74, cy - 36, W - 148, 126, 18); rctx.fill();
-          rctx.fillStyle = '#FFFFFF'; rctx.font = '700 27px Inter, sans-serif'; rctx.fillText(c.title, 106, cy + 12);
-          rctx.fillStyle = '#a1a1aa'; rctx.font = '400 21px Inter, sans-serif'; rctx.fillText(`${c.issuer} · ${c.date}`, 106, cy + 52);
-          cy += 154;
-        });
+
+          // Right Page: Deep Warm Charcoal & Champagne Gold Studio Board (NO green!)
+          const rbg = rctx.createLinearGradient(0, 0, W, H);
+          rbg.addColorStop(0, '#181512'); rbg.addColorStop(1, '#0e0c0a');
+          rctx.fillStyle = rbg; rctx.fillRect(0, 0, W, H);
+          rctx.fillStyle = '#fbbf24'; rctx.font = '700 20px monospace';
+          rctx.fillText('STUDIO CONTACT SHEET · CONTINUED', 68, 86);
+          rctx.fillStyle = '#fafaf9'; rctx.font = '800 46px Inter, sans-serif';
+          rctx.fillText('From Civic AI to Forensics', 68, 146);
+
+          const rightCards = [
+            { p: PROJECTS[10], x: 64,  y: 196, w: 430, h: 318, r: -1.6 },
+            { p: PROJECTS[11], x: 522, y: 210, w: 430, h: 318, r: 1.8 },
+            { p: PROJECTS[12], x: 68,  y: 552, w: 430, h: 318, r: 1.3 },
+            { p: PROJECTS[13], x: 518, y: 564, w: 430, h: 318, r: -1.7 }
+          ];
+          rightCards.forEach((c) => {
+            const img = getProjectHeroImage(c.p, redrawSpread6, false);
+            drawPolaroidCard(rctx, img, c.x, c.y, c.w, c.h, c.r, c.p.title, c.p.category, true);
+          });
+
+          // Fun inviting portal callout card at bottom right (warm gold & cobalt, NOT green)
+          rctx.fillStyle = 'rgba(251, 191, 36, 0.10)';
+          rctx.strokeStyle = 'rgba(251, 191, 36, 0.55)'; rctx.lineWidth = 2;
+          rctx.beginPath(); rctx.roundRect(68, 940, W - 136, 250, 22); rctx.fill(); rctx.stroke();
+          rctx.fillStyle = '#fbbf24'; rctx.font = '700 20px monospace';
+          rctx.fillText('✦ READY TO EXPLORE ALL 14 IN 3D?', 108, 1006);
+          rctx.fillStyle = '#ffffff'; rctx.font = '800 40px Inter, sans-serif';
+          rctx.fillText('Dive Into the Orbital Archive', 108, 1066);
+          rctx.fillStyle = '#d6d3d1'; rctx.font = '400 22px Inter, sans-serif';
+          rctx.fillText('Tap "Dive Into Orbit ✦" below to step inside the 360° gallery.', 108, 1118);
+
+          const sGradL6 = lctx.createLinearGradient(W - 120, 0, W, 0);
+          sGradL6.addColorStop(0, 'rgba(0,0,0,0)'); sGradL6.addColorStop(1, 'rgba(0,0,0,0.34)');
+          lctx.fillStyle = sGradL6; lctx.fillRect(W - 120, 0, 120, H);
+          const sGradR6 = rctx.createLinearGradient(0, 0, 110, 0);
+          sGradR6.addColorStop(0, 'rgba(0,0,0,0.44)'); sGradR6.addColorStop(1, 'rgba(0,0,0,0)');
+          rctx.fillStyle = sGradR6; rctx.fillRect(0, 0, 110, H);
+          if (leftTex) leftTex.needsUpdate = true;
+          if (rightTex) rightTex.needsUpdate = true;
+        };
+        var leftTex = null, rightTex = null;
+        redrawSpread6();
+
+      } else {
+        // SPREAD 7: IN THE ARENA & TROPHY WALL (Candid Stage Photos + Framed Real Certificates — NO boring list, NO green!)
+        const redrawSpread7 = () => {
+          // Left Page: Warm Editorial Photo-Journal
+          lctx.fillStyle = '#ece5d8'; lctx.fillRect(0, 0, W, H);
+          lctx.fillStyle = '#92400e'; lctx.font = '700 20px monospace';
+          lctx.fillText('07 / IN THE ARENA', 68, 86);
+          lctx.fillStyle = '#1c1917'; lctx.font = '800 54px Inter, sans-serif';
+          lctx.fillText('Off the Screen.', 68, 152);
+          lctx.fillStyle = '#57534e'; lctx.font = 'italic 500 22px Georgia, serif';
+          lctx.fillText('Hackathon finals, live demos, and shipping in the real world.', 68, 192);
+
+          const photoLayout = [
+            { item: STAGE_SCRAPBOOK[0], x: 60,  y: 230, w: 432, h: 332, r: -1.8 },
+            { item: STAGE_SCRAPBOOK[1], x: 518, y: 244, w: 432, h: 332, r: 1.7 },
+            { item: STAGE_SCRAPBOOK[2], x: 66,  y: 590, w: 432, h: 332, r: 1.5 },
+            { item: STAGE_SCRAPBOOK[3], x: 516, y: 604, w: 432, h: 332, r: -1.4 }
+          ];
+          photoLayout.forEach((pl) => {
+            const img = getMiscImg(pl.item.src, redrawSpread7);
+            drawPolaroidCard(lctx, img, pl.x, pl.y, pl.w, pl.h, pl.r, pl.item.caption, 'LIVE STAGE CAPTURE', false);
+          });
+
+          // Warm editorial internship story card at bottom of left page (NOT a bullet list!)
+          lctx.fillStyle = '#f8f4ec';
+          lctx.strokeStyle = 'rgba(146,64,14,0.28)'; lctx.lineWidth = 2;
+          lctx.beginPath(); lctx.roundRect(64, 968, W - 128, 242, 18); lctx.fill(); lctx.stroke();
+          lctx.fillStyle = '#92400e'; lctx.font = '700 18px monospace';
+          lctx.fillText('FIELD EXPERIENCE · 2026', 96, 1014);
+          lctx.fillStyle = '#1c1917'; lctx.font = '700 26px Inter, sans-serif';
+          lctx.fillText('AI Engineer Intern @ Coding Blocks  ·  1M1B & IBM SkillsBuild', 96, 1058);
+          lctx.fillStyle = '#44403c'; lctx.font = '400 22px Georgia, serif';
+          wrapText(lctx, 'Built and shipped real production AI tools under tight memory budgets — from EcoSort AI on Render to applied GenAI pipelines.', 96, 1104, W - 192, 33, 3);
+
+          // Right Page: Deep Warm Obsidian & Gold Museum Wall of Real Framed Certificates
+          const rbg = rctx.createLinearGradient(0, 0, W, H);
+          rbg.addColorStop(0, '#171411'); rbg.addColorStop(1, '#0c0a09');
+          rctx.fillStyle = rbg; rctx.fillRect(0, 0, W, H);
+          rctx.fillStyle = '#fbbf24'; rctx.font = '700 20px monospace';
+          rctx.fillText('THE TROPHY WALL', 68, 86);
+          rctx.fillStyle = '#fafaf9'; rctx.font = '800 50px Inter, sans-serif';
+          rctx.fillText('Honors & Credentials', 68, 148);
+
+          CERTIFICATES.slice(0, 6).forEach((cert, idx) => {
+            const col = idx % 2, row = Math.floor(idx / 2);
+            const cw = 434, ch = 304;
+            const cx = 62 + col * 462;
+            const cy = 192 + row * 324;
+            const rot = (idx % 2 === 0 ? -0.9 : 0.9);
+            const cImg = getMiscImg(cert.image, redrawSpread7);
+            drawPolaroidCard(rctx, cImg, cx, cy, cw, ch, rot, cert.title, `${cert.issuer} · ${cert.date}`, true);
+          });
+
+          rctx.fillStyle = '#fbbf24'; rctx.font = '600 19px monospace';
+          rctx.fillText('✦ END OF MONOGRAPH  ·  STEP INTO THE 3D ORBITAL ARCHIVE', 68, H - 56);
+
+          const sGradL7 = lctx.createLinearGradient(W - 120, 0, W, 0);
+          sGradL7.addColorStop(0, 'rgba(0,0,0,0)'); sGradL7.addColorStop(1, 'rgba(0,0,0,0.34)');
+          lctx.fillStyle = sGradL7; lctx.fillRect(W - 120, 0, 120, H);
+          const sGradR7 = rctx.createLinearGradient(0, 0, 110, 0);
+          sGradR7.addColorStop(0, 'rgba(0,0,0,0.44)'); sGradR7.addColorStop(1, 'rgba(0,0,0,0)');
+          rctx.fillStyle = sGradR7; rctx.fillRect(0, 0, 110, H);
+          if (leftTex) leftTex.needsUpdate = true;
+          if (rightTex) rightTex.needsUpdate = true;
+        };
+        var leftTex = null, rightTex = null;
+        redrawSpread7();
       }
 
       const sGradL = lctx.createLinearGradient(W - 120, 0, W, 0);
@@ -1473,11 +1929,12 @@
       sGradR.addColorStop(0, 'rgba(0,0,0,0.42)'); sGradR.addColorStop(1, 'rgba(0,0,0,0)');
       rctx.fillStyle = sGradR; rctx.fillRect(0, 0, 110, H);
 
-      const leftTex = new THREE.CanvasTexture(lc);
-      const rightTex = new THREE.CanvasTexture(rc);
+      leftTex = new THREE.CanvasTexture(lc);
+      rightTex = new THREE.CanvasTexture(rc);
       leftTex.encoding = THREE.sRGBEncoding; rightTex.encoding = THREE.sRGBEncoding;
-      leftTex.anisotropy = 8; rightTex.anisotropy = 8;
-      const pair = { left: leftTex, right: rightTex };
+      const maxAniso = isSoftwareGL ? 1 : renderer.capabilities.getMaxAnisotropy();
+      leftTex.anisotropy = maxAniso; rightTex.anisotropy = maxAniso;
+      const pair = { left: leftTex, right: rightTex, rctx, rc, W, H };
       spreadTextureCache.set(spreadIdx, pair);
       return pair;
     }
@@ -1697,8 +2154,8 @@
     }
 
     const initTex = getSpreadTextures(0);
-    const leftPageMat = new THREE.MeshStandardMaterial({ map: initTex.left, roughness: 0.86, metalness: 0.02 });
-    const rightPageMat = new THREE.MeshStandardMaterial({ map: initTex.right, roughness: 0.72, metalness: 0.05, envMapIntensity: 0.4 });
+    const leftPageMat = new THREE.MeshStandardMaterial({ map: initTex.left, roughness: 0.98, metalness: 0.0, envMapIntensity: 0.06 });
+    const rightPageMat = new THREE.MeshStandardMaterial({ map: initTex.right, roughness: 0.92, metalness: 0.01, envMapIntensity: 0.12 });
 
     const pageSurfaceY = 0.032 + (PAGE_THICK - 0.02) + 0.006;
     const leftPagePlane = new THREE.Mesh(createCurvedOpenPageGeo(true), leftPageMat);
@@ -1740,7 +2197,7 @@
     flipPivot.visible = false;
     bookRoot.add(flipPivot);
 
-    const flipGeoFront = new THREE.PlaneGeometry(PAGE_W - 0.03, PAGE_H - 0.03, 24, 4);
+    const flipGeoFront = new THREE.PlaneGeometry(PAGE_W - 0.03, PAGE_H - 0.03, 36, 12);
     flipGeoFront.rotateX(-Math.PI / 2);
     flipGeoFront.translate(PAGE_W / 2, 0, 0);
     const flipBasePos = new Float32Array(flipGeoFront.attributes.position.array);
@@ -1991,7 +2448,7 @@
       const c = document.createElement('canvas'); c.width = 768; c.height = 480;
       const ctx = c.getContext('2d');
       const tex = new THREE.CanvasTexture(c);
-      tex.encoding = THREE.sRGBEncoding; tex.anisotropy = 8;
+      tex.encoding = THREE.sRGBEncoding; tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
       drawProjectArt(ctx, 768, 480, project, 'orbit-card', () => {
         drawProjectArt(ctx, 768, 480, project, 'orbit-card');
         tex.needsUpdate = true;
@@ -2506,19 +2963,44 @@
           bookShadowPlane.scale.x += (targetShadowScale - bookShadowPlane.scale.x) * Math.min(1, dt * 5.5);
           bookShadowPlane.position.x += ((state.bookOpen ? 0 : PAGE_W * 0.5) - bookShadowPlane.position.x) * Math.min(1, dt * 5.5);
 
+          // Live 24fps kinetic monograph animation on active flagship spreads (1..5)
+          if (state.bookOpen && !state.flipping && state.currentSpread >= 1 && state.currentSpread <= 5) {
+            if (!window.__lastLivePageDraw || t - window.__lastLivePageDraw > (isSoftwareGL ? 0.14 : 0.045)) {
+              window.__lastLivePageDraw = t;
+              const pair = spreadTextureCache.get(state.currentSpread);
+              if (pair && pair.rctx) {
+                const proj = PROJECTS[state.currentSpread - 1];
+                const hImg = getProjectHeroImage(proj, null, false);
+                drawLiveMonographRight(pair.rctx, pair.W, pair.H, proj, hImg, t);
+                pair.right.needsUpdate = true;
+              }
+            }
+          }
+
           if (state.flipping) {
-            state.flipProgress += dt * 2.35;
+            state.flipProgress += dt * 1.95;
             const p = Math.min(1, state.flipProgress);
             const ease = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
             const angle = state.flipDir === 1 ? ease * Math.PI : (1 - ease) * Math.PI;
             flipPivot.rotation.z = angle;
 
+            // Realistic paper physics: stiff spine + sweeping belly + diagonal bottom-corner peel + fore-edge flutter
             const posAttr = flipGeoFront.attributes.position;
-            const arch = Math.sin(ease * Math.PI) * 0.42;
+            const turnPeak = Math.sin(ease * Math.PI);
+            const arch = turnPeak * 0.52;
+            const curl = turnPeak * 0.14 * (state.flipDir === 1 ? 1 : -1);
             for (let i = 0; i < posAttr.count; i++) {
               const bx = flipBasePos[i * 3], bz = flipBasePos[i * 3 + 2];
               const u = Math.max(0, Math.min(1, bx / PAGE_W));
-              posAttr.setXYZ(i, bx, 0.006 + Math.sin(u * Math.PI) * (0.125 + arch) + u * 0.012, bz);
+              const vNorm = (bz + PAGE_H * 0.5) / PAGE_H; // 0 = top, 1 = bottom corner
+              const spineStiff = Math.pow(u, 0.72);
+              const belly = Math.sin(u * Math.PI) * (0.125 + arch * spineStiff);
+              // Bottom corner peels ahead of top corner like a real thumb turn
+              const cornerPeel = (vNorm - 0.5) * u * u * turnPeak * 0.24;
+              const edgeFlutter = Math.sin(u * Math.PI * 1.5) * curl * u;
+              // Slight horizontal foreshortening as paper bends
+              const bendX = bx - Math.sin(u * Math.PI) * turnPeak * 0.08 * u;
+              posAttr.setXYZ(i, bendX, 0.006 + belly + cornerPeel + edgeFlutter + u * 0.012, bz);
             }
             posAttr.needsUpdate = true;
             flipGeoFront.computeVertexNormals();
@@ -2736,7 +3218,6 @@
       document.getElementById('modal-tier-badge').textContent = p.tier === 'flagship' ? '★ Flagship Suite' : 'Engineering Lab System';
       document.getElementById('modal-title').textContent = p.title;
       document.getElementById('modal-category').textContent = p.category;
-      document.getElementById('modal-wing-badge').textContent = p.wingLabel;
       document.getElementById('modal-problem').textContent = p.problem;
       document.getElementById('modal-pipeline').innerHTML = p.pipeline
         .map((step, i) => `<span class="px-2.5 py-1 rounded-lg bg-white/8 border border-white/10 text-[11px] text-zinc-200">${i + 1}. ${step}</span>`)
@@ -2769,7 +3250,7 @@
             ${heroSrc ? `
               <div class="relative aspect-video w-full overflow-hidden bg-zinc-950 border-b border-white/10">
                 <img src="${heroSrc}" alt="${p.title}" loading="lazy" class="w-full h-full object-cover object-top group-hover:scale-[1.03] transition duration-500" />
-                <button type="button" data-float-proj="${idx}" title="Float 4K Screenshot" class="bento-float-trigger absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-full glass-pill text-[10px] font-mono text-lime-300 hover:bg-white/20 transition">⤢ 4K View</button>
+                <button type="button" data-float-proj="${idx}" title="Expand preview" class="bento-float-trigger absolute bottom-2.5 right-2.5 w-7 h-7 rounded-full glass-pill text-xs text-lime-300 hover:bg-white/20 flex items-center justify-center transition">⤢</button>
               </div>
             ` : ''}
             <div class="p-5 flex-1 flex flex-col justify-between gap-4">
@@ -2778,7 +3259,6 @@
                   <span class="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full ${p.tier === 'flagship' ? 'bg-lime-400/15 text-lime-300' : 'bg-blue-500/15 text-blue-300'}">
                     ${p.tier === 'flagship' ? 'Flagship' : 'Lab System'}
                   </span>
-                  <span class="text-[11px] font-mono text-zinc-500">${p.wingLabel}</span>
                 </div>
                 <h3 class="text-lg font-semibold text-white group-hover:text-lime-300 transition">${p.title}</h3>
                 <p class="text-xs text-zinc-400 mt-1">${p.category}</p>
@@ -2843,21 +3323,18 @@
       `).join('');
 
       document.getElementById('bento-certs-list').innerHTML = CERTIFICATES.map((c, idx) => `
-        <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10 hover:border-lime-400/40 transition flex flex-col justify-between gap-2">
-          <div class="flex items-start gap-2.5">
-            ${c.image ? `<img src="${c.image}" alt="${c.title}" data-cert-idx="${idx}" class="cert-thumb w-12 h-9 rounded object-cover border border-white/15 cursor-zoom-in shrink-0" loading="lazy" />` : ''}
-            <div class="min-w-0">
-              <div class="text-xs font-semibold text-white truncate">${c.title}</div>
+        <div data-cert-idx="${idx}" class="cert-card cursor-pointer p-3 rounded-xl bg-white/[0.03] border border-white/10 hover:border-lime-400/45 hover:bg-white/[0.06] transition flex flex-col justify-between gap-2 group">
+          <div class="flex items-start gap-3">
+            ${c.image ? `<img src="${c.image}" alt="${c.title}" class="w-14 h-10 rounded-lg object-cover border border-white/15 shrink-0" loading="lazy" />` : ''}
+            <div class="min-w-0 flex-1">
+              <div class="text-xs font-semibold text-white group-hover:text-lime-300 transition truncate">${c.title}</div>
               <div class="text-[11px] text-zinc-400 mt-0.5 truncate">${c.issuer} · ${c.date}</div>
+              ${c.verifyUrl ? `<a href="${c.verifyUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="inline-block mt-1 text-[11px] text-sky-300 hover:underline">Verify ↗</a>` : ''}
             </div>
-          </div>
-          <div class="flex items-center gap-3 text-[11px]">
-            ${c.image ? `<button type="button" data-cert-idx="${idx}" class="cert-float-btn text-lime-300 hover:underline">Float Scan ⤢</button>` : ''}
-            ${c.verifyUrl ? `<a href="${c.verifyUrl}" target="_blank" rel="noopener noreferrer" class="text-sky-300 hover:underline">Verify ↗</a>` : ''}
           </div>
         </div>
       `).join('');
-      document.querySelectorAll('.cert-thumb, .cert-float-btn').forEach((el) => {
+      document.querySelectorAll('.cert-card').forEach((el) => {
         el.addEventListener('click', () => {
           openFloatingViewer(
             CERTIFICATES.filter((c) => c.image).map((c) => ({ src: c.image, label: `${c.title} — ${c.issuer} (${c.date})` })),
