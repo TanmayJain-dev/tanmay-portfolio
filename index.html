@@ -174,7 +174,6 @@
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   </script>
-  <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
   <!-- 3D WebGL Canvas -->
@@ -693,6 +692,12 @@
         const res = await fetch('/api/analytics-config');
         if (!res.ok) return;
         const cfg = await res.json();
+        if (cfg?.vaEnabled) {
+          const vaScript = document.createElement('script');
+          vaScript.defer = true;
+          vaScript.src = '/_vercel/insights/script.js';
+          document.head.appendChild(vaScript);
+        }
         const gaId = (cfg?.gaMeasurementId || '').trim();
         if (!gaId || !/^G-[A-Z0-9]+$/i.test(gaId)) return;
         window.dataLayer = window.dataLayer || [];

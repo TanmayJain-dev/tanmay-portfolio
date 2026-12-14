@@ -146,8 +146,8 @@
           <span class="text-zinc-500">14d IST</span>
         </div>
 
-        <div id="daily-chart-wrap" class="w-full overflow-x-auto">
-          <div class="min-w-[520px]" id="daily-chart"></div>
+        <div id="daily-chart-wrap" class="w-full">
+          <div class="w-full" id="daily-chart"></div>
         </div>
       </div>
 
@@ -225,7 +225,9 @@
         <span id="stream-count" class="text-xs font-mono text-zinc-400"></span>
       </div>
 
-      <div class="overflow-x-auto -mx-2 px-2">
+      <div id="recent-events-cards" class="lg:hidden space-y-2.5"></div>
+
+      <div class="hidden lg:block overflow-x-auto -mx-2 px-2">
         <table class="w-full text-left border-collapse text-xs">
           <thead>
             <tr class="border-b border-white/10 text-[11px] font-mono uppercase tracking-wider text-zinc-400">
@@ -401,10 +403,10 @@
       document.getElementById('kpi-grid').innerHTML = cards.map((c) => `
         <div class="panel rounded-2xl p-4 flex flex-col justify-between gap-2">
           <span class="text-[11px] font-mono uppercase tracking-wider text-zinc-400">${escHtml(c.label)}</span>
-          <div class="font-display ${c.smallVal ? 'text-lg truncate' : 'text-2xl sm:text-3xl'} font-semibold tabular-nums ${c.accent}">
+          <div class="font-display ${c.smallVal ? 'text-lg leading-snug' : 'text-2xl sm:text-3xl'} font-semibold tabular-nums ${c.accent}">
             ${escHtml(c.value)}
           </div>
-          <span class="text-[11px] font-mono text-zinc-400 truncate">${escHtml(c.sub)}</span>
+          <span class="text-[11px] font-mono text-zinc-400 leading-snug">${escHtml(c.sub)}</span>
         </div>
       `).join('');
     }
@@ -615,11 +617,36 @@
 
     function renderRecentEvents(events) {
       const body = document.getElementById('recent-events-body');
+      const cardsEl = document.getElementById('recent-events-cards');
       document.getElementById('stream-count').textContent = `${(events || []).length} events`;
       if (!events || !events.length) {
         body.innerHTML = '<tr><td colspan="6" class="py-8 text-center text-zinc-500">Waiting for first live visitor events…</td></tr>';
+        cardsEl.innerHTML = '<div class="py-6 text-center text-xs font-mono text-zinc-500">Waiting for first live visitor events…</div>';
         return;
       }
+
+      cardsEl.innerHTML = events.map((ev) => {
+        const badgeCls = TYPE_BADGES[ev.type] || 'bg-white/10 text-zinc-200 border-white/15';
+        const target = [ev.label, ev.detail].filter(Boolean).join(' · ') || 'portfolio root';
+        const loc = [ev.city, ev.country].filter((x) => x && x !== 'Unknown').join(', ') || ev.country || 'Unknown';
+        const client = `${ev.device || 'Desktop'} · ${ev.os || 'Other'}/${ev.browser || 'Other'}`;
+        return `
+          <div class="rounded-xl bg-white/[0.025] border border-white/8 p-3 space-y-1.5 font-mono text-[11px]">
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-block px-2 py-0.5 rounded-md border text-[10px] uppercase tracking-wider ${badgeCls}">
+                ${escHtml(ev.type)}
+              </span>
+              <span class="text-zinc-400">${escHtml(formatIstTimestamp(ev.tsMs))}</span>
+            </div>
+            <div class="text-xs font-sans font-medium text-zinc-100">${escHtml(target)}</div>
+            <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-zinc-400">
+              <span>${escHtml(loc)} · ${escHtml(client)}</span>
+              <span class="text-amber-300/90">${escHtml(ev.referrer || 'Direct')}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
       body.innerHTML = events.map((ev) => {
         const badgeCls = TYPE_BADGES[ev.type] || 'bg-white/10 text-zinc-200 border-white/15';
         const target = [ev.label, ev.detail].filter(Boolean).join(' · ') || 'portfolio root';
@@ -633,7 +660,7 @@
                 ${escHtml(ev.type)}
               </span>
             </td>
-            <td class="py-2.5 pr-3 text-zinc-100 max-w-[240px] truncate">${escHtml(target)}</td>
+            <td class="py-2.5 pr-3 text-zinc-100 max-w-[260px] truncate">${escHtml(target)}</td>
             <td class="py-2.5 pr-3 text-zinc-300 whitespace-nowrap">${escHtml(loc)}</td>
             <td class="py-2.5 pr-3 text-zinc-400 whitespace-nowrap">${escHtml(client)}</td>
             <td class="py-2.5 text-amber-300/90 whitespace-nowrap">${escHtml(ev.referrer || 'Direct')}</td>
