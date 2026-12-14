@@ -656,20 +656,23 @@
         _trackedRecent.set(key, now);
 
         const payload = JSON.stringify({
+          site: 'portfolio',
           type,
           label,
           detail,
+          path: window.location.pathname || '/',
           sessionId: getTelemetrySessionId(),
           referrer: document.referrer || '',
         });
 
         if (navigator.sendBeacon) {
-          const blob = new Blob([payload], { type: 'application/json' });
-          navigator.sendBeacon('/api/track', blob);
+          const blob = new Blob([payload], { type: 'text/plain;charset=UTF-8' });
+          navigator.sendBeacon('https://tjstats.vercel.app/api/ingest', blob);
         } else {
-          fetch('/api/track', {
+          fetch('https://tjstats.vercel.app/api/ingest', {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            mode: 'cors',
+            headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
             body: payload,
             keepalive: true,
           }).catch(() => {});
